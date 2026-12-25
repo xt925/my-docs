@@ -2,12 +2,20 @@
 
 > 生成：R49 只读盘点。只记录已验证事实；`报告支持`=来自历史 README/报告，未在本轮重开二进制逐项测量；`文件确认`=本轮现场路径/大小/MD5 或报告目录实际存在；`状态不明`=证据不足。所有 MD5 见 `key_checksums.json`、历史 manifest 原样保留。
 
+## 0.1 历史快照属性与 R51/R52 状态补充（追加说明，不改写 R49 审计原文）
+
+- **本文件是 R49 只读盘点快照（R49 审计版）**：保留 R49 审计时间点及 R49 现场条目，不为了标题统一而覆盖 R49 历史审计信息；`§0–§5` 的 R49 原文与原始证据继续保留。**当前资产状态总览以 `PROJECT_STATE.md` 与 `DECISION_LOG.md` 为准**；本文件在 R49 之后的变化只在本节追加说明，不回改历史条目。
+- **R50 复核补充**：R48 B1_smooth 127°/130° 自交 17/24（H1=0），115°/125° 相对 H1 为确定性轻微负收益（minA −0.0034/−0.0092）；R50 预筛 P1/P2/P3 全部淘汰，无新候选优于 B1_smooth。
+- **R51/R52 状态补充（B1_smooth 准确资产状态）**：**R48 实验候选；R51 在动作包络 ≤120° 条件下推荐用于下一阶段裤装适配准备；未冻结、不可直接作为正式生产资产。** R51 条件：≤120° 时 B1_smooth 为人体实验基线，H1 为 >120°/无上限安全回退；两者均未冻结。
+- **R52 动作包络审计补充**：只读审计 `Echoes-of-Evolution` 游戏工程：纯 2D，0 个 3D/骨骼/动画节点，0 个 GLB/GLTF/FBX/OBJ/Blend/anim 资源，无可测膝角（详见 `ai3d_review_r52/game_action_envelope_audit.md`）。因此 ≤120° 只是**推荐设计约束（待用户/GPT 确认）**，不是游戏既定事实；B1_smooth 的条件推荐仍以该设计确认为前提。
+- **裤装状态（不变）**：R40/R42 裤装均为 C 实验、非生产资产；R42 裤装仅在 R42 人体组合下验证有效，不能解释为 H1/B1_smooth 下的有效结果；R42 拓扑 A 可作为下一阶段静态适配工作副本起点，但膝/坐姿键与驱动必须按选定人体重新适配。
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
 - **早期完整管线（`tiger_warrior/`，107 个子目录：01–21 阶段 + 22_round17…96_round91 + legacy_tiger）**：旧 55 骨 `BONESTD_v1`（54 标准 + ext_jaw；另 54 骨 BoneStandard v1 文档）、1.70 m 级 MakeHuman/自定义流程，产出虎族女性基础人体 v1、12 件正式冻结 production/frozen 模块（胸衣、皮裤、腰带、靴、护腕、左右肩甲、额箍、短披风、发型、兽耳、耳区发片；尾巴/尾孔裤/控制器为 experimental，不计入 12 件）、猫娘旧原型、PolyOne 男性头等；与当前 51 骨/mu 线**骨架/单位/权重/接口均不兼容**，不得直接混用。
 - 外部 AI 源与输入：`hunyuan3D_2.1/`、`tripo/`、`meshy/`（空）、`狼族少年多视图-tripo生成/`、`狼族少年.png`、`ai3d_input_r1/`、`ai3d_input_r8/`。
-- 其他位置：`/Users/wanshi/Documents/github/Echoes-of-Evolution`（Godot 游戏工程，非本轮审计对象；有用户既有未提交修改，本轮未触碰）；`/Users/wanshi/Documents/github/my-docs`（公共文档仓库，branch main，origin `https://github.com/xt925/my-docs.git`，本轮更新前工作区干净）。
+- 其他位置：`/Users/wanshi/Documents/github/Echoes-of-Evolution`（Godot 游戏工程；**R52 只读审计确认纯 2D、无 3D/骨骼/动画资源**，见 §0.1；有用户既有未提交修改，R52 未触碰）；`/Users/wanshi/Documents/github/my-docs`（公共文档仓库，branch main，origin `https://github.com/xt925/my-docs.git`，R52 文档更新前工作区干净）。
 
 ## 1. 统一状态分类（A–F）
 | 类别 | 含义 | 本轮确认的代表资产 |

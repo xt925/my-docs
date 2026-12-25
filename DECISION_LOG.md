@@ -1,4 +1,4 @@
-# 项目决策日志（R1–R51）
+# 项目决策日志（R1–R52）
 
 > 只追加/记录已验证事实；R1–R43 为 R49 盘点补写的**历史摘要**（依据各轮 README/报告与现场目录，证据不足处标注），R44–R48 保留 R48 原文未改写；R49 为只读盘点记录。未来规划与报告结论分开。旧线 `tiger_warrior` 独立编号，不混入 R 编号。
 
@@ -98,3 +98,13 @@
 - 基线决策：**推荐 B1_smooth 为下一阶段裤装适配准备的实验人体基线（条件：动作包络上限 ≤120°，设计待确认）；H1 为无上限/≥125° 压力安全备选**；R37 冻结不动；B1_smooth 未冻结。
 - 裤装准备度：有条件具备进入下一阶段“裤装适配准备/静态重适配”；R42/R40 裤装均非生产资产、不得直接与 H1/B1_smooth 组合宣称通过；以复制 R42 拓扑 A 为起点按选定人体重算膝/坐姿键与权重；分级验收 A+B（≤120°），C 压力仅记录；R32 鞋靴踝口问题仍独立未修。
 - 阶段结论：完成人体实验基线选择与裤装准备度评估；非正式冻结；证据 `ai3d_review_r51/`；项目文档已同步 my-docs 并 push（见 github_sync_audit.md）。
+
+## R52｜游戏动作包络证据审计与人体基线决策准备
+- 性质：只读审计 + R50/R51 复数据复核 + 公共文档一致性补充；未修改冻结资产/H1/B1/B1_smooth/R40/R42 裤装、未生成新 Blend、未进 Godot、未调用外部模型、未启动 R53；Echoes-of-Evolution 用户既有修改未触碰。
+- 现场审计：Echoes-of-Evolution branch `main` HEAD `1a8f02cf…f02b`，有 6 项用户既有未提交修改（未触碰）；my-docs branch `main` HEAD `57dc716f…528d`，工作区干净；role 非 git 仓库。游戏工程 assets 134（仅 .import/.png/.wav/.jpg）、scenes 10、scripts 178、resources 0、docs 25；全工程 0 个 `.glb/.gltf/.fbx/.obj/.blend/.tres/.anim`；场景节点仅 Node2D/Control/Sprite2D/Camera2D/TileMap 等 2D/UI；scenes/scripts 检索 AnimationPlayer/AnimationTree/AnimationLibrary/Skeleton3D/Skeleton2D/Node3D/MeshInstance3D/Camera3D/CharacterBody3D 命中 0；`battle_unit.tscn` 为 Node2D+Sprite2D，`unit.gd` 移动直接设 position、攻击/受击仅 2D 飘字/闪红、死亡直接 visible=false；家族大厅为 Control UI。
+- 证据结论：**游戏工程不存在任何可测骨骼/动画资源，无法实测膝角**；动作证据表全部“无实际资源/不可测量”，站立待机/行走/驻守仅有 `docs/3d_roadmap.md`【暂定】轻量展示意图（B 级，非动画规格），奔跑/起身/蹲伏/深蹲/坐姿等为 D 级；不得把 C/D 级推断写成游戏既定要求。对 `docs/3d_roadmap.md`/`progress_and_todo.md` 等的引用见 `ai3d_review_r52/game_action_envelope_audit.md`。
+- 包络建议：方案 A 保守（常规 0–110°、极限 115–120°、压力 125–130°，B1_smooth 优先实验基线）、方案 B 宽包络（>120°，H1 基线）、方案 C 暂不冻结（仅静态拓扑准备、暂停动态绑定）；三方案已比较战棋/家族/倒地起身深蹲/成本/基线/自由度/返工。**推荐方案 A 作为设计约束（待用户/GPT 确认），明确不是已验证游戏事实**；确认前不进入动态绑定生产。
+- H1 vs B1_smooth 复核（复用 R50/R51 数据，无新几何）：A 级 90/110/sit110 完全一致；B 级 117/118/119/120 minA B1s `.3402/.3544/.3492/.3270` vs H1 `.2942/.2932/.2921/.2907`，sit120 `.3270/.2907`，maxE/p95/cross/maxA 与 H1 相同、self=0、接口 H1=0/B1s ≤1e-6 mu；115 轻微负收益 −0.0034、125 −0.00918 为确定性局部差异；C 级 127/130 B1s self 17/24（H1=0）。**不推翻 R51：B1_smooth 仍为 ≤120° 首选，H1 仍为 >120° 安全回退**；B1_smooth 状态明确为“R48 实验候选；R51 在动作包络 ≤120° 条件下推荐用于下一阶段裤装适配准备；未冻结、不可直接作为正式生产资产”。
+- 裤装准备度：R42 拓扑 A（2383v/2336 quads/3 边界环）可作静态起点副本；几何/拓扑/UV/材质/边界环可继承，16 个髋/外展/内收/交叉键保留参考并需复测；**14 个膝/坐姿修正键及其驱动/DQS/碰撞参数不能直接继承**，须按选定人体重算；需重建人体-裤装膝/坐姿形变对应；可先做静态间隙/拓扑/接口验证；最终人体绑定与动态验收待包络/人体验证确认；R32 鞋踝问题独立未修；不改 R40/R42 原件。
+- 文档一致性修正：**保留 `ASSET_CATALOG.md` R49 审计版标题及 R49 审计时间点，不覆盖历史快照**；追加 §0.1 “历史快照属性与 R51/R52 状态补充”，明确 B1_smooth 条件推荐状态与游戏无动画证据；`PROJECT_STATE.md` 更新至 R52；`DECISION_LOG.md` 更新至 R1–R52 并追加本条。三份文档已同步 my-docs 并 push；commit-pinned Raw 核验见 `ai3d_review_r52/document_sync_audit.md`。
+- 阶段结论：动作包络证据审计完成（无实际动画证据）；人体基线复核支持 R51 条件推荐；可进入裤装静态拓扑/间隙/接口准备，不可进入动态绑定生产；证据 `ai3d_review_r52/`。
