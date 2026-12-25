@@ -95,7 +95,7 @@
 | R45 H3/H4 | `ai3d_review_r45/human/experiments/R45_H3_*.blend`、`R45_H4_f020.blend` | H3 各强度 120 minA .097–.246；H4 115 .355 但 120 .220；淘汰 | D |
 | R46 W1–W3 | `ai3d_review_r46/experiments/weight/R46_W_W1/W2/W3a/W3b.blend` | W1 指标同 H1；W2/W3 恶化/转移 | D（W1 无收益） |
 | **R47 B1** | `ai3d_review_r47/experiments/B_interface_constraint/R47_B1.blend`（MD5 `3eda0d030d1cf59b4966a34b1dd8cc91`） | 120 键 ring1–3 Hermite 位移约束；120 minA .327/maxE2.906/cross24不变/接口0；115 .292、125 .207 轻微副作用；A1a/A1b 淘汰 | C 局部机制候选；未冻结 |
-| **R48 B1_smooth** | `ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`（MD5 `4c42ef0a3224b2d341108b6eb9d0bc5c`） | H1 + `KneeB1Angle_{L,R}` 独立键 + smoothstep 110–120 门控；120 .327/2.906/cross24；117 .340；115 .292/125 .207 副作用仍在；A2/B2/B3 淘汰；**R50 复核新增：117/118/119 收益 .340/.354/.349，但 127/130° 自交 17/24（H1=0），115/125 与 H1 差 -.0034/-.0092 为确定性局部几何差异（非噪声）；R50 无新候选优于它** | **C 角度适配实验候选（R50 后仍保留但未冻结；130° 自交限制）** |
+| **R48 B1_smooth** | `ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`（MD5 `4c42ef0a3224b2d341108b6eb9d0bc5c`） | H1 + `KneeB1Angle_{L,R}` 独立键 + smoothstep 110–120 门控；120 .327/2.906/cross24；117 .340；115 .292/125 .207 副作用仍在；A2/B2/B3 淘汰；**R50 复核新增：117/118/119 收益 .340/.354/.349，但 127/130° 自交 17/24（H1=0），115/125 与 H1 差 -.0034/-.0092 为确定性局部几何差异（非噪声）；R50 无新候选优于它** | **C 角度适配实验候选（R50 后仍保留但未冻结；127/130° 自交 17/24 限制；R51 条件推荐为 ≤120° 动作包络下裤装适配准备的人体实验基线，H1 为 >120° 回退）** |
 
 ## 4. 早期 `tiger_warrior` 管线资产（旧 55 骨/BONESTD，独立于当前 51 骨线）
 ### 4.1 基准与全身角色
