@@ -1,0 +1,147 @@
+# ASSET_CATALOG — 《兽裔王朝》建模资产总目录（R49 审计版）
+
+> 生成：R49 只读盘点。只记录已验证事实；`报告支持`=来自历史 README/报告，未在本轮重开二进制逐项测量；`文件确认`=本轮现场路径/大小/MD5 或报告目录实际存在；`状态不明`=证据不足。所有 MD5 见 `key_checksums.json`、历史 manifest 原样保留。
+
+## 0. 资产根目录与两条并行管线
+- 主根目录：`/Users/wanshi/Documents/role`
+- **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
+- **早期完整管线（`tiger_warrior/`，107 个子目录：01–21 阶段 + 22_round17…96_round91 + legacy_tiger）**：旧 55 骨 `BONESTD_v1`（54 标准 + ext_jaw；另 54 骨 BoneStandard v1 文档）、1.70 m 级 MakeHuman/自定义流程，产出虎族女性基础人体 v1、11 件正式冻结战士装备/发型/兽耳、猫娘旧原型、PolyOne 男性头等；与当前 51 骨/mu 线**骨架/单位/权重/接口均不兼容**，不得直接混用。
+- 外部 AI 源与输入：`hunyuan3D_2.1/`、`tripo/`、`meshy/`（空）、`狼族少年多视图-tripo生成/`、`狼族少年.png`、`ai3d_input_r1/`、`ai3d_input_r8/`。
+- 其他位置：`/Users/wanshi/Documents/github/Echoes-of-Evolution`（Godot 游戏工程，非本轮审计对象；有用户既有未提交修改，本轮未触碰）；`/Users/wanshi/Documents/github/my-docs`（公共文档仓库，branch main，origin `https://github.com/xt925/my-docs.git`，本轮更新前工作区干净）。
+
+## 1. 统一状态分类（A–F）
+| 类别 | 含义 | 本轮确认的代表资产 |
+|---|---|---|
+| **A 正式生产冻结** | 有冻结声明+真实文件+MD5/验证；可作为后续生产基线 | 当前线：`character_base_frozen/hipbase_R37_frozen_v1.blend`（R38 正式冻结，A）；旧线：`tiger_warrior/72_round67/baseline/base_human_v1.blend`（A，旧 55 骨管线）及其 registry 12 件 production/frozen（胸衣/皮裤/腰带/靴/护腕/左右肩甲/额箍/披风/发型/兽耳/耳区发片） |
+| **B 历史冻结/只读保留** | 历史上要求只读保护或曾为阶段最终候选，但不是正式生产冻结 | R13–R36 全部历史目录资产；R37 源候选（同 MD5 后被 R38 冻结）；R32 基础靴（B级基础模块通过，非正式冻结）；R38/R39 裤装静态/权重候选；R40 裤装候选；R41/R42 人体与裤装候选；R44–R48 全部实验资产/报告（read-only 保护） |
+| **C 实验候选** | 有实验价值、未冻结，不能直接生产 | H1（R44 人体候选）；R42 裤装候选；R47 B1；R48 B1_smooth；R40 裤装候选；R45 H3/H4（已淘汰仅留档）；R48 A2/B2/B3（淘汰）；旧线男性人体 bundle（`85_round80/exp/base_human_male_v1_candidate.blend`，B 有条件通过，experimental）；男性头部 A/B/C（实验/未注册）；尾巴/尾孔裤/控制器（experimental） |
+| **D 已淘汰** | 有明确淘汰结论与原因 | R43 DQ/Preserve Volume；R45 H3/H4；R46 W2/W3（W1 无收益）；R47 A1a/A1b；R48 A2/B2/B3；R44 P1/P2 裤装局部修复；R33 全身候选（C级失败实验）；R34 Scheme1 骨盆拆分；R6 PolyOne 头直接烘焙；旧线 MarFab 高模、PolyOne 男性头 round84/86/87 失败候选、程序化发型/椭球耳、男性头部程序生成等 |
+| **E 原始来源资产** | 外部源/参考/AI 重建输入，非成品 | MakeHuman hm08 `base.obj`+`rig.default.json`（CC0）；PolyOne `free_pack_anime_head.blend`（许可说法冲突，实验）；`狼族少年.png` 参考设定板；`hunyuan3D_2.1/*`（单图/多视图/部件拆分 GLB/FBX/OBJ，含 4K PBR）、`tripo/*`（单图/多视图/狼耳人设 FBX/GLB/OBJ）、`狼族少年多视图-tripo生成/*.jpeg`；旧线 `01_refs`、`02_sf3d`（Stable Fast3D 多角色试验） |
+| **F 状态待确认** | 文件存在但来源/最终版本证据不足 | `hunyuan3D_2.1/部件拆分/*`（来源轮次未确认）；`tripo/狼耳人设3d模型*` 与 `tripo/部件拆分/*`（未在报告找到明确验收）；旧线大量中间轮次实验 blend/glb（未逐项登记 registry）；`legacy_tiger/`（早期9号老虎全套，状态不明/历史保留）；`ai3d_review_r6/head_retopology.glb/obj`（实验导出，是否被采用无证据）；`PROJECT_STATE` 中未列出的历史文件 |
+
+## 2. 原始来源与 AI 生成资产
+| 资产 | 路径 | 关键信息 | 状态/证据 | 来源与继承 |
+|---|---|---|---|---|
+| MakeHuman hm08 底模 | `tiger_warrior/02b_base_human/base.obj` | 19,158 v / 18,486 四边面 / 172 组；MD5 `89848fdd9706aa0c9d33b12361a9e407`；CC0 | **E 原始来源**；文件确认+SOURCE.md | mpfb2 v2.0.18；旧线女性 `base_human_v1`、男性 round80 身体均源自 hm08；当前 51 骨线未直接用此 obj（自带建模链） |
+| MakeHuman 关节表 | `tiger_warrior/02b_base_human/rig.default.json` | 163 骨（含手指）；MD5 `506ac6a46afb4c04882ab2b989b7e098` | E；文件确认 | 仅作旧线参考；旧线采用 54/55 骨 BONESTD |
+| PolyOne 动漫男性头 | `tiger_warrior/19_external_base/polyone_anime_head/free_pack_anime_head.blend` | 3028v/2858f 含 OutLine；主皮肤 997v；MD5 `69a1922b2a335c773e826ac49b8312aa` | E/外部来源；许可说法冲突（`license_pending`，R6 记录） | 旧线 round83 男性头视觉基准来源；当前线 R6 曾仅作拓扑模板（PolyOne clean/trunc），未生产化 |
+| 狼族少年设定板 | `狼族少年.png` | 1536×1024 多视图设定稿（4 全身+头部面板+细节） | E；文件确认/报告支持 | R1/R2 输入参考；单视图裁剪见 `ai3d_input_r1/`、R8 规范化输入 `ai3d_input_r8/` |
+| 混元 3D 2.1 输出 | `hunyuan3D_2.1/{单图生成,多视图生成,部件拆分}/` | 单图/多视图 GLB/FBX；早期整身输入 H-S/H-M；4K PBR 贴图 | E/C（实验源）；R1/R2 报告 | R1/R2 审查对象；R3/R4 用 H-S 做智能拓扑；R9 用单视图头部输入另生成高模头（JobId 1524691948539011072） |
+| Tripo 输出 | `tripo/{单图生成,多视图生成,部件拆分,狼耳人设3d模型*}` | 单图/多视图 GLB；狼耳人设 FBX/GLB/OBJ | E/F（部分来源未登记） | R1/R2 审查对象；多为整身/并列人物，未进入最终生产 |
+| R1/R2 审查 Blend | `ai3d_review_r1/single_figure/{hunyuan/hunyuan_single.blend,tripo/tripo_single.blend}` 等 | 单视图/多视图四样本审计；无骨骼/动画 | C 实验/审查留档；报告支持 | 驱动后续 R3/R4 低模路线 |
+| R3/R4 智能拓扑导出 | `ai3d_review_r3/hunyuan_lowpoly_exports/`、`ai3d_review_r4/hunyuan_topology_exports/` | Medium JobId 1524273114463920128；High JobId 1524336210981060608；16k 三角当量级 | C 实验；报告支持 | R5 清理/重拓扑实验对象；均未作为最终低模 |
+| R6 头部低模试点 | `ai3d_review_r6/head_retopology.blend/.glb/.obj` | Head_Skin 1097v/1104f/96.01% quad；Head_Eyes 768v；总计 2131v/1950f；PolyOne 模板 | C 实验（路线D/部分通过）；文件存在 | 依赖 PolyOne clean + H-S 参考；未进入 R13 后主线 |
+| R9 混元头部高模 | `ai3d_review_r9/exports/raw/`（及 raw_obj） | 748,390 v / 1,497,732 tris；0 开放/非流形边；2 闭合壳；MD5 107/107 | C/E 实验源；报告+文件 | R10–R12 审计/眼模块参考；R13 后头部结构参考链 |
+| R11/R12 眼模块 | `ai3d_review_r11/experiments/R11_eye_module_pilot.blend`；`ai3d_review_r12/experiments/R12_eye_modules_both.blend` | R11 单眼+Blink；R12 双眼 8 网格+R12_EyeRig_Ctrl+4 Blink | C 实验；报告支持 | 被 R13 面部+双眼整合继承（报告支持） |
+
+## 3. 当前 AI 3D 主线（ai3d_review_r1–r48）
+### 3.1 头部与上半身（R13–R24）
+| 阶段 | 代表文件/路径 | 关键数据/结论 | 状态/继承 |
+|---|---|---|---|
+| R13 面部皮肤+双眼 | `ai3d_review_r13/experiments/` | 决策 A；完整面部低模+双眼整合 | C→历史只读；进入 R14+ |
+| R14 狼耳 | `ai3d_review_r14/` | 决策 A；左右独立狼耳模块通过 | 进入头部装配 |
+| R15 头发 | `ai3d_review_r15/` | A；狼族头发+头部装配通过 | 进入 R16+ |
+| R16 人耳 | `ai3d_review_r16/` | B 有条件；人耳模块+接口地图 | 依赖 R13 侧颅；后续 R17 装配 |
+| R17 头皮/侧颅 | `ai3d_review_r17/` | B；头皮/侧颅+人耳装配 | 进入完整头 |
+| R18/R19 颈部 | `ai3d_review_r18/`、`ai3d_review_r19/` | R18 B；R19 颈部拓扑修复 B（自交30→0等） | 进入 R20 躯干 |
+| R20 上躯干 | `ai3d_review_r20/` | A；颈根/胸廓/肩/腰上段 | 上半身基础 |
+| R21 手臂 | `ai3d_review_r21/` | B；左右上臂/肘/前臂/腕 | 进入手掌 |
+| R22 手掌 | `ai3d_review_r22/` | A；掌+五指根接口 | 进入手指 |
+| R23 五指 | `ai3d_review_r23/` | B；十指（拇指2节、其余3节） | 进入 R24 骨架 |
+| **R24 上半身正式骨架/权重** | `ai3d_review_r24/experiments/R24_upper_body_bound.blend`（MD5 `77bdd75831a7490ef4cb1a388c5dcb7c`）；`R24_pose_test.blend` 等 | **报告等级 B**（阶段审查包已更正误写 A，见 `ai3d_review_r13_r32_fullbody_audit/CORRECTION_R33.md`）；43 骨 / 36 网格 | B 历史只读；后续 R37 冻结人体继承其上半身 |
+
+### 3.2 下半身与髋部冻结（R25–R37）
+| 阶段 | 代表文件/路径 | 关键数据/结论 | 状态/继承 |
+|---|---|---|---|
+| R25 骨盆 | `ai3d_review_r25/` | B；骨盆主体+`PELVIS_SOCKET` 122点+`HIP_SOCKET_L/R`；45骨派生 | B 历史只读；进入 R26 |
+| R26 大腿 | `ai3d_review_r26/` | 左右大腿+`KNEE_SOCKET_L/R`+thigh 权重 | B 历史只读；R37 冻结含其网格，R41+ 膝键作用于此 |
+| R27 膝 | `ai3d_review_r27/` | 左右膝 396v/360 quads/528 edges/11环×36列；`SHIN_SOCKET_L/R`；历史遗留 90°/110° 腘窝自交/接触 | B 历史只读；保留原基线，R41+ 修正键追加 |
+| R28 小腿 | `ai3d_review_r28/` | B 有条件；小腿+`ANKLE_SOCKET`；R27 既往问题隔离 | B；进入脚 |
+| R29 脚掌/五趾 | `ai3d_review_r29/` | B 有条件；脚部+踝接口+五趾+51骨 | 进入 R30/31 |
+| **R30 脚部生产化收尾** | `ai3d_review_r30/experiments/R30_foot_module.blend` 等 | **A**；前掌拓扑优化、踝±20°、UV/材质、51骨 | 阶段最佳脚模块；历史只读 |
+| R31 基础鞋靴 | `ai3d_review_r31/experiments/` | B 基础模块通过（鞋口/鞋面极限姿态限制） | 进入 R32 |
+| **R32 基础鞋靴优化** | `ai3d_review_r32/experiments/R32_boot_assembly.blend`（MD5 `48433dd5b374c3a146b3160ab66f16d4`） | **B 级基础模块通过**；63 MESH+25 EMPTY+1 ARMATURE，51 骨 `R32_Armature` | **B 历史只读/冻结参照，不是正式生产冻结**；踝部动态问题（鞋筒100% ankle vs 小腿 shin，±20°相交约88/86对）留待后续 |
+| R33 全身整改 | `ai3d_review_r33/candidates/R33_fullbody_candidate.blend` | **C**；建立51骨/尺度/命名规范；1.75m换算提案（未定案）；仅裤装静态设计可继续 | C/失败实验；历史只读 |
+| R34 髋方案 | `ai3d_review_r34/` | B；Scheme1 骨盆拆分失败保留对照，Scheme3 方向有价值 | 历史只读；Scheme1 淘汰 |
+| R35 髋驱动 | `ai3d_review_r35/` | B；真实驱动+60°达标，90°未达 | 进入 R36 |
+| R36 髋 90° | `ai3d_review_r36/` | A；渐进弯曲目标几何（0.7 smoothstep+0.3t）；保留接口 delta=0 | 进入 R37 |
+| **R37 髋部最终候选** | `ai3d_review_r37/experiments/R37_hip45_exact_final.blend`，MD5 `8512de7dea3ff7080fbca3ab0ccc2821` | A；51骨/89对象，Hip45/60/75/90 精确四元数驱动，35–90°验证、自交0、接口0 | **R38 在 `character_base_frozen/` 字节级正式冻结为 A 基线**；源候选保留 |
+
+### 3.3 正式冻结髋部基础人体（A）
+- 文件：`character_base_frozen/hipbase_R37_frozen_v1.blend`，MD5 **`8512de7dea3ff7080fbca3ab0ccc2821`**（与 R37 源一致，只读 0444）。
+- 结构：89 对象（63 MESH+25 EMPTY+1 ARMATURE）、`R37_Armature` 51 骨；`R26_Thigh_L/R` 有 Hip45/60/75/90 Corrective 与精确四元数驱动；接口 `PELVIS_SOCKET` 122点，`HIP/KNEE/SHIN/ANKLE_SOCKET` 各36点；Rest 接口偏差0；尺度 4.936438 mu / 1.75m=0.354507 m/mu。
+- 附属：`frozen_manifest.json`、`MD5SUMS.txt`、`dual_session_persistence.json`（R38 双会话通过）。
+- 限制：这是**髋部基础人体冻结**，不含后续膝部修正键；R41–R48 的膝部修正均为实验，未写回冻结文件。
+
+### 3.4 裤装实验（R38–R40、R42–R44）
+| 资产 | 路径 | 关键数据/结论 | 状态 |
+|---|---|---|---|
+| R38 裤装静态候选 | `ai3d_review_r38/experiments/R38_pants_static_candidate.blend`（MD5 `223955eb4596cfec191bc585d590bb23`） | 2255v/4464e/2208 全四边；3 边界环；R38 静态空间报告通过、动态未做 | C 实验；历史只读 |
+| R38 权重预研 | `ai3d_review_r38/experiments/R38_pants_weights_preresearch.blend` | 迁移人体权重+实验髋键；标注为实验权重 | C |
+| **R39 裤装最终候选** | `ai3d_review_r39/experiments/candidates/R39_pants_final_candidate.blend`（MD5 `6ef3e8a0e00893e42e0dae5531de0c8c`） | 拓扑 A（2383v/2336 quads）+ ≤3 骨影响权重 w4 + 26 键；外展/交叉/膝仍不足（报告通过项/未通过项明确） | C 实验；未达正式动态绑定 |
+| R39 对照方案 | `ai3d_review_r39/experiments/schemes/R39_A_core_w2_deform.blend`、`R39_B_core_w4_deform.blend` 等 | 拓扑 A/B、w2/w4 对照；A 优于 B | 实验；历史只读 |
+| R40 裤装候选 | `ai3d_review_r40/experiments/candidates/R40_pants_final_candidate.blend`（MD5 `6da6643775faf317a35c8017bfcd9869`） | 基于 R39 拓扑 A + w4 + DQS 膝键 + Knee110；膝90 body 28→0，膝110 body 212→154（拉伸 2.55–2.91 未<2.0）；淘汰方案 B/C | C 实验；未达正式验收 |
+| R42 裤装候选 | `ai3d_review_r42/R42_裤装候选.blend`（与 `R42_组合验证.blend` 文件 MD5 相同 `cd94e070e48582279fdd1798d9350837`） | 基于 R42 人体重算膝键(30键)；相对 R42人体+R40裤装膝110/120、坐姿相交显著下降，但自交/拉伸仍存在 | C 实验；与 R42 人体配套；与 H1 不兼容（R44 组合严重回归） |
+| R44 裤装对照 | `ai3d_review_r44/combination/R44_裤装候选_P0baseline.blend`、`experiments/pants_local_refinement/R44_pants_P1/P2` | P1/P2 局部平滑无净收益淘汰；保留 R42 P0 | C/淘汰留档 |
+
+### 3.5 膝部机制实验（R41–R48，均未冻结）
+| 候选 | 路径 | 关键数据/关系 | 状态 |
+|---|---|---|---|
+| R41 人体候选 | `ai3d_review_r41/experiments/candidates/R41_human_final_candidate.blend` | R40 候选副本 + R27 14 个渐进膝键；90/110/120 自交 0；minA 0.311/0.290/0.291；R26×R27 120=24/sit110=53 | C 实验；H1 前身 |
+| R42 人体候选（H0） | `ai3d_review_r42/R42_人体候选.blend`（MD5 `c1a53e21a05aa5b2bfcb3496a6d0cf41`） | R41 + R26 膝上协同收缩 12%（14 键）；minA同 R41；sit90 sit 改善 | C 实验；H1 来源 |
+| **H1 = R44 人体候选** | `ai3d_review_r44/human_shared_envelope/R44_人体候选.blend`（= `R44_human_A2_hybrid.blend`，MD5 `99a85540862754c9696af8cf90703c23`；与 `R44_组合验证.blend` MD5 相同） | R26/R27 共享包络 30–110° + 120° R42 键；90 minA .429/emax1.99、110 .307/2.20、120 .291/2.91；sit110 cross40；接口0；R26×R27 120=24 | **C 当前综合最佳人体实验参考（未冻结）** |
+| R44 A2 全角度 | `ai3d_review_r44/human_shared_envelope/R44_human_A2_L032.blend`（MD5 `b038c6835fd0855b43002418df2060b6`） | 30–120 全共享；120 minA .249/emax2.32/cross26 | C 实验；R48 A2 淘汰（120 minA下降） |
+| R44 A3 膝后补偿 | `R44_human_A3_bc04.blend` | 接口偏差 0.042 → 淘汰 | D |
+| R45 H3/H4 | `ai3d_review_r45/human/experiments/R45_H3_*.blend`、`R45_H4_f020.blend` | H3 各强度 120 minA .097–.246；H4 115 .355 但 120 .220；淘汰 | D |
+| R46 W1–W3 | `ai3d_review_r46/experiments/weight/R46_W_W1/W2/W3a/W3b.blend` | W1 指标同 H1；W2/W3 恶化/转移 | D（W1 无收益） |
+| **R47 B1** | `ai3d_review_r47/experiments/B_interface_constraint/R47_B1.blend`（MD5 `3eda0d030d1cf59b4966a34b1dd8cc91`） | 120 键 ring1–3 Hermite 位移约束；120 minA .327/maxE2.906/cross24不变/接口0；115 .292、125 .207 轻微副作用；A1a/A1b 淘汰 | C 局部机制候选；未冻结 |
+| **R48 B1_smooth** | `ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`（MD5 `4c42ef0a3224b2d341108b6eb9d0bc5c`） | H1 + `KneeB1Angle_{L,R}` 独立键 + smoothstep 110–120 门控；120 .327/2.906/cross24；117 .340；115 .292/125 .207 副作用仍在；A2/B2/B3 淘汰 | **C R48 角度适配实验候选；未冻结** |
+
+## 4. 早期 `tiger_warrior` 管线资产（旧 55 骨/BONESTD，独立于当前 51 骨线）
+### 4.1 基准与全身角色
+| 资产 | 路径 | 关键数据 | 状态/来源 |
+|---|---|---|---|
+| **基础人体 v1（女性）** | `tiger_warrior/72_round67/baseline/base_human_v1.blend` / `.glb` | MD5 blend `60f8735111dd259cb61d0fb1fa288c03`、glb `d71e10f4421557fa06ef69373e3f88d3`；19 meshes 41,437v/41,249f（R6 报告）；BONESTD 55 骨；女性身体 MHBaseStd 9,174v；头 RetopoFlow 8,871v/8,798f（含 mouth_open/Eyelid 形态键）；已知头颈非水密、眼材质偏灰 | **A 正式冻结 Official Baseline v1（旧线）**；registry baseline/frozen；不适合当前 51 骨线直接使用 |
+| 猫娘旧成品 | `tiger_warrior/05_final/catgirl_final.glb`（MD5 `2b7212820360f5a0a82ca7cfcc377b1e`）；`06_godot/` | README 报告 7,668 面/5,409 顶点/20 骨+Idle；早期管线验证 | B/C 历史成品；非当前角色基线；配套 `03_blender` 脚本、`04_textures` |
+| 虎族女性战士完整组合 | `tiger_warrior/82_round77/cl_warrior_full_v77.glb`（MD5 `7b2c93721884a831d224a3995e0157c9`）；`83_round78/godot/` | 59 骨（BONESTD+4 尾骨实验）、31 蒙皮网格，含尾/尾孔裤/全套冻结装备/发型/兽耳；Godot 单 Skeleton | 旧线最新组合（含 experimental 尾）；非当前线 |
+| 旧线服装/装备（12 件 production frozen） | 见 §4.2 registry 表 | 均 BONESTD_v1 / base_human_v1 | **A 正式冻结（旧线）**（见 registry `tiger_warrior/asset_registry.json`） |
+| 男性基础人体候选 | `tiger_warrior/85_round80/exp/base_human_male_v1_candidate.blend` | 同源 MakeHuman hm08 + caucasian-male-young target；身体有条件通过，头/服装迁移未通过；整体 B；experimental 未入 registry | C 实验；未冻结 |
+| 男性头 A/B/C | `88_round83/exp/male_anime_head_body_v2.blend`（MD5 `12d51df000a58031593bf7b67939ad1d`，B 有条件，视觉基准）；`89_round84/exp/male_head_r84.blend`（C）；`92_round87/exp/male_headneck_schemeC_v1.blend`（C）；`96_round91/exp_trunc/head_trunc_z1530.blend`（可救性路线A） | PolyOne 头源派生；A 的颈残段领圈问题根因在 R91 查明；程序化男性化/耳/发失败 | C/D 实验；均未生产；PolyOne 许可待确认 |
+| 二次元头程序生成 | `16_anime_face/anime_head_female.blend`（MD5 `a0fdd1a4d11aeef7d83c6fc1bf500108`）、`anime_head_male.blend`（`532ac761b5495ff67fddbf707ec256e3`）；`17_female_head/female_head_v4.blend`（`ecf7f61b1b39f7aed2b55af1db5f600f`） | round11/12 实验；male 视觉不合格（round80 记录）；female v4 历史候选 | C/D 历史实验；未生产 |
+| 早期龙/犬/人形头 | `13_species_head/`、`14_dog_head/`、`15_humanoid_head/` | 犬头/物种头/人形头接口实验；round10 后转向二次元 | C/D 历史实验；未进入最终猫/虎角色 |
+
+### 4.2 tiger_warrior 正式冻结装备/模块（registry production/frozen；旧线）
+| 资产 ID | 名称 | 源文件 | MD5(blend) | 备注/已知问题 |
+|---|---|---|---|---|
+| `cl_torso_cuirass_v1` | 战士皮甲胸衣 | `65_round60/cl_warrior_cuirass_v1.blend` | `ea49721b…` | 领口折边近距轻微不规则 |
+| `cl_legs_pants_v1` | 战士皮裤 | `66_round61/cl_warrior_pants_v1.blend` | `10ff831f…` | 无记录；旧55骨体系，**不可用于当前51骨线** |
+| `cl_waist_belt_v1` | 腰带含扣具 | `67_round62/cl_warrior_belt_v1.blend` | `57c6bd33…` | 扣具多骨 LBS 极端轻漂移 |
+| `cl_feet_boots_v1` | 战士标准靴 | `73_round68/exp/cl_warrior_boots_v1.blend` | `4b82d964…` | 靴头近距轻微脚趾轮廓 |
+| `cl_hands_bracers_v1` | 皮革护腕/轻型护手 | `74_round69/exp/cl_hands_warrior_gloves_v1.blend` | `80687c2f…` | 非全指手套（文件名遗留） |
+| `cl_shoulder_pauldron_v1` | 左肩甲 | `75_round70/exp/cl_shoulder_warrior_pauldron_v1.blend` | `ca90713c…` | 单侧；静息上缘 ~18mm 嵌入胸衣；极限交臂可触胸 |
+| `cl_shoulder_pauldron_r_v1` | 右肩甲 | `76_round71/exp/cl_shoulder_warrior_pauldron_R_v1.blend` | `702a4763…` | 左肩镜像；继承左限制 |
+| `cl_head_warrior_circlet_v1` | 开放式额箍 | `77_round72/exp/cl_head_warrior_circlet_v1.blend` | `1bcf7c0d…` | 仅虎族头验证；近距下缘折角 |
+| `cl_back_warrior_cape_v1` | 短披风 | `78_round73/exp/cl_back_warrior_cape_v1.blend` | `d9e7215a…` | 布片悬垂；尾/披风交互已测 |
+| `cl_hair_tiger_warrior_v1` | 虎族女性短发 | `79_round74/exp/cl_hair_tiger_warrior_v1.blend` | `a2431b0a…` | 风格化发壳边缘较硬 |
+| `cl_ears_tiger_warrior_v1` | 虎族女性兽耳 | `80_round75/exp/cl_ears_tiger_warrior_v1.blend` | `24930acd…` | 厚壳三角虎耳 |
+| `cl_hair_tiger_warrior_earfit_v1` | 耳区适配发片 | `80_round75/exp/cl_hair_tiger_warrior_earfit_v1.blend` | `b9bd1d0c…` | 遮盖人耳 100%（报告） |
+| `cl_tail_tiger_warrior_v1` | 虎族女性尾巴 | `81_round76/exp/cl_tail_tiger_warrior_v1.blend` | `665068f0…` | **experimental**，需 ext_tail_01..04 衍生骨 |
+| `cl_legs_warrior_pants_tail_v1` | 尾孔裤变体 | `82_round77/exp/cl_legs_warrior_pants_tail_v1.blend` | `21c6186b…` | **experimental**（不改冻结裤原版） |
+| 尾巴控制器/适配器 | `82_round77/godot/tail_controller.gd`、`83_round78/godot/{runtime_adapter.gd,controller_procedural.gd,tail_profiles.gd}` | registry experimental/prototype | 未接入正式运行时（2D 战棋过渡） |
+| 其他 registry experimental | 见 `tiger_warrior/asset_registry.json`（共 29 条：1 baseline + 12 production + 16 experimental；13 frozen、12 experimental、2 rejected、1 prototype、1 superseded；登记更新至 round87；后续 round88–91 候选未入 registry） | — | 状态以 registry 与各轮 README 为准 |
+
+- **武器资产**：在 `role` 全量文件名与 tiger_warrior registry/装备目录中未发现独立武器/剑盾资产文件；如需武器属“尚未制作/未登记”，不要凭空补。
+- **其他兽耳/尾巴/发型/服装**：production 仅虎族女性短发、兽耳、耳区发片；尾巴/尾孔裤为 experimental；男性耳/发（round86/87）均淘汰实验；猫娘早期有发型/猫耳（`03_blender`/`05_final`，旧线实验，不是虎族 production）。
+
+## 5. 当前生产基线 vs 实验候选（回答关键问题）
+1. **可作为正式生产基线的资产**：
+   - 当前 AI 3D 线：**仅** `character_base_frozen/hipbase_R37_frozen_v1.blend`（A，范围=51骨基础人体髋部/上半身+下半身基础网格；不含膝部后续修正、不含正式裤装/鞋靴改进）。
+   - 旧线（不兼容当前线）：`tiger_warrior/72_round67/baseline/base_human_v1.blend`（旧 55 骨基础人体 v1）及 registry 12 件 production/frozen 虎族战士装备/发型/兽耳。
+2. **只通过历史专项测试、不是正式生产基线**：R30 脚部模块（A 级阶段收尾，未列正式冻结目录）；R36/R37 髋部候选（R37 源在 R38 才冻结）；R32 靴（B级基础模块通过）；R39/R40/R42 裤装（未达正式动态绑定）；R44 H1 / R47 B1 / R48 B1_smooth（人体膝部实验）。
+3. **文件只读但不应当当前最佳**：R13–R36 历史只读归档；R33/R34/R35 旧髋路线；R38–R48 淘汰方案留档（H3/H4/W2/W3/A1a/A1b/A2/B2/B3/P1/P2/DQ 等）；旧线 tiger_warrior 旧版本/失败男头。
+4. **尚无可靠生产基线的模块**：正式裤装动态绑定与裤装最终定版；膝部最终机制（R27 120° minA/115/125 连续性未收敛）；R32 鞋靴踝口动态修复；正式鞋靴/护具接入当前 51 骨线；正式多族/职业服装；男性二次元头部（旧线未通过）；当前线头发/兽耳/尾巴/武器/装饰未进入正式生产（R14/R15 等为历史头部阶段，未冻结）。
+5. **多候选必须分主/实验**：
+   - 人体：正式冻结 R37 髋部（`character_base_frozen`）；实验 H1（综合参考）、R47 B1、R48 B1_smooth（局部/角度适配）；R42/R41 为祖先对照。
+   - 裤装：R40 裤装 = 历史膝键基线；R42 裤装 = 对 R42 人体重适配版（与 R42 人体配套）；R39 A/w2/w4 为拓扑/权重方案；均未定版。**不要**将 R40 或 R42 单独称“正式冻结”。
+6. **历史重要资产/报告缺失**：核心报告与模型均能找到（R13–R48 manifest 4599 条一致）；未发现关键冻结文件丢失。历史 manifest 自引用条目（R45/R46/R47/R48 的 `md5/r*_manifest.txt` 自身旧哈希）是记录特性，非文件缺失；旧线部分轮次中间产物未逐一登记（状态不明）。`tiger_warrior/96_round91` 为旧线最新，2026-12-10 后无新轮（当前 ai3d 线从 2026-12-14 起）。
+7. **兼容风险**：见 `ASSET_DEPENDENCY_MAP.md` §兼容风险（51 vs 55/59骨、mu vs m、R26/MH 体量、R27 膝键版本、R42裤装键绑定R42人体 vs H1/B1、R32靴踝权重、R39拓扑A与裤装权重、尺度文档、PolyOne 许可）。

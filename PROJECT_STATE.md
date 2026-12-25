@@ -1,60 +1,45 @@
-# 项目状态总览（截至 R48）
+# 项目状态总览（截至 R49 盘点后）
 
-> 只记录现场已核实事实；详细证据见各轮目录（路径索引见文末）。最后更新：R48。
+> 只写现场已核实事实；详细证据见各轮目录与 `ASSET_CATALOG.md`。最后更新：R49 全量只读盘点。**“只读保护”不等于“正式生产冻结”。**
 
 ## 1. 项目定位与长期目标
-《兽裔王朝》3D 战棋角色资产：正常比例二次元人形兽裔，模块化、可绑定、可复用；成人标准身高采用 **1.75 m**（换算 0.354507 m/mu；1.70–1.80 m 为未来身高变体范围；禁止通过整体缩放冻结人体解决服装问题）。目标管线：基础人体（上半身+下半身+髋/膝变形）→ 基础裤装与鞋靴适配 → 多族/职业服装 → Godot 集成（尚未开始）。
+《兽裔王朝》3D 战棋角色资产：正常比例二次元人形兽裔，模块化、可绑定、可复用；目标管线：基础人体（上下半身+髋/膝）→ 基础裤装/鞋靴 → 多族/职业服装 → Godot 集成（尚未开始）。当前线采用 51 骨 `R37_Armature` 与模型空间单位 `mu`（1.75 m 标准 = 4.936438 mu，0.354507 m/mu；1.70–1.80 m 为未来身高变体范围；禁止缩放冻结人体解决服装问题）。
 
-## 2. 当前资产阶段
-- 上半身 R13–R24：R24 43 骨/36 网格，报告等级 B。
-- 下半身 R25–R32：正式装配 R32（63 MESH+25 EMPTY+1 ARMATURE，51 骨 `R32_Armature`）；R32 鞋靴只读冻结（踝部动态遗留：鞋筒100% ankle vs 小腿 shin，踝±20°鞋筒×小腿相交约88/86对，**未解决/未通过**）。
-- 髋部冻结：R37（`character_base_frozen/hipbase_R37_frozen_v1.blend`, MD5 `8512de7d…2821`，51骨，Hip45/60/75/90 精确四元数驱动）正式冻结只读；R38–R39 在此基础上完成一体式基础裤装（拓扑 A：2383 顶点/2336 四边面）与 ≤3 骨影响权重、28+ 修正键；R40/R42/R43 持续验证，R40 裤装仍为历史最佳裤装实验（R42 裤装为膝键重适配版，部分改善但拉伸未<2.0、自交未清零）。
-- 膝部专项 R41–R48：R27 膝部渐进键清零自交；R44 H1 为当前**整体最佳人体实验参考**；R47 B1 为 120° 局部机制候选；R48 B1_smooth 为角度适配新候选。
+## 2. 当前生产基线（严格区分）
+- **当前 51 骨 AI 3D 线唯一正式生产冻结**：`character_base_frozen/hipbase_R37_frozen_v1.blend`（A，R38 冻结，MD5 `8512de7d…`；51 骨、89 对象、Hip45/60/75/90 精确驱动、接口偏差0、双会话通过）。范围是髋部基础人体；不含 R41–R48 膝部实验键，不含正式裤装/鞋靴定版。
+- **旧线 `tiger_warrior/`（独立、不兼容当前 51 骨/mu 线）正式冻结**：`72_round67/baseline/base_human_v1.blend`（旧 55 骨女性基础人体 v1，A，MD5 `60f87351…`）+ `asset_registry.json` 中 12 件 production/frozen 虎族战士装备/发型/兽耳（旧 BONESTD_v1 55 骨，1.70m 级）。当前线**不得**直接混用旧线骨架/装备。
 
-## 3. 当前最佳人体参考 H1
-- 文件：`ai3d_review_r44/human_shared_envelope/R44_人体候选.blend`（= R44_human_A2_hybrid 副本，MD5 `99a85540…`；实验候选，非冻结）。
-- 方案：R26/R27 共享渐进包络 Lup=0.32 用于 30–110°，120° 保留 R42 原 Knee120 键；R26 原 12% 协同收缩仅随 120 键保留。
-- 指标（R27_Knee_L）：90° minA .429/emax1.99；110° .307/2.20；120° .291/2.91；自交 0；R26×R27 120=24、sit110 cross40、sit120 cross68；R27×R28=0；接口偏差 0；51骨/Rest/权重/拓扑未改。
-- 已知机制：110° 共享键 ring0 随 R26 同步旋转（均值31.1°），120° 原键 ring0 固定 0°；110→120 存在接口运动机制切换。
+## 3. 当前实验基线（全部未冻结，不可当生产资产）
+- **人体综合参考 H1**：`ai3d_review_r44/human_shared_envelope/R44_人体候选.blend`（MD5 `99a85540…`；R26/R27 共享包络 30–110° + 120° R42 键）：90 minA .429/emax1.99、110 .307/2.20、120 .291/2.91、sit110 cross40、接口0；仅人体参考，**不能直接配 R42 裤装**（R44 组合严重回归）。
+- **R47 B1**：`ai3d_review_r47/experiments/B_interface_constraint/R47_B1.blend`（MD5 `3eda0d03…`）：120° Hermite 位移约束，120 minA .327/maxE 2.906/cross24 不变/接口0；115 .292、125 .207 轻微副作用。
+- **R48 B1_smooth**：`ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`（MD5 `4c42ef0a…`）：120 .327、117 .340、maxE 2.906、cross 24/68、接口0、90/110/sit110 保留；115 .292、125 .207 副作用仍在；未冻结。
+- **裤装实验**：R40 `ai3d_review_r40/experiments/candidates/R40_pants_final_candidate.blend`（历史膝键基线）；R42 `ai3d_review_r42/R42_裤装候选.blend`（与 R42 人体配套；与组合验证同 MD5 `cd94e070…`）；均未达正式动态绑定，拉伸 2.45–3.01 未<2.0、自交未清零；R44 P1/P2 局部平滑无净收益淘汰。
+- **最可靠组合**：R42 人体 + R42 裤装（`ai3d_review_r42/R42_组合验证.blend`）；R32 基础靴为 B 级历史只读参照（`ai3d_review_r32/experiments/R32_boot_assembly.blend`，MD5 `48433dd5…`），不是正式生产冻结，踝口动态问题未修。
 
-## 4. R47 B1 与 R48 B1_smooth 定位
-- B1：`ai3d_review_r47/experiments/B_interface_constraint/R47_B1.blend`（MD5 `3eda0d03…`）：对 R27 Knee120 键 ring1–3 沿 36 列做 Hermite 位移约束（d0=0, m0=0, d4 原位移, m4=0.5(d4−d3)），ring0/ring4+ 不变；120° minA .327（+0.036）、maxE 2.906 不变、cross 不变、接口0、无膨胀；115 .292（H1 .296）、125 .207（H1 .216）轻微副作用。
-- R48 B1_smooth：`ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`：在 H1 上添加独立 `KneeB1Angle_{L,R}_Corrective` 键（delta = B1_120 − H1_120），由角度中枢 + smoothstep gate 110→120 驱动；120° .327/2.906/cross24；117° **.340**（H1 .294/B1 .300）；115 .292、125 .207 副作用仍在；接口全0；双会话 JSON+像素持久化 passed=true。
+## 4. 各模块生产状态
+- 上半身：R13–R24 模块链完成；R24 上半身 43 骨/36 网格，等级 **B**（审查包已更正误写 A）；R37 冻结人体继承其上半身。
+- 下半身：R25 骨盆（PELVIS_SOCKET 122点）→ R26 大腿 → R27 膝（396v/360quads/11环×36列，KNEE_SOCKET/SHIN_SOCKET）→ R28 小腿 → R29/R30 脚掌+五趾（R30 阶段等级 A，未入正式冻结）→ R31/R32 鞋靴（B 级基础模块通过）；接口环各 36 点，Rest 偏差 0。
+- 髋部：R34–R37 收敛，R37 候选于 R38 正式冻结（见 §2）。
+- 膝部：R41 渐进键→R42 协同→R43 诊断→R44 H1→R45/H46 淘汰/机理性诊断→R47 B1→R48 B1_smooth；均实验；120° minA 最佳 .327（未达 .45/.35），115/125 轻微副作用未解；根因为 ring0 固定接口/ring1–2 权重过渡/渐进目标边界层耦合（R46/R48）。
+- 旧线其他：猫娘旧成品 `tiger_warrior/05_final/catgirl_final.glb`（20骨验证）；男性基础人体 round80 候选（B，experimental）；男性头 round83 B（PolyOne 视觉基准）/84–87 C失败/91 根因；尾巴/尾孔裤/控制器 experimental；旧线全部明细见 `ASSET_CATALOG.md` §4。
+- 未开始/无可靠生产基线：正式裤装动态绑定、膝部最终机制、R32 踝口修复、当前线正式鞋靴/护具/头发/兽耳/尾巴/武器、多族与职业服装、Godot 集成。
 
-## 5. R27 膝部当前根因判断（R46–R48）
-- 拓扑：396顶点/360四边面/528边；11环×36列；环间距~0.028mu、rest aspect 1.09–1.24 均匀；接口环各36边；无异常拓扑缺陷。
-- 权重：各环 shin 均值 0→0.098→…→1.000，梯度 0.086–0.116 均匀（最陡中段5–7），膝后与全环一致。
-- 120°最差面在 ring1–2（紧邻固定上接口 ring0，shin权0.1/0.2），非权重最陡处、非拓扑稀密；面面积比与Δw相关性弱(0.07–0.23)。
-- 机制：固定上接口边界层 + 环1–2权重过渡 + 渐进目标的位移边界层耦合；Hermite 位移约束可有限改善（.291→.327），改变环向旋转渐进（A1）或持续随动（A2）均无效/转移。
+## 5. 关键遗留问题
+1. 膝部 120° minA（最佳 .327）未达目标、115/125 副作用；110→120 接口机制切换未消除；H1/B1/B1_smooth 均实验。
+2. 裤装自交/拉伸 >2.0 未解；R42 裤装键与 R42 膝形强耦合，不能用于 H1/B1；需按最终人体重适配。
+3. R32 鞋靴踝口：鞋筒 100% ankle vs 小腿 shin，±20° 鞋筒×小腿约 88/86 对相交，未修、未标通过。
+4. 旧线男性二次元头未通过（PolyOne 颈残段/许可待确认）；旧线 55 骨/单位与当前线不兼容。
+5. 历史文档冲突：R33 尺度文档 1.75m 仍写提案；R45–R48 manifest 自引用条目旧哈希；R44 组合验证文件与 H1 同 MD5（对象级待确认）。
 
-## 6. 已淘汰方向（要点）
-- DQ / Preserve Volume（R43）：无收益且与修正键过冲冲突。
-- R27 局部径向/切向膨胀/收缩（R45 H3/H4）：120 minA 反降。
-- R27 权重重分配 W2/W3（R46）：恶化/转移；W1 无变化。
-- R45/H4 平滑过渡、R48 B2 集中、B3 窗口（122崩坏）、A2 持续随动（120 minA .249）。
-- 裤装简单目标平滑 P1、权重精修 P2（R44）：未获净收益；R45–R48 规则禁止裤装改动。
+## 6. 下一步方向（待审查下发，R49 未启动 R50）
+- 人体膝部：先解决 B1_smooth 115/125 一致性与 110→120 机制切换（不动 R26/R28、R27 拓扑/权重/Rest/接口、不膨胀、不重复 DQ/W/H3/H4/B2/B3）；暂不以 H1/B1 直接启动裤装重适配。
+- 裤装：待人体稳定后重算膝/坐姿键并做动态验收；不重做整套/不拆模块，除非证据。
+- 禁止：改冻结资产/历史报告/模型脚本；调用外部模型；进 Godot；自动启动下一轮。
 
-## 7. 冻结 vs 实验
-- **正式冻结只读**：R13–R37（含 R37 髋部冻结）、R32 鞋靴、R38–R39 基础裤装候选、R40/R41/R42/R43/R44/R45/R46/R47 全部历史资产与报告。
-- **实验候选（未冻结）**：H1、R47 B1、R48 B1_smooth、R40/R42 裤装实验候选；不可当生产资产。
-- 每轮冻结核对见各轮 md5/；R48 end 应 ALL_OK=true（R45–R47 自引用 manifest 条目按历史特性排除）。
-
-## 8. 尚未解决问题
-1. 人体 120° minA 未达 0.45（最佳 .327），115/125 轻微副作用；110→120 接口机制切换未消除。
-2. 全身/膝部基础人体尚未正式冻结（R37 仅髋部冻结；R41–R48 仍实验）。
-3. 裤装自交/拉伸 >2.0、坐姿/膝120部分回归未解决；裤装尚未基于最终人体重适配。
-4. R32 鞋靴踝口动态问题独立未修；R27 历史膝问题由膝部修正键部分管理但基础仍实验。
-5. 头/肩手整改、正式裤装动态绑定、八族/职业服装、Godot 集成都未开始。
-
-## 9. 下一轮方向与禁止事项
-- RP49（待审查下发，未启动）：建议继续 115/125 一致性（平滑角度窗口/局部目标与权重联合，不膨胀、不改 R26/R28、不改拓扑）；不在 120 .327 稳定前启动裤装重适配。
-- 禁止：修改 R13–R47 冻结资产；改 R27 拓扑/权重/Rest/骨架/接口；DQ、R45/R46 淘汰机制、无假设参数扫描；裤装/鞋靴改动；调用 GLM/千问；进 Godot；自动启动 R49。
-
-## 10. 关键路径索引
-- 冻结髋/人体基线：`character_base_frozen/hipbase_R37_frozen_v1.blend`、`character_base_frozen/README.md`
-- 髋/裤装：`ai3d_review_r37/`、`ai3d_review_r38/`、`ai3d_review_r39/`、`ai3d_review_r40/`、`ai3d_review_r42/`、`ai3d_review_r43/`、`ai3d_review_r44/`
-- H1：`ai3d_review_r44/human_shared_envelope/R44_人体候选.blend`
-- 膝部机制：`ai3d_review_r41/`、`ai3d_review_r42/`、`ai3d_review_r45/`、`ai3d_review_r46/`、`ai3d_review_r47/`、`ai3d_review_r48/`
-- R47 B1：`ai3d_review_r47/experiments/B_interface_constraint/R47_B1.blend`
-- R48 B1_smooth：`ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`；报告 `ai3d_review_r48/README.md`
-- 决策日志：`DECISION_LOG.md`
+## 7. 重要资产索引入口
+- 全量资产目录与分类：`ASSET_CATALOG.md`（R49 产出，公共文档仓库同步）
+- 决策历史：`DECISION_LOG.md`；全量盘点：`ai3d_asset_catalog_r49/README.md`
+- R1–R12/R13–R48 轮次索引：`ai3d_asset_catalog_r49/HISTORICAL_ROUND_INDEX.md`；依赖/风险：`ASSET_DEPENDENCY_MAP.md`；差异清单：`DISCREPANCY_REPORT.md`；文件清单：`ai3d_asset_catalog_r49/inventory.json`
+- 正式冻结：`character_base_frozen/hipbase_R37_frozen_v1.blend`（当前线）；`tiger_warrior/72_round67/baseline/base_human_v1.blend` + `tiger_warrior/asset_registry.json`（旧线）
+- 实验：H1 `ai3d_review_r44/human_shared_envelope/R44_人体候选.blend`；B1 `ai3d_review_r47/experiments/B_interface_constraint/R47_B1.blend`；B1_smooth `ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`；裤装 `ai3d_review_r40/experiments/candidates/R40_pants_final_candidate.blend`、`ai3d_review_r42/R42_裤装候选.blend`
+- 历史轮次目录：`ai3d_review_r1/`…`ai3d_review_r48/`；早期管线：`tiger_warrior/`
