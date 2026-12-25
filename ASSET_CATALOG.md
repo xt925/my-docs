@@ -5,7 +5,7 @@
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
-- **早期完整管线（`tiger_warrior/`，107 个子目录：01–21 阶段 + 22_round17…96_round91 + legacy_tiger）**：旧 55 骨 `BONESTD_v1`（54 标准 + ext_jaw；另 54 骨 BoneStandard v1 文档）、1.70 m 级 MakeHuman/自定义流程，产出虎族女性基础人体 v1、11 件正式冻结战士装备/发型/兽耳、猫娘旧原型、PolyOne 男性头等；与当前 51 骨/mu 线**骨架/单位/权重/接口均不兼容**，不得直接混用。
+- **早期完整管线（`tiger_warrior/`，107 个子目录：01–21 阶段 + 22_round17…96_round91 + legacy_tiger）**：旧 55 骨 `BONESTD_v1`（54 标准 + ext_jaw；另 54 骨 BoneStandard v1 文档）、1.70 m 级 MakeHuman/自定义流程，产出虎族女性基础人体 v1、12 件正式冻结 production/frozen 模块（胸衣、皮裤、腰带、靴、护腕、左右肩甲、额箍、短披风、发型、兽耳、耳区发片；尾巴/尾孔裤/控制器为 experimental，不计入 12 件）、猫娘旧原型、PolyOne 男性头等；与当前 51 骨/mu 线**骨架/单位/权重/接口均不兼容**，不得直接混用。
 - 外部 AI 源与输入：`hunyuan3D_2.1/`、`tripo/`、`meshy/`（空）、`狼族少年多视图-tripo生成/`、`狼族少年.png`、`ai3d_input_r1/`、`ai3d_input_r8/`。
 - 其他位置：`/Users/wanshi/Documents/github/Echoes-of-Evolution`（Godot 游戏工程，非本轮审计对象；有用户既有未提交修改，本轮未触碰）；`/Users/wanshi/Documents/github/my-docs`（公共文档仓库，branch main，origin `https://github.com/xt925/my-docs.git`，本轮更新前工作区干净）。
 
@@ -13,8 +13,8 @@
 | 类别 | 含义 | 本轮确认的代表资产 |
 |---|---|---|
 | **A 正式生产冻结** | 有冻结声明+真实文件+MD5/验证；可作为后续生产基线 | 当前线：`character_base_frozen/hipbase_R37_frozen_v1.blend`（R38 正式冻结，A）；旧线：`tiger_warrior/72_round67/baseline/base_human_v1.blend`（A，旧 55 骨管线）及其 registry 12 件 production/frozen（胸衣/皮裤/腰带/靴/护腕/左右肩甲/额箍/披风/发型/兽耳/耳区发片） |
-| **B 历史冻结/只读保留** | 历史上要求只读保护或曾为阶段最终候选，但不是正式生产冻结 | R13–R36 全部历史目录资产；R37 源候选（同 MD5 后被 R38 冻结）；R32 基础靴（B级基础模块通过，非正式冻结）；R38/R39 裤装静态/权重候选；R40 裤装候选；R41/R42 人体与裤装候选；R44–R48 全部实验资产/报告（read-only 保护） |
-| **C 实验候选** | 有实验价值、未冻结，不能直接生产 | H1（R44 人体候选）；R42 裤装候选；R47 B1；R48 B1_smooth；R40 裤装候选；R45 H3/H4（已淘汰仅留档）；R48 A2/B2/B3（淘汰）；旧线男性人体 bundle（`85_round80/exp/base_human_male_v1_candidate.blend`，B 有条件通过，experimental）；男性头部 A/B/C（实验/未注册）；尾巴/尾孔裤/控制器（experimental） |
+| **B 历史冻结/只读保留** | 历史上要求只读保护或曾为阶段最终候选，但不是正式生产冻结 | R13–R36 全部历史目录资产；R37 源候选（同 MD5 后被 R38 冻结）；R32 基础靴（B级基础模块通过，非正式冻结；仅历史只读保护） |
+| **C 实验候选** | 有实验价值、未冻结，不能直接生产（历史只读保护≠通过/冻结） | H1（R44 人体候选）；R42 裤装候选；R40 裤装候选；R38/R39 裤装静态/权重候选（实验；历史只读保护）；R41/R42 人体与裤装候选；R44–R48 全部实验候选/报告（含 H3/H4、W2/W3、A1a/A1b、B1、B1_smooth 等，均已淘汰者另见 D）；R47 B1；R48 B1_smooth；旧线男性人体 bundle（`85_round80/exp/base_human_male_v1_candidate.blend`，B 有条件通过，experimental）；男性头部 A/B/C（实验/未注册）；尾巴/尾孔裤/控制器（experimental） |
 | **D 已淘汰** | 有明确淘汰结论与原因 | R43 DQ/Preserve Volume；R45 H3/H4；R46 W2/W3（W1 无收益）；R47 A1a/A1b；R48 A2/B2/B3；R44 P1/P2 裤装局部修复；R33 全身候选（C级失败实验）；R34 Scheme1 骨盆拆分；R6 PolyOne 头直接烘焙；旧线 MarFab 高模、PolyOne 男性头 round84/86/87 失败候选、程序化发型/椭球耳、男性头部程序生成等 |
 | **E 原始来源资产** | 外部源/参考/AI 重建输入，非成品 | MakeHuman hm08 `base.obj`+`rig.default.json`（CC0）；PolyOne `free_pack_anime_head.blend`（许可说法冲突，实验）；`狼族少年.png` 参考设定板；`hunyuan3D_2.1/*`（单图/多视图/部件拆分 GLB/FBX/OBJ，含 4K PBR）、`tripo/*`（单图/多视图/狼耳人设 FBX/GLB/OBJ）、`狼族少年多视图-tripo生成/*.jpeg`；旧线 `01_refs`、`02_sf3d`（Stable Fast3D 多角色试验） |
 | **F 状态待确认** | 文件存在但来源/最终版本证据不足 | `hunyuan3D_2.1/部件拆分/*`（来源轮次未确认）；`tripo/狼耳人设3d模型*` 与 `tripo/部件拆分/*`（未在报告找到明确验收）；旧线大量中间轮次实验 blend/glb（未逐项登记 registry）；`legacy_tiger/`（早期9号老虎全套，状态不明/历史保留）；`ai3d_review_r6/head_retopology.glb/obj`（实验导出，是否被采用无证据）；`PROJECT_STATE` 中未列出的历史文件 |
@@ -95,7 +95,7 @@
 | R45 H3/H4 | `ai3d_review_r45/human/experiments/R45_H3_*.blend`、`R45_H4_f020.blend` | H3 各强度 120 minA .097–.246；H4 115 .355 但 120 .220；淘汰 | D |
 | R46 W1–W3 | `ai3d_review_r46/experiments/weight/R46_W_W1/W2/W3a/W3b.blend` | W1 指标同 H1；W2/W3 恶化/转移 | D（W1 无收益） |
 | **R47 B1** | `ai3d_review_r47/experiments/B_interface_constraint/R47_B1.blend`（MD5 `3eda0d030d1cf59b4966a34b1dd8cc91`） | 120 键 ring1–3 Hermite 位移约束；120 minA .327/maxE2.906/cross24不变/接口0；115 .292、125 .207 轻微副作用；A1a/A1b 淘汰 | C 局部机制候选；未冻结 |
-| **R48 B1_smooth** | `ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`（MD5 `4c42ef0a3224b2d341108b6eb9d0bc5c`） | H1 + `KneeB1Angle_{L,R}` 独立键 + smoothstep 110–120 门控；120 .327/2.906/cross24；117 .340；115 .292/125 .207 副作用仍在；A2/B2/B3 淘汰 | **C R48 角度适配实验候选；未冻结** |
+| **R48 B1_smooth** | `ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`（MD5 `4c42ef0a3224b2d341108b6eb9d0bc5c`） | H1 + `KneeB1Angle_{L,R}` 独立键 + smoothstep 110–120 门控；120 .327/2.906/cross24；117 .340；115 .292/125 .207 副作用仍在；A2/B2/B3 淘汰；**R50 复核新增：117/118/119 收益 .340/.354/.349，但 127/130° 自交 17/24（H1=0），115/125 与 H1 差 -.0034/-.0092 为确定性局部几何差异（非噪声）；R50 无新候选优于它** | **C 角度适配实验候选（R50 后仍保留但未冻结；130° 自交限制）** |
 
 ## 4. 早期 `tiger_warrior` 管线资产（旧 55 骨/BONESTD，独立于当前 51 骨线）
 ### 4.1 基准与全身角色

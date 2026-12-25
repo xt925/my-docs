@@ -74,7 +74,17 @@
 
 ## R49｜全量建模资产盘点与历史档案补全
 - 性质：只读审计 + 项目文档整理；无建模/拓扑/权重/骨架/材质修改，未启动 R50，未调用外部模型/API，未进 Godot。
-- 主要发现：全量扫描 role 11,896 文件 / 13.2GB / 58 个建模相关顶层目录 + tiger_warrior 107 子目录；R13–R48 manifest 4599 条一致；关键 37 项 MD5 核对（冻结/候选/旧线 registry 全部一致）；PROJECT_STATE 原把只读保护误归正式冻结、遗漏 R1–R12 与旧线 `tiger_warrior`、R40“最佳裤装”表述需修正；旧线 registry 29 条（1 baseline+12 production+16 experimental；更新至round87，round88–91未入）；PolyOne 许可待确认；my-docs 更新前干净，本轮更新三文档未提交/未推送；Echoes-of-Evolution 用户既有修改未触碰。
+- 主要发现：全量扫描 role 11,896 文件 / 13.2GB / 59 个非隐藏顶层目录（R49 扫描快照，不含交付目录；含交付目录 60；R50 新增 ai3d_review_r50 后当前 61）其中 59 均为建模相关/审查/输入目录 + tiger_warrior 107 子目录；R13–R48 manifest 4599 条一致；关键 37 项 MD5 核对（冻结/候选/旧线 registry 全部一致）；PROJECT_STATE 原把只读保护误归正式冻结、遗漏 R1–R12 与旧线 `tiger_warrior`、R40“最佳裤装”表述需修正；旧线 registry 29 条（1 baseline+12 production+16 experimental；更新至round87，round88–91未入）；PolyOne 许可待确认；my-docs 更新前干净，本轮更新三文档未提交/未推送；Echoes-of-Evolution 用户既有修改未触碰。
 - 保留/状态：当前线正式冻结仅 `character_base_frozen/hipbase_R37_frozen_v1.blend`（A）；旧线正式冻结 `base_human_v1`+12件装备（A，独立不兼容）；H1/R47 B1/R48 B1_smooth/R42裤装均实验未冻结。
 - 交付：`/Users/wanshi/Documents/role/ai3d_asset_catalog_r49/`（README、FULL_DIRECTORY_INVENTORY、ASSET_CATALOG、HISTORICAL_ROUND_INDEX、ASSET_DEPENDENCY_MAP、DISCREPANCY_REPORT、inventory.json/csv、key_checksums.json、manifest_integrity_R13_R48.json、UPDATES.md）；同步文档：role 根与 `/Users/wanshi/Documents/github/my-docs/{PROJECT_STATE,DECISION_LOG,ASSET_CATALOG}.md`。
 - 阶段等级：本轮为审计/档案补全，不改变任何技术候选阶段；旧线/当前线证据缺口见 DISCREPANCY_REPORT。
+
+## R50｜膝部角度适配稳定性与局部优化 + R49 文档勘误
+- 性质：文档勘误 + 只读基线复核 + 最多 3 个角度门控预筛；不改冻结人体/裤装/鞋靴/R27 拓扑权重Rest/接口；无新候选通过预筛。
+- R49 勘误：ASSET_CATALOG 旧线 production/frozen 统一为 **12 件**（胸衣/皮裤/腰带/靴/护腕/左右肩甲/额箍/披风/发型/兽耳/耳区发片；尾巴/尾孔裤/控制器 experimental 不计入）；顶层目录数由误写 58 更正为 **59**（R49扫描时不含交付目录；含交付目录60；R50后61）；R38/R39 裤装候选统一归 **C 实验**（历史只读保护不等于 B 级通过/正式冻结），B 类仅保留历史只读/阶段冻结非正式项（R13–R36归档、R37源候选、R32靴B级）；PROJECT_STATE 修正 `R45/H46`→`R45/R46`；R49 交付目录文件与 manifest 未改（保持历史 manifest 完整），勘误写入当前项目文档（role+my-docs）与 R50 README/UPDATES。
+- Git 核查（R50 开始时只读）：my-docs branch main，HEAD=origin=`acb7ea6f26f9bdd7a5a2ea035245ecd867aed24f`，ASSET_CATALOG.md 已在 HEAD，工作树干净；git ls-remote origin 与 HEAD 一致；此前网页/Raw 不一致无法从本地复现，按远端 ref 已一致记录（网页缓存可能滞后，不断言）。
+- 基线复现（两独立 Blender 进程）：H1/B1/B1_smooth 90/110/115/117/120/122/125 数值与 R48 一致（如 115 .29562/.29225、117 .29419/.34021、120 .29068/.32696、125 .21638/.20720）；B1_smooth 门控实测 115=.5/117=.784/120=1/≥120=1；接口最大分离 ≤1e-6 mu（浮点误差），R27 自交 0（≤125°），但 127/130° 自交 17/24（H1=0）为新发现。
+- 稳定性诊断：H1 vs B1_smooth 115/125 差异是确定性局部几何差异（非浮点噪声/采样误差）：最差面索引切换（115: H1 face54 ring1 → B1s face126 ring3；125: H1 face88 ring2 → B1s face127 ring3）；108 顶点位移，最大 0.0226/0.0436 mu、均值 0.0034/0.0065；ring0/ring4 不变，ring2/3 旋转变化（115: 25.69→28.74 / 34.28→38.50；125: 10.49→14.92 / 19.58→26.73）；ring3-4 面面积比下降未转移为自交（≤125），但 127/130 自交新增。
+- R50 新方案预筛（均淘汰，未进入完整验证）：P1 gate 后移 ss((A-112)/8)：115 .280（差于 B1smooth .292/H1 .296）、117 .294（丢失 .340 收益）、120 .327、125 .207；P2 120°后向 0.55 衰减（125/130 保持0.55，非归零）：115/117/120 保持，但 122 .180/123 .129/125 .126/130 .066 崩坏；P3=P1+P2：115 .280/117 .294 且 122–130 崩坏；均淘汰。
+- 最终：无新候选；保留 **R48 B1_smooth** 为角度适配实验候选（限制：115/125 轻微负收益、127/130 自交 17/24、120 .327 未达 .35/.45），H1 仍为整体最稳参考；不建议进入裤装重适配；R32 鞋靴问题独立未修。
+- 持久化：B1_smooth 双全新进程 JSON 一致、关键渲染逐像素一致，`ai3d_review_r50/persistence_validation.json` passed=true。冻结校验 R13–R49 `md5/frozen_end.txt` ALL_OK=true（4599+ 条，历史 manifest 未改）。证据：`ai3d_review_r50/`。

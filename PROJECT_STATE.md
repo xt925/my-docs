@@ -12,7 +12,7 @@
 ## 3. 当前实验基线（全部未冻结，不可当生产资产）
 - **人体综合参考 H1**：`ai3d_review_r44/human_shared_envelope/R44_人体候选.blend`（MD5 `99a85540…`；R26/R27 共享包络 30–110° + 120° R42 键）：90 minA .429/emax1.99、110 .307/2.20、120 .291/2.91、sit110 cross40、接口0；仅人体参考，**不能直接配 R42 裤装**（R44 组合严重回归）。
 - **R47 B1**：`ai3d_review_r47/experiments/B_interface_constraint/R47_B1.blend`（MD5 `3eda0d03…`）：120° Hermite 位移约束，120 minA .327/maxE 2.906/cross24 不变/接口0；115 .292、125 .207 轻微副作用。
-- **R48 B1_smooth**：`ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`（MD5 `4c42ef0a…`）：120 .327、117 .340、maxE 2.906、cross 24/68、接口0、90/110/sit110 保留；115 .292、125 .207 副作用仍在；未冻结。
+- **R48 B1_smooth**：`ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`（MD5 `4c42ef0a…`）：120 .327、117 .340、maxE 2.906、cross 24/68、接口0、90/110/sit110 保留；115 .292、125 .207 轻微副作用仍在；未冻结。**R50 复核**：117/118/119=.340/.354/.349，115/125 差异为确定性局部几何（非浮点噪声），但 127/130° 自交 17/24（H1=0）为新发现限制；R50 的 P1/P2/P3 角度方案预筛均失败，无新候选，仍保留 B1_smooth 为角度适配实验候选、H1 为整体最稳参考。
 - **裤装实验**：R40 `ai3d_review_r40/experiments/candidates/R40_pants_final_candidate.blend`（历史膝键基线）；R42 `ai3d_review_r42/R42_裤装候选.blend`（与 R42 人体配套；与组合验证同 MD5 `cd94e070…`）；均未达正式动态绑定，拉伸 2.45–3.01 未<2.0、自交未清零；R44 P1/P2 局部平滑无净收益淘汰。
 - **最可靠组合**：R42 人体 + R42 裤装（`ai3d_review_r42/R42_组合验证.blend`）；R32 基础靴为 B 级历史只读参照（`ai3d_review_r32/experiments/R32_boot_assembly.blend`，MD5 `48433dd5…`），不是正式生产冻结，踝口动态问题未修。
 
@@ -20,7 +20,7 @@
 - 上半身：R13–R24 模块链完成；R24 上半身 43 骨/36 网格，等级 **B**（审查包已更正误写 A）；R37 冻结人体继承其上半身。
 - 下半身：R25 骨盆（PELVIS_SOCKET 122点）→ R26 大腿 → R27 膝（396v/360quads/11环×36列，KNEE_SOCKET/SHIN_SOCKET）→ R28 小腿 → R29/R30 脚掌+五趾（R30 阶段等级 A，未入正式冻结）→ R31/R32 鞋靴（B 级基础模块通过）；接口环各 36 点，Rest 偏差 0。
 - 髋部：R34–R37 收敛，R37 候选于 R38 正式冻结（见 §2）。
-- 膝部：R41 渐进键→R42 协同→R43 诊断→R44 H1→R45/H46 淘汰/机理性诊断→R47 B1→R48 B1_smooth；均实验；120° minA 最佳 .327（未达 .45/.35），115/125 轻微副作用未解；根因为 ring0 固定接口/ring1–2 权重过渡/渐进目标边界层耦合（R46/R48）。
+- 膝部：R41 渐进键→R42 协同→R43 诊断→R44 H1→R45/R46 淘汰/机理性诊断→R47 B1→R48 B1_smooth→R49 盘点→R50 稳定性复核；均实验；120° minA 最佳 .327（未达 .45/.35），115/125 轻微副作用未解，R50 发现 127/130° 自交 17/24；根因为 ring0 接口运动/ring1–2 权重过渡/渐进目标边界层耦合（R46/R48）。
 - 旧线其他：猫娘旧成品 `tiger_warrior/05_final/catgirl_final.glb`（20骨验证）；男性基础人体 round80 候选（B，experimental）；男性头 round83 B（PolyOne 视觉基准）/84–87 C失败/91 根因；尾巴/尾孔裤/控制器 experimental；旧线全部明细见 `ASSET_CATALOG.md` §4。
 - 未开始/无可靠生产基线：正式裤装动态绑定、膝部最终机制、R32 踝口修复、当前线正式鞋靴/护具/头发/兽耳/尾巴/武器、多族与职业服装、Godot 集成。
 
