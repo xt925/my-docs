@@ -74,6 +74,23 @@
 | R57 持久化副本 | `ai3d_review_r57/experiments/R57_persist_{W0,D1_1}.blend` | 见 `data/key_files_md5.json` | 持久化回存副本；非新版本；非生产 |
 | R57 数据/报告 | `ai3d_review_r57/{README.md,baseline_reproduction.md,seven_ring_topology_audit.md,ring_deformation_analysis.md,arc_length_analysis.md,weight_sensitivity_audit.md,fold_mechanism_research.md,prototype_validation.md,final_comparison.md,next_stage_plan.md,document_sync_audit.md,data/,screenshots/,md5/,manifest/}` | 见 `md5/r57_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
 
+## 0.7 R58 膝后结构方案比较实验资产（experimental/diagnostic；追加登记，不改写 R49 目录）
+
+| 资产 | 路径（相对 role） | MD5 | 状态/说明 |
+|---|---|---|---|
+| R58 W0 基线副本 | `ai3d_review_r58/experiments/R58_W0.blend` | `0af453ccb5c8a7b74ede4fe1b4ab22cf` | =R57 W0 字节副本；实验/未冻结/非生产 |
+| A1 增环1/腿 | `ai3d_review_r58/experiments/R58_A1.blend` | `ed01a1e3a2fd8d4679a65802a93b7b96` | experimental；band1 加1环+后鼓.035，静态通过、动态严重回归→D 淘汰 |
+| A2 增环2/腿 | `ai3d_review_r58/experiments/R58_A2.blend` | `d1cb825c4bdfe00f0bbe5b7777336e1b` | experimental；band1 加2环+后鼓.032，静态通过、动态严重回归→D 淘汰 |
+| B1 非均匀重排 α.35 | `ai3d_review_r58/experiments/R58_B1.blend` | `2888f6dc08f8b414787166b718adcb1f` | experimental；静态通过，局部混合收益无整体净收益→诊断淘汰 |
+| **B2 非均匀重排 α.70（最佳C诊断）** | `ai3d_review_r58/experiments/R58_B2.blend` | `68bda74a74470892f2aff0b247686838` | **experimental C级诊断候选**；knee90 self41→0、A self −16.4%/pen −5.7%，但110/115 body/fold/sit 限制、未达R56阈值；非生产/未冻结 |
+| C1 后缩5% | `ai3d_review_r58/experiments/R58_C1.blend` | `2323775f6fb81bc2e56c056349878a30` | experimental；无净收益→淘汰 |
+| C2 后外鼓.03 | `ai3d_review_r58/experiments/R58_C2.blend` | `0c764aff8a4efa637f85a1af9bdf36d6` | experimental；高角自交/折叠暴增→D 淘汰 |
+| C3 后外+前内 | `ai3d_review_r58/experiments/R58_C3.blend` | `914307f0089deb2889cac744d87f34a9` | experimental；严重回归→D 淘汰 |
+| 组合候选 | 未生成 | — | 无路线达明确整体净收益/阈值，未进入组合 |
+| R58 AI 输入/输出 | `ai3d_review_r58/ai_inputs/`、`ai_outputs/` | 空清单 | 混元/Tripo 均 0 调用；未保存任何密钥 |
+| R58 持久化副本 | `ai3d_review_r58/experiments/R58_persist_{W0_1,B2_1,B2_2}.blend` | 见 `data/key_files_md5.json` | 持久化回存副本；非新版本/非生产 |
+| R58 数据/报告 | `ai3d_review_r58/{README.md,baseline_reproduction.md,arc_length_model_review.md,structure_design_comparison.md,ring_addition_audit.md,ring_redistribution_audit.md,cross_section_geometry_audit.md,ai_geometry_exploration.md,weight_mapping_audit.md,dynamic_validation.md,final_comparison.md,next_stage_plan.md,document_sync_audit.md,data/,screenshots/,md5/,manifest/}` | 见 `md5/r58_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
