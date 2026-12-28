@@ -91,6 +91,16 @@
 | R58 持久化副本 | `ai3d_review_r58/experiments/R58_persist_{W0_1,B2_1,B2_2}.blend` | 见 `data/key_files_md5.json` | 持久化回存副本；非新版本/非生产 |
 | R58 数据/报告 | `ai3d_review_r58/{README.md,baseline_reproduction.md,arc_length_model_review.md,structure_design_comparison.md,ring_addition_audit.md,ring_redistribution_audit.md,cross_section_geometry_audit.md,ai_geometry_exploration.md,weight_mapping_audit.md,dynamic_validation.md,final_comparison.md,next_stage_plan.md,document_sync_audit.md,data/,screenshots/,md5/,manifest/}` | 见 `md5/r58_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
 
+## 0.8 R59 膝后有效弯曲路径与中性轴重构实验资产（experimental/diagnostic；追加登记，不改写 R49 目录）
+
+| 资产 | 路径（相对 role） | MD5 | 状态/说明 |
+|---|---|---|---|
+| R59 G1 后侧纵向重分布（D淘汰） | `ai3d_review_r59/experiments/R59_G1.blend` | `7e18e1bea47d7754ff2c9cc3e42f1f54` | experimental；后扇区路径延长显著但动态严重回归（A self 2803、90/110/120 self 51/87/127、emax>2.8）→D 淘汰留档 |
+| **R59 G2 中性轴/截面中心前移（R59新最佳C诊断）** | `ai3d_review_r59/experiments/R59_G2.blend` | `c3482a8321be20db4cc32ba4f3b7560b` | **experimental C级诊断**；A self 2364/fold453、75/90/110/120 self 0/29/64/77、110 body288/pen72；120 body+10/front拉伸增，未达阈值；非生产/未冻结 |
+| R59 W1 全跨度权重实验（C诊断） | `ai3d_review_r59/experiments/R59_W1.blend` | `161881d7d169e761405b80c65be8aa14` | experimental；G2 几何不变，R0–R6 全跨度 thigh/shin α=.25（384顶点变化）；无明确整体净收益→停止权重线、不组合；C 留档 |
+| R59 对照（只读输入） | `ai3d_review_r58/experiments/R58_W0.blend`、`R58_B2.blend` | `0af453ccb5c8a7b74ede4fe1b4ab22cf` / `68bda74a74470892f2aff0b247686838` | W0 主对照；B2 整体仍最佳 C 诊断；均未改 |
+| R59 数据/报告 | `ai3d_review_r59/{README.md,input_audit.md,path_geometry_model.md,b2_attribution.md,candidate_design.md,static_validation.md,dynamic_validation.md,weight_validation.md,candidate_comparison.md,persistence_validation.md,document_sync_audit.md,data/,screenshots/,renders/,md5/,manifest/}` | 见 `md5/r59_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
