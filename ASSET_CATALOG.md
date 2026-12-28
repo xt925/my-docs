@@ -7,6 +7,7 @@
 - **本文件是 R49 只读盘点快照（R49 审计版）**：保留 R49 审计时间点及 R49 现场条目，不为了标题统一而覆盖 R49 历史审计信息；`§0–§5` 的 R49 原文与原始证据继续保留。**当前资产状态总览以 `PROJECT_STATE.md` 与 `DECISION_LOG.md` 为准**；本文件在 R49 之后的变化只在本节追加说明，不回改历史条目。
 - **R50 复核补充**：R48 B1_smooth 127°/130° 自交 17/24（H1=0），115°/125° 相对 H1 为确定性轻微负收益（minA −0.0034/−0.0092）；R50 预筛 P1/P2/P3 全部淘汰，无新候选优于 B1_smooth。
 - **R51/R52 状态补充（B1_smooth 准确资产状态）**：**R48 实验候选；R51 在动作包络 ≤120° 条件下推荐用于下一阶段裤装适配准备；未冻结、不可直接作为正式生产资产。** R51 条件：≤120° 时 B1_smooth 为人体实验基线，H1 为 >120°/无上限安全回退；两者均未冻结。
+- **R54 人体键异常补充（B1_smooth/H1/R47 B1/R53）**：R54 无键动态基线发现 R44 H1 起 R26_Thigh Knee30–110 修正键异常（R42 原键 235v/0.005–0.020 mu 膝上带 → R44 起 315–322v/0.2868–1.0103 mu 覆盖整条大腿；R26 自交 48–140、minA .2707、emax 20.04）；R27 指标仍有效，但 **B1_smooth 的“当前推荐人体基线”状态暂挂起，须先修复 R26 键并复验；H1 共享同缺陷，需同批复评**；R37 冻结与 R42 人体 R26 正常。
 - **R52 动作包络审计补充**：只读审计 `Echoes-of-Evolution` 游戏工程：纯 2D，0 个 3D/骨骼/动画节点，0 个 GLB/GLTF/FBX/OBJ/Blend/anim 资源，无可测膝角（详见 `ai3d_review_r52/game_action_envelope_audit.md`）。因此 ≤120° 只是**推荐设计约束（待用户/GPT 确认）**，不是游戏既定事实；B1_smooth 的条件推荐仍以该设计确认为前提。
 - **裤装状态（不变）**：R40/R42 裤装均为 C 实验、非生产资产；R42 裤装仅在 R42 人体组合下验证有效，不能解释为 H1/B1_smooth 下的有效结果；R42 拓扑 A 可作为下一阶段静态适配工作副本起点，但膝/坐姿键与驱动必须按选定人体重新适配。
 
@@ -22,7 +23,18 @@
 | 静态适配 | 仅臀髋区 667 顶点局部平滑收紧（最大位移 0.05110 mu，1.75m 单位 mu）；未改腰口/大腿中下/膝/小腿/裤口及边界环 |
 | 静态结果 | 0 穿透、0 裤装×人体三角相交、0 自交、0 非流形、0 法线翻转；最大间隙 .15545→.10948 mu、p95 .09579→.06338 mu；**静态等级 B**（残余局部宽松 36 顶点 >.080 mu，13 >.100；UV max 拉伸 .748）；三新进程持久化 JSON+像素一致 |
 | 状态 | **experimental（C 实验/静态候选）；未冻结；非 production；未做膝/坐姿/髋动态键，未进入动态绑定；不得推断 H1 适用** |
-| 证据 | `ai3d_review_r53/{README.md,pants_static_adaptation.md,dynamic_readiness.md,asset_registry.md,data/,screenshots/,md5/}` |
+| R54 动态基线补充 | R54 以 R53 为唯一裤装输入、B1_smooth 真实驱动做 60 姿态无键动态基线：A 级 36/36 姿态均出现裤装自交/裤装×人体相交/穿透（A 级中位自交 86/相交 466/穿透 110，最深 −0.196；sit_both110 自交 365/相交 2086/穿透 457/深 −0.187），B/C 同样严重；**动态预研等级 C**；裤装自身纯 LBS 折叠独立于人体键（自交 on/off 完全一致）；人体 R26 膝键异常显著污染结果；**仍无 Shape Keys/未冻结/非生产**，详见 `ai3d_review_r54/` |
+| 证据 | `ai3d_review_r53/{README.md,pants_static_adaptation.md,dynamic_readiness.md,asset_registry.md,data/,screenshots/,md5/}`；`ai3d_review_r54/` |
+
+## 0.3 R54 实验资产（experimental/diagnostic，追加登记；不改写 R49 目录）
+
+| 资产 | 路径（相对 role） | 大小 | MD5 | 状态/说明 |
+|---|---|---:|---|---|
+| R53 最终候选（只读输入） | `ai3d_review_r53/R53_Pants_Static_B1Smooth.blend` | 1,837,934 | `b878073515a92de22e2c94723868342f` | 未改；R54 唯一裤装输入 |
+| R54 无键基线副本 | `ai3d_review_r54/experiments/R54_NoPantsKeys_Baseline.blend` | 1,838,064 | `359110e6bd0277938e0f75afbcbf482a` | **experimental**；R53 副本 + 场景标记；裤装 0 键/0 驱动；人体真实驱动；非生产/未冻结 |
+| R54 人体键关闭诊断副本 | `ai3d_review_r54/experiments/R54_Diag_HumanKeysOff.blend` | 1,838,205 | `b6a7c71961a49b3d3ecc15679c5faa97` | **DIAGNOSTIC ONLY（非验收）**；R26/R27 38 个 shape key 驱动 mute、38 键值归零；已重开验证 |
+| R54 持久化回存副本 1/2 | `ai3d_review_r54/experiments/R54_persist_roundtrip1.blend` / `...2.blend` | 1,838,043 / 1,838,067 | `b59dc628fde711f6f7365b998f24a10e` / `4781b3c145989a0eb7f9c09a120909ce` | 持久化验证用再次保存副本；数据指纹与基线一致；非新版本 |
+| R54 数据/报告 | `ai3d_review_r54/{README.md,dynamic_baseline.md,weight_audit.md,deformation_diagnosis.md,shape_key_plan.md,document_sync_audit.md,data/,screenshots/,md5/}` | — | 见 `md5/r54_manifest.txt` | 证据；全部实验/诊断属性，**无新生产/冻结资产** |
 
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
