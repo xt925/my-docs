@@ -10,6 +10,20 @@
 - **R52 动作包络审计补充**：只读审计 `Echoes-of-Evolution` 游戏工程：纯 2D，0 个 3D/骨骼/动画节点，0 个 GLB/GLTF/FBX/OBJ/Blend/anim 资源，无可测膝角（详见 `ai3d_review_r52/game_action_envelope_audit.md`）。因此 ≤120° 只是**推荐设计约束（待用户/GPT 确认）**，不是游戏既定事实；B1_smooth 的条件推荐仍以该设计确认为前提。
 - **裤装状态（不变）**：R40/R42 裤装均为 C 实验、非生产资产；R42 裤装仅在 R42 人体组合下验证有效，不能解释为 H1/B1_smooth 下的有效结果；R42 拓扑 A 可作为下一阶段静态适配工作副本起点，但膝/坐姿键与驱动必须按选定人体重新适配。
 
+## 0.2 R53 裤装静态候选（experimental，追加登记；不改写 R49 目录）
+
+| 字段 | 内容 |
+|---|---|
+| 资产名 | **R53_Pants_Static_B1Smooth**（R42 拓扑 A 的 B1_smooth 静态重适配实验候选） |
+| 路径 | `/Users/wanshi/Documents/role/ai3d_review_r53/R53_Pants_Static_B1Smooth.blend`（同内容副本 `ai3d_review_r53/experiments/R53_Pants_Static_B1Smooth_FINAL.blend`） |
+| 大小 / MD5 | 1,837,934 bytes / `b878073515a92de22e2c94723868342f` |
+| 来源 | 人体：`R48_B1_smooth.blend`（89 个非裤装对象、51 骨、人体键/驱动/Rest/接口保持不变）；裤装：`R42_裤装候选.blend::R39_Pants_Base`（R42 拓扑 A，仅复制静态 Basis，剔除 R42 全部 31 个 shape keys 与驱动） |
+| 对象/拓扑 | `R53_Pants_Static_B1Smooth` 对象：2383v / 4720e / 2336 quads（100%）、3 边界环（96 顶点，相对 R42 零位移）、2 材质槽（`M_R39_Pants_Cloth` 2208 面、`M_R39_Pants_Waistband` 128 面）、1 UVMap（3 UV 岛，右腿整岛镜像）；无任何 shape keys、无驱动、仅 Armature 修改器指向 `R37_Armature`；权重 8 组、max 3 影响、sum=1.0 |
+| 静态适配 | 仅臀髋区 667 顶点局部平滑收紧（最大位移 0.05110 mu，1.75m 单位 mu）；未改腰口/大腿中下/膝/小腿/裤口及边界环 |
+| 静态结果 | 0 穿透、0 裤装×人体三角相交、0 自交、0 非流形、0 法线翻转；最大间隙 .15545→.10948 mu、p95 .09579→.06338 mu；**静态等级 B**（残余局部宽松 36 顶点 >.080 mu，13 >.100；UV max 拉伸 .748）；三新进程持久化 JSON+像素一致 |
+| 状态 | **experimental（C 实验/静态候选）；未冻结；非 production；未做膝/坐姿/髋动态键，未进入动态绑定；不得推断 H1 适用** |
+| 证据 | `ai3d_review_r53/{README.md,pants_static_adaptation.md,dynamic_readiness.md,asset_registry.md,data/,screenshots/,md5/}` |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
