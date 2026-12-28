@@ -87,7 +87,7 @@
 | C2 后外鼓.03 | `ai3d_review_r58/experiments/R58_C2.blend` | `0c764aff8a4efa637f85a1af9bdf36d6` | experimental；高角自交/折叠暴增→D 淘汰 |
 | C3 后外+前内 | `ai3d_review_r58/experiments/R58_C3.blend` | `914307f0089deb2889cac744d87f34a9` | experimental；严重回归→D 淘汰 |
 | 组合候选 | 未生成 | — | 无路线达明确整体净收益/阈值，未进入组合 |
-| R58 AI 输入/输出 | `ai3d_review_r58/ai_inputs/`、`ai_outputs/` | 空清单 | 混元/Tripo 均 0 调用；未保存任何密钥 |
+| R58 AI 输入/输出 | `ai3d_review_r58/ai_inputs/`、`ai_outputs/` | 空清单 | 混元/Tripo 已核验凭据/余额，均 0 次生成提交；未保存任何密钥 |
 | R58 持久化副本 | `ai3d_review_r58/experiments/R58_persist_{W0_1,B2_1,B2_2}.blend` | 见 `data/key_files_md5.json` | 持久化回存副本；非新版本/非生产 |
 | R58 数据/报告 | `ai3d_review_r58/{README.md,baseline_reproduction.md,arc_length_model_review.md,structure_design_comparison.md,ring_addition_audit.md,ring_redistribution_audit.md,cross_section_geometry_audit.md,ai_geometry_exploration.md,weight_mapping_audit.md,dynamic_validation.md,final_comparison.md,next_stage_plan.md,document_sync_audit.md,data/,screenshots/,md5/,manifest/}` | 见 `md5/r58_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
 
