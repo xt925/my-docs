@@ -1,4 +1,4 @@
-# 项目决策日志（R1–R55）
+# 项目决策日志（R1–R56）
 
 > 只追加/记录已验证事实；R1–R43 为 R49 盘点补写的**历史摘要**（依据各轮 README/报告与现场目录，证据不足处标注），R44–R48 保留 R48 原文未改写；R49 为只读盘点记录。未来规划与报告结论分开。旧线 `tiger_warrior` 独立编号，不混入 R 编号。
 
@@ -146,3 +146,20 @@
 - 持久化：Fix_C 与 clean pants blend 各 3 全新进程（保存→另存→重开→另存→重开）静态指纹（键/驱动/权重/拓扑/骨架）与关键姿态指标完全一致，渲染 pixel_hash 分别 `1da61178496aa52c877dcf86b7fc4055`、`7c02202569e8ad9b11e16a06ad8ffc1f` 三次一致；`data/persistence_verification.json` passed=true。
 - 文档更新：`PROJECT_STATE.md`/`DECISION_LOG.md`/`ASSET_CATALOG.md` 更新至 R55（保留 `ASSET_CATALOG.md` R49 审计版标题与历史条目，新增 §0.4 R55 修复候选/干净基线登记；更新 B1/H1/R53 状态）；已同步 my-docs 并 push，commit-pinned Raw 核验见 `ai3d_review_r55/document_sync_audit.md`。
 - 冻结校验：开始/结束 R13–R54 历史 manifest + 输入资产 5103 项全部一致（ALL_OK=true，0 bad/0 missing）；证据：`ai3d_review_r55/`。
+
+## R56｜裤装局部动态适配机制预研（权重对照、静态余量、K1/K2/K4 分层原型）
+- 性质：有限动态预研；非正式生产/非正式动态绑定/不冻结；未修改任何历史/冻结/输入资产，未进 Godot/外部模型，未自动启动 R57。
+- 输入审计：Fix_C `efddc4ca…`、CleanBaseline `0af453cc…`、R53 `b8780735…`、R37 `8512de7d…` 均与预期一致；CleanBaseline 89 非裤装对象=Fix_C、裤装=R53（0 键/0 驱动/无残留/无额外对象）；冻结起始 **5322 ok / 0 bad / 0 missing ALL_OK**；W0=CleanBaseline 字节复制（同 MD5）。
+- 基线复现：R55 60 姿态 evaluator 在 R56 重跑 W0 与 R55 数据 **diff=0**；R56 统一评估（45 姿态，原指标不变+新增 KNEE/SHIN/HIP 接口与边界 key delta 口径）两次独立进程逐字段一致；W0 三次新进程持久化一致（pixel `8f58ee61…`）。
+- 阈值预注册（制作候选前固定）：`acceptance_thresholds.md` / `data/acceptance_thresholds.json`（A/B 数值：self0/body0/pen0/接口≤0.001/边界 key delta≤1e-6/emax≤2.0/2.5/min clearance .012/.008/area .5/.35/aspect5/6/min angle15/10/flip0/gap .15/.18/.20 等；附依据/不确定性/等级规则；未事后修改）。
+- 权重对照：W1（knee_back 90v 平滑）：A self 5554→5545、body 23056→**23220**、pen 5397→5391、excess 不变 → **无净收益淘汰(C)**；W2（front_hip 317v+1环60v thigh 偏置）：A self 5554→5206(−6.3%) 但 body→**26586(+15.3%)**、pen→**6867(+27.2%)**、emax→**5.54**、hip90 body388→571/pen112→183、sit_both110 pen337→466 → **严重回归淘汰(D)**；权重非首要全面整改。
+- 静态余量审计：Rest 大多 .037–.059；front_hip max .1157/p95 .0765、sacrum .1011/.0747、crotch .1091/.0796 局部偏松(B)；thigh_front Rest .0429→hip/sit **.31–.32**（动态跟随不足 C）；front_hip/sacrum 动态 .26–.27 且同姿态穿透（D 不匹配）；无采样假间隙(E 未发现)；本轮**未做静态几何修改**（避免与动态机制混合，建议后续独立局部微实验）。
+- 原型（均基于 W0 独立分支；形状键+连续驱动+持久化验证；均淘汰/分支停止）：
+  - K1：初版（膝带碰撞+边长/平滑）knee90 body166→0 但 self 41→**137**、emax→4.75、sit110 emax3.31 → 淘汰；受限版（仅膝前碰撞）body knee90 166→158/110 308→300/120 334→326/pen 75→70、但 120 emax 2.58→**3.60**、self/折叠不变 → 无净收益淘汰(D)；
+  - K2（front_hip+crotch+thigh_back上段，8 键）：hip90 pen112→61/body388→268 但 self117→**178**、hip75 self109→154、hip60 body232→**364**/emax 2.04→**5.04**、A self 5554→6480(+16.7%) → 淘汰(D)；
+  - K4（坐姿 6 键，hip gate 75–90 + knee wedge 90/110/120；非坐姿不触发）：sit90 pen146→**2**/minS −.181→−.017、sit_both110 pen337→23，但 A self 5554→**7766(+39.8%)**、sit90 self158→**373**、sit_both110 365→**695**、emax **6.64–6.66**、flip 21→**71** → 淘汰(D)；
+  - 组合 K1+K2/K1+K4/K1+K2+K4：因单原型均无净收益/触发停止规则，**未生成、未评估**（`combined_prototype_audit.md`）。
+- 持久化：W0 3 进程（pixel `8f58ee61…`）、K1/K2/K4 各 2 进程（`549e7bd7…`/`ca2e47d0…`/`48596568…`）指纹一致/像素一致/驱动 valid；数值、几何、像素分开记录；W0 repeat3 逐字段一致。
+- 结论：**无保留候选；裤装仍 C 级；W0 为唯一可信对照；Fix_C 为唯一人体实验基线（未冻结/非生产）**；自动“碰撞外推+边长/Laplacian”键方法对降穿透有效但会制造大量自交/拉伸/翻转，不可直接沿用；下一轮建议方法级重新设计（结构化膝后折叠键/髋裆折叠机制/独立局部静态微实验/局部拓扑承载研究），先单原型过预注册阈值再组合；H1 需先修复 R26 复验，R32 踝口独立未修。
+- 文档更新：`PROJECT_STATE.md`/`DECISION_LOG.md`/`ASSET_CATALOG.md` 更新至 R56（保留 ASSET R49 标题与历史条目，新增 §0.5 R56 实验资产登记）；同步 my-docs 并 push，commit-pinned Raw 核验见 `ai3d_review_r56/document_sync_audit.md`。
+- 冻结校验：开始/结束 R13–R55 历史 manifest + 输入资产 5322 项全部一致（ALL_OK=true，0 bad/0 missing）；证据：`ai3d_review_r56/`。

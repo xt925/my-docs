@@ -50,6 +50,20 @@
 | R55 持久化副本 | `ai3d_review_r55/experiments/R55_persist_{FixC,PantsClean}_{1,2}.blend` | 见 `data/key_files_md5.json` | 持久化验证回存副本；非新版本；非生产 |
 | R55 数据/报告 | `ai3d_review_r55/{README.md,r26_root_cause_audit.md,r26_fix_comparison.md,human_validation.md,pants_clean_baseline.md,next_stage_plan.md,document_sync_audit.md,data/,screenshots/,md5/}` | 见 `md5/r55_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
 
+## 0.5 R56 裤装局部机制预研实验资产（experimental；追加登记，不改写 R49 目录）
+
+| 资产 | 路径（相对 role） | MD5 | 状态/说明 |
+|---|---|---|---|
+| R56 主基线 W0 | `ai3d_review_r56/experiments/R56_Baseline_W0.blend` | `0af453ccb5c8a7b74ede4fe1b4ab22cf` | = R55 CleanBaseline 字节副本（Fix_C 人体 + R53 原始裤装 0 键 0 驱动）；唯一主对照；experimental/未冻结/非生产 |
+| W1 knee_back 权重 | `ai3d_review_r56/experiments/R56_W1_knee_back.blend` | `efcc1d2e8a47515733d1ee8f45c13341` | experimental；仅 90 knee_back 顶点权重平滑；**无净收益淘汰**；非生产/未冻结 |
+| W2 front_hip 权重 | `ai3d_review_r56/experiments/R56_W2_front_hip.blend` | `acef29a4e31640694add6ff58c8339d9` | experimental；front_hip 317v+1环 60v thigh 偏置；**严重回归淘汰**；非生产/未冻结 |
+| K1 膝原型（受限版） | `ai3d_review_r56/experiments/R56_K1.blend` | `24d94b32c9e3210a5fc074f85fa8db02` | experimental；13 块（Basis+12 键）仅膝前碰撞外推；**无净收益/emax 恶化淘汰**；非生产/未冻结 |
+| K2 髋/裆原型 | `ai3d_review_r56/experiments/R56_K2.blend` | `23256599b8eeb36e46abb4cc0c808f78` | experimental；8 键+Basis；**自交/拉伸回归淘汰**；非生产/未冻结 |
+| K4 坐姿原型 | `ai3d_review_r56/experiments/R56_K4.blend` | `00a9142e2c0dd84c16ce50fd3b71b14c` | experimental；6 键+Basis；穿透降但**自交/拉伸/翻转崩坏淘汰**；非生产/未冻结 |
+| R56 组合候选 | 未生成 | — | 单原型均无净收益/触发停止规则，按任务规则未执行组合 |
+| R56 持久化副本 | `ai3d_review_r56/experiments/R56_persist_{W0,K1,K2,K4}_*.blend` | 见 `data/key_files_md5.json` | 持久化回存副本；非新版本；非生产 |
+| R56 数据/报告 | `ai3d_review_r56/{README.md,baseline_reproduction.md,acceptance_thresholds.md,weight_comparison.md,static_clearance_audit.md,K1_knee_prototype.md,K2_hip_crotch_prototype.md,K4_sitting_prototype.md,combined_prototype_audit.md,final_comparison.md,next_stage_plan.md,document_sync_audit.md,data/,screenshots/,md5/,manifest/}` | 见 `md5/r56_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
