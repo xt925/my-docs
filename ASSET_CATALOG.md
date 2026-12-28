@@ -101,6 +101,17 @@
 | R59 对照（只读输入） | `ai3d_review_r58/experiments/R58_W0.blend`、`R58_B2.blend` | `0af453ccb5c8a7b74ede4fe1b4ab22cf` / `68bda74a74470892f2aff0b247686838` | W0 主对照；B2 整体仍最佳 C 诊断；均未改 |
 | R59 数据/报告 | `ai3d_review_r59/{README.md,input_audit.md,path_geometry_model.md,b2_attribution.md,candidate_design.md,static_validation.md,dynamic_validation.md,weight_validation.md,candidate_comparison.md,persistence_validation.md,document_sync_audit.md,data/,screenshots/,renders/,md5/,manifest/}` | 见 `md5/r59_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
 
+## 0.9 R60 膝部实际弯曲区—环带位置—权重过渡联合匹配实验资产与训练数据（experimental/diagnostic；追加登记，不改写 R49 目录）
+
+| 资产 | 路径（相对 role） | MD5 | 状态/说明 |
+|---|---|---|---|
+| **R60 M1 环带位置—弯曲区匹配（B实验级）** | `ai3d_review_r60/experiments/R60_M1.blend` | `a71a605703657aaae4cc3833927614f7` | **experimental B（实验级整体净收益，非生产/未冻结）**；A self 2082/body 9888/pen 2554/fold 446，knee90 self 41→0，120 self84→75，sit改善；限制：R56阈值未过、110 body+40、127 aspect19.2、sit120 pen/fold 回退；待GPT审查 |
+| R60 M2 旋转分数权重匹配（D淘汰） | `ai3d_review_r60/experiments/R60_M2.blend` | `7a8b384e77caae072704894ae839aec3` | experimental；几何同W0，448环 thigh/shin 按实测旋转分数缩放；fold降但A self/body/pen变差、120 body+52、130 self+28→D淘汰 |
+| R60 M3 组合候选 | 未生成 | — | not_executed（非失败样本）；M1后无残余权重错位、M2为负，拒绝简单叠加/猜测 |
+| R60 对照（只读输入） | `ai3d_review_r58/experiments/R58_W0.blend`、`R58_B2.blend`、`ai3d_review_r59/experiments/R59_{G2,W1}.blend` | `0af453cc…`/`68bda74a…`/`c3482a83…`/`161881d7…` | 均未改；只读对照 |
+| R60 训练数据（第一版轻量案例） | `ai3d_review_r60/training/{training_cases.jsonl,training_manifest.json,training_data_readme.md}` | 见 `training_manifest.json` | 8条案例（R58/R59/R60），label=human_review_pending；无Blend复制/无凭据；登记≠模型训练完成 |
+| R60 数据/报告 | `ai3d_review_r60/{README.md,input_audit.md,deformation_region_mapping.md,ring_weight_alignment.md,neutral_layer_analysis.md,experiment_design.md,static_validation.md,dynamic_validation.md,candidate_comparison.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,data/,screenshots/,renders/,md5/,manifest/,training/}` | 见 `md5/r60_manifest.txt` | 证据；全部 experimental/diagnostic/training-extract，**无新生产/冻结资产** |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。

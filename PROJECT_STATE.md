@@ -1,6 +1,6 @@
-# 项目状态总览（截至 R59 膝后有效弯曲路径与中性轴重构后）
+# 项目状态总览（截至 R60 膝部实际弯曲区—环带位置—权重过渡联合匹配后）
 
-> 只写现场已核实事实；详细证据见各轮目录与 `ASSET_CATALOG.md`（**R49 审计快照，其 §0.1–§0.4 追加 R51–R55 状态，§0.5 R56，§0.6 R57，§0.7 R58，§0.8 R59 路径/中性轴与受控实验资产**）。最后更新：R59（真实弯曲路径模型复核、B2 归因、G1/G2/W1 受控实验；无 A/B 候选；无生产/冻结；GitHub 同步见 R59 报告）。**“只读保护”不等于“正式生产冻结”。**
+> 只写现场已核实事实；详细证据见各轮目录与 `ASSET_CATALOG.md`（**R49 审计快照，其 §0.1–§0.4 追加 R51–R55 状态，§0.5 R56，§0.6 R57，§0.7 R58，§0.8 R59，§0.9 R60 联合匹配实验资产与训练案例**）。最后更新：R60（实际弯曲区/权重映射、联合错位、中性层分析、M1 B 实验级/M2 D、M3 未执行、训练案例初版；无生产/冻结；GitHub 同步见 R60 报告）。**“只读保护”不等于“正式生产冻结”。**
 
 ## 1. 项目定位与长期目标
 《兽裔王朝》3D 战棋角色资产：正常比例二次元人形兽裔，模块化、可绑定、可复用；目标管线：基础人体（上下半身+髋/膝）→ 基础裤装/鞋靴 → 多族/职业服装 → Godot 集成（尚未开始）。当前线采用 51 骨 `R37_Armature` 与模型空间单位 `mu`（1.75 m 标准 = 4.936438 mu，0.354507 m/mu；1.70–1.80 m 为未来身高变体范围；禁止缩放冻结人体解决服装问题）。
@@ -21,6 +21,8 @@
 - **最可靠组合**：R42 人体 + R42 裤装（`ai3d_review_r42/R42_组合验证.blend`，历史组合）；R53 静态候选为 B1_smooth 上的独立静态起点，二者不可混作动态验证。R32 基础靴为 B 级历史只读参照（`ai3d_review_r32/experiments/R32_boot_assembly.blend`，MD5 `48433dd5…`），不是正式生产冻结，踝口动态问题未修。
 
 - **R59 膝后有效弯曲路径与中性轴重构（experimental；无 A/B 候选）**：以 W0（`0af453cc…`）与 B2（`68bda74a…`）复现/对照，四路候选独立从 W0 构建：G1 后侧局部纵向重分布（`7e18e1be…`，rest 后弧 +0.29%，90/110/120 后弧比 .936/1.022/1.067 vs W0 .685/.757/.805，但 A self 2803、90/110/120 self 51/87/127、emax>2.8、flip291→**D 淘汰**，证明路径长度非充分条件）；G2 截面中心前移 .020mu/中性轴局部调整（`c3482a83…`，A self 2489→2364、fold 480→453，75/90/110/120 self 0/29/64/77、110 body 308→288/pen 75→72，但120 body+10、front 拉伸 1.201→1.237、A body+34/pen+25 →**C 诊断 R59 新最佳**）；W1 在 G2 上全跨度 thigh/shin 权重 α=.25（`161881d7…`，A self2296/pen2579 优于W0/G2，但110 body346、120 pen72、front 1.326、坐姿 mixed→**C 诊断，停止权重线，不组合**）；G3 未执行。真实路径：W0 rest 内/侧/中心/外 .32025/.31931/.31800/.31921；90/120 深度比 .902/.837、环法线最大旋转 48.1/65.0°、kink max 75–110 达 145–162°；理想圆弧误差 90° 内/外 −.63/+.72、120° −1.06/+1.06；中性零应变深度随角度漂移，L≥θr 仅必要参考。B2 收益来自 band1 折叠分散/前侧拉伸峰值下降而非路径变长（rest 后弧仅 +0.75%，pose 后弧更压缩）。冻结开始/结束 5771 项 ALL_OK；G1/G2/W1 双进程持久化一致；无 A/B，裤装仍 **C**。
+
+- **R60 膝部实际弯曲区—环带位置—权重过渡联合匹配（experimental；M1 B 实验级，无 A 级）**：输入 W0 `0af453cc…`、Fix_C `efddc4ca…`、B2 `68bda74a…`、G2 `c3482a83…`、W1 `161881d7…` 全部现场一致；冻结 6037 项 ALL_OK。Stage1/2 映射：W0 实际弯曲集中 R0–R2（90°旋转份额 93.8%，R4–R6<1.2%；band1 后弧 .199/area .650/fold13，band0 前弧 1.63）；权重与旋转/损伤高度相关（corr .996/损伤梯度 .968–.992），但权重 z50=−2.852（低于关节 .148mu）、旋转中心 −2.788（低 .084mu），R4–R6近刚性/band5闲置；动态中性层 t_zero 带内 .39–.77 且随角度漂移/band5无稳定零应变，不能用固定中性轴。M1（`R60_M1.blend` MD5 `a71a605703657aaae4cc3833927614f7`，环带 z 按实测 band 损伤严重度 50% 混合重排、R0/R6固定、权重/拓扑不变）：A self 2489→2082、body 9904→9888、pen 2670→2554、fold 480→446、flip 189→185；全44 self−9.5%/body−1.4%/pen−2.3%；knee90 self 41→0/body154/pen38，120 self84→75/body332，sit_both110 self/body/pen 均改善；限制：R56预注册阈值仍未过、110 body 308→348(+40)、压力127 aspect19.2/area.050、sit120 pen+11~23/fold+6 → **按R60定义 B 实验级（非生产/未冻结；风险不被接受则降C，待GPT审查）**。M2（`R60_M2.blend` MD5 `7a8b384e77caae072704894ae839aec3`，几何同W0，448环顶点按实测旋转分数缩放权重）：fold 480→408 但 A self/body/pen 2565/10006/2686、120 body334→386、130 self91→119 → **D 淘汰**（说明权重已近旋转对齐，单靠缩放不足）。M3 未执行（M1后权重/旋转 corr .995/RMSE .0286 无残余可纠正错位，M2为负，组合只能简单叠加/猜测；not_executed 非失败样本）。训练案例 8 条（R58 A1/B2、R59 G1/G2/W1、R60 M1/M2/M3；`training/training_cases.jsonl`，label=human_review_pending，无Blend复制/无凭据）。M1/M2 持久化双进程一致；裤装仍 C（无A；M1 实验B非生产）；Fix_C 仍唯一人体基线。
 
 ## 4. 各模块生产状态
 - 上半身：R13–R24 模块链完成；R24 上半身 43 骨/36 网格，等级 **B**（审查包已更正误写 A）；R37 冻结人体继承其上半身。
@@ -50,15 +52,17 @@
 
 12. R58 结构实验：A 增环失败（严重自交/翻转回归）；B2 非均匀重排局部净收益但总窗口长未增、高角/body 限制，仅 C 诊断；C 截面小/外鼓方案失败；下一步需增加有效弯曲长度/中性轴/环带+权重全跨度协同（离线 L≥θr 先行）；AI 混元/Tripo 已核验凭据/余额但接口不适配受控局部结构验证，均 0 次生成提交。
 13. R59 路径/中性轴实验：R57 理想弧长模型误差大、中性轴不稳定；B2 收益为折叠带分散非路径延长；G1 路径延长致动态严重回归 D 淘汰；G2 局部中性轴前移 C 诊断；W1 全跨度权重无整体净收益 C 诊断停止；G3 未执行；无 A/B。
+14. R60 联合匹配：实际弯曲 R0–R2 占93.8%旋转、R4–R6近刚性；权重与旋转对齐但与几何关节整体偏下(.148/.084mu)；M1 损伤导向带重排获实验级整体净收益 B（110 body+40/127 aspect19.2/sit120 pen+ 风险，非生产）；M2 权重缩放 D；M3 未执行；无 A 级；训练案例初版 8 条待审。
 
-## 6. 下一阶段方向（R59 后，待审查/确认，未启动 R60）
+## 6. 下一阶段方向（R60 后，待审查/确认，未启动 R61）
 - 包络约束（R52 已确认方案 A）：当前资产生产采用 ≤120°（常规 0–110°、极限 115–120°、压力 125–130° 仅记录）；B1_smooth 原推荐人体基线状态**因 R54 发现 R26 异常暂挂起**；H1 同缺陷，修复后与 B1_smooth 一起复评；两者均未冻结。
 - **R55 已完成（人体修复+干净基线）**：Fix_C（`R55_B1Smooth_R26_Fix_C.blend`，MD5 `efddc4ca…`）通过人体验收；R53 裤装干净无键基线已建立（`R55_Pants_CleanBaseline_FixC.blend`），动态预研等级仍 C；H1 若需回退须先同法修复 R26 并复验。
 - **R56 已完成（无保留候选）**：阈值预注册、W1/W2 权重对照、静态余量审计、K1/K2/K4 单独原型均完成；全部新候选淘汰/分支停止（W1 无净收益；W2/K2/K4 严重回归；K1 无净收益且 emax 恶化/初版自交暴增）；按停止规则未执行组合；W0 基线（C 级）仍唯一对照；详见 `ai3d_review_r56/`。
 - **R57 已完成（无新增原型）**：七环拓扑/逐环变形/弧长/离线模型/D1 权重敏感性完成；证实 110/120° 在当前七环 L=.320、r=.191 下几何不可行；未制作纯键原型，转结构方案；详见 `ai3d_review_r57/`。
 - **R58 已完成（无 A/B 候选；B2 C 诊断最佳）**：A1/A2 淘汰；B2 局部净收益（knee90 self 41→0、A self −16.4%/pen −5.7%）但有高角/body 限制、仅 C 诊断；B1 诊断淘汰；C1/C2/C3 淘汰；无组合；混元/Tripo 已核验但 0 次生成提交；详见 `ai3d_review_r58/`。
-- **R59 已完成（无 A/B 候选；B2 仍整体最佳 C 诊断，G2 为 R59 新最佳 C 诊断）**：完成真实路径/中性轴测量与 B2 归因；G1 D 淘汰、G2 C、W1 C（权重线停止、不组合）；G3 未执行；冻结 5771 项 ALL_OK；详见 `ai3d_review_r59/`。
-- **R60 建议（待 GPT/用户审查）**：唯一优先问题=**“环带位置–权重过渡–中性轴”三者按实际弯曲区匹配的联合规则**能否在保持 Rest/接口/前侧拉伸的前提下同时改善110/120°与坐姿 self/body/pen；先离线联合约束，再受控单变量分解；不重复 A/C 淘汰方案，不为 .40mu 牺牲 Rest/网格质量；不得正式键生产/动态绑定/冻结/自动启动 R60；H1 需先修 R26、R32 未修。
+- **R59 已完成**：真实路径/中性轴测量与 B2 归因；G1 D、G2 C、W1 C（权重线停止、不组合）；G3 未执行；冻结 5771 项 ALL_OK；详见 `ai3d_review_r59/`。
+- **R60 已完成（M1 B 实验级；M2 D；M3 未执行；无 A 级）**：Stage1/2 映射与联合错位；M1 环带损伤导向重排获整体净收益但 110 body+40/压力 aspect19.2/sit120 pen+ 限制；M2 权重缩放回归；训练案例 8 条 pending；详见 `ai3d_review_r60/`。
+- **R61 建议（待 GPT/用户审查）**：唯一优先问题=**以 M1 为基线，仅对 R0–R3 环带位置与权重过渡做联合修正（不激活 R4/R5、不改人体/接口/冻结资产），能否消除 110° body +40、127° aspect 19.2 与 sit120 pen/fold 回退同时保留 M1 的 90/120/坐姿整体收益**；先单变量/离线，禁止 M1+M2 简单叠加、禁止放宽 R56 阈值、不得正式键生产/动态绑定/冻结/自动启动 R61；H1 需先修 R26、R32 未修。
 - 风险控制：R32 踝口问题仍独立未修，不得标通过；鞋靴/踝部动态验收需单独立项；ankle 空组待需求明确后处理；H1 原件异常未修。
 - 禁止：改冻结资产/历史报告/模型脚本；调用外部模型；进 Godot；自动启动下一轮。
 
@@ -77,4 +81,5 @@
 - **R58 膝后结构方案比较（experimental）**：`ai3d_review_r58/{README.md,baseline_reproduction.md,arc_length_model_review.md,structure_design_comparison.md,ring_addition_audit.md,ring_redistribution_audit.md,cross_section_geometry_audit.md,ai_geometry_exploration.md,weight_mapping_audit.md,dynamic_validation.md,final_comparison.md,next_stage_plan.md,experiments/,scripts/,data/,screenshots/,md5/,manifest/,ai_inputs/,ai_outputs/}`（W0 副本 `0af453cc…`；A1/A2/B1/B2/C1/C2/C3 均 experimental；B2 `68bda74a…` C 诊断最佳；无组合；AI 0 调用；未冻结/非生产）
 - 实验：H1 `ai3d_review_r44/human_shared_envelope/R44_人体候选.blend`；B1 `ai3d_review_r47/experiments/B_interface_constraint/R47_B1.blend`；B1_smooth `ai3d_review_r48/experiments/B1_angle_adaptation/R48_B1_smooth.blend`；R55 Fix_C `ai3d_review_r55/experiments/R55_B1Smooth_R26_Fix_C.blend`（人体修复实验候选，未冻结）；裤装 `ai3d_review_r40/experiments/candidates/R40_pants_final_candidate.blend`、`ai3d_review_r42/R42_裤装候选.blend`、`ai3d_review_r53/R53_Pants_Static_B1Smooth.blend`（静态候选，非生产）、`ai3d_review_r55/experiments/R55_Pants_CleanBaseline_FixC.blend`（干净基线实验副本，非生产）
 - **R59 路径/中性轴与受控实验（experimental）**：`ai3d_review_r59/{README.md,input_audit.md,path_geometry_model.md,b2_attribution.md,candidate_design.md,static_validation.md,dynamic_validation.md,weight_validation.md,candidate_comparison.md,persistence_validation.md,document_sync_audit.md,experiments/,scripts/,data/,screenshots/,renders/,md5/,manifest/}`（W0 `0af453cc…`、B2 `68bda74a…` 只读；G1 `7e18e1be…` D淘汰；G2 `c3482a83…` C诊断；W1 `161881d7…` C诊断；均 experimental/未冻结/非生产）
-- 历史轮次目录：`ai3d_review_r1/`…`ai3d_review_r59/`；早期管线：`tiger_warrior/`
+- **R60 联合匹配与训练案例（experimental/diagnostic）**：`ai3d_review_r60/{README.md,input_audit.md,deformation_region_mapping.md,ring_weight_alignment.md,neutral_layer_analysis.md,experiment_design.md,static_validation.md,dynamic_validation.md,candidate_comparison.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,experiments/,scripts/,data/,screenshots/,renders/,md5/,manifest/,training/}`（W0/B2/G2/W1 只读；M1 `a71a6057…` B实验级、M2 `7a8b384e…` D、M3 未执行；训练 8条 pending；均 experimental/未冻结/非生产）
+- 历史轮次目录：`ai3d_review_r1/`…`ai3d_review_r60/`；早期管线：`tiger_warrior/`
