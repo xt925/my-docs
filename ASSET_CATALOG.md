@@ -8,6 +8,7 @@
 - **R50 复核补充**：R48 B1_smooth 127°/130° 自交 17/24（H1=0），115°/125° 相对 H1 为确定性轻微负收益（minA −0.0034/−0.0092）；R50 预筛 P1/P2/P3 全部淘汰，无新候选优于 B1_smooth。
 - **R51/R52 状态补充（B1_smooth 准确资产状态）**：**R48 实验候选；R51 在动作包络 ≤120° 条件下推荐用于下一阶段裤装适配准备；未冻结、不可直接作为正式生产资产。** R51 条件：≤120° 时 B1_smooth 为人体实验基线，H1 为 >120°/无上限安全回退；两者均未冻结。
 - **R54 人体键异常补充（B1_smooth/H1/R47 B1/R53）**：R54 无键动态基线发现 R44 H1 起 R26_Thigh Knee30–110 修正键异常（R42 原键 235v/0.005–0.020 mu 膝上带 → R44 起 315–322v/0.2868–1.0103 mu 覆盖整条大腿；R26 自交 48–140、minA .2707、emax 20.04）；R27 指标仍有效，但 **B1_smooth 的“当前推荐人体基线”状态暂挂起，须先修复 R26 键并复验；H1 共享同缺陷，需同批复评**；R37 冻结与 R42 人体 R26 正常。
+- **R55 追溯/修复补充（experimental）**：首次异常轮次 **R44**；根因 `r44_build_human.py` A2 共享 s 场 `'SOCKET' in g.name` 误匹配 **HIP_SOCKET**（s_eff=0→fshared=.528225→大腿根环绕膝旋转约 .528×膝角；含 bug 公式复现 B1_smooth 实际键误差 ≤2.9e-7）；R42 12% 原键不兼容 H1 R27 共享接口（A/B 接口分离 .1505 淘汰）；最终修复候选 **`R55_B1Smooth_R26_Fix_C.blend`（MD5 `efddc4ca48279fc1f09aa726b059a4dc`，experimental，未冻结）** 通过人体验收（R26 self 0/45 姿态、R27 指标与 B1_smooth 逐值相同、117–120 收益保留、接口 0/≤2e-6）；**原 B1_smooth 文件未改仍异常；H1 原件仍异常需同法修复；R53 裤装在 Fix_C 上的干净无键基线已复测（body −17.6%/pen −16.6%，仍等级 C）**。
 - **R52 动作包络审计补充**：只读审计 `Echoes-of-Evolution` 游戏工程：纯 2D，0 个 3D/骨骼/动画节点，0 个 GLB/GLTF/FBX/OBJ/Blend/anim 资源，无可测膝角（详见 `ai3d_review_r52/game_action_envelope_audit.md`）。因此 ≤120° 只是**推荐设计约束（待用户/GPT 确认）**，不是游戏既定事实；B1_smooth 的条件推荐仍以该设计确认为前提。
 - **裤装状态（不变）**：R40/R42 裤装均为 C 实验、非生产资产；R42 裤装仅在 R42 人体组合下验证有效，不能解释为 H1/B1_smooth 下的有效结果；R42 拓扑 A 可作为下一阶段静态适配工作副本起点，但膝/坐姿键与驱动必须按选定人体重新适配。
 
@@ -24,6 +25,7 @@
 | 静态结果 | 0 穿透、0 裤装×人体三角相交、0 自交、0 非流形、0 法线翻转；最大间隙 .15545→.10948 mu、p95 .09579→.06338 mu；**静态等级 B**（残余局部宽松 36 顶点 >.080 mu，13 >.100；UV max 拉伸 .748）；三新进程持久化 JSON+像素一致 |
 | 状态 | **experimental（C 实验/静态候选）；未冻结；非 production；未做膝/坐姿/髋动态键，未进入动态绑定；不得推断 H1 适用** |
 | R54 动态基线补充 | R54 以 R53 为唯一裤装输入、B1_smooth 真实驱动做 60 姿态无键动态基线：A 级 36/36 姿态均出现裤装自交/裤装×人体相交/穿透（A 级中位自交 86/相交 466/穿透 110，最深 −0.196；sit_both110 自交 365/相交 2086/穿透 457/深 −0.187），B/C 同样严重；**动态预研等级 C**；裤装自身纯 LBS 折叠独立于人体键（自交 on/off 完全一致）；人体 R26 膝键异常显著污染结果；**仍无 Shape Keys/未冻结/非生产**，详见 `ai3d_review_r54/` |
+| R55 干净基线补充 | 在修复候选 C 人体 + R53 原始裤装上重测同 60 姿态：body_pairs 总量 38,053→31,344（−17.6%）、穿透顶点 9,073→7,569（−16.6%）；37/60 姿态改善、23 不变、0 变差；A 级中位 self 86/body 321/pen 97.5；裤装自身 self/edge/area 60 姿态逐值不变；A 级仍 29/36 自交、35/36 相交/穿透；悬空≥.12 3630→4387（+20.9%，原有静态余量暴露）；**动态预研等级仍 C；仍无裤装 Shape Keys/未冻结/非生产**，详见 `ai3d_review_r55/` |
 | 证据 | `ai3d_review_r53/{README.md,pants_static_adaptation.md,dynamic_readiness.md,asset_registry.md,data/,screenshots/,md5/}`；`ai3d_review_r54/` |
 
 ## 0.3 R54 实验资产（experimental/diagnostic，追加登记；不改写 R49 目录）
@@ -35,6 +37,18 @@
 | R54 人体键关闭诊断副本 | `ai3d_review_r54/experiments/R54_Diag_HumanKeysOff.blend` | 1,838,205 | `b6a7c71961a49b3d3ecc15679c5faa97` | **DIAGNOSTIC ONLY（非验收）**；R26/R27 38 个 shape key 驱动 mute、38 键值归零；已重开验证 |
 | R54 持久化回存副本 1/2 | `ai3d_review_r54/experiments/R54_persist_roundtrip1.blend` / `...2.blend` | 1,838,043 / 1,838,067 | `b59dc628fde711f6f7365b998f24a10e` / `4781b3c145989a0eb7f9c09a120909ce` | 持久化验证用再次保存副本；数据指纹与基线一致；非新版本 |
 | R54 数据/报告 | `ai3d_review_r54/{README.md,dynamic_baseline.md,weight_audit.md,deformation_diagnosis.md,shape_key_plan.md,document_sync_audit.md,data/,screenshots/,md5/}` | — | 见 `md5/r54_manifest.txt` | 证据；全部实验/诊断属性，**无新生产/冻结资产** |
+
+## 0.4 R55 R26 修复实验候选与干净基线（experimental；追加登记，不改写 R49 目录）
+
+| 资产 | 路径（相对 role） | MD5 | 状态/说明 |
+|---|---|---|---|
+| **Fix_C（最终修复候选）** | `ai3d_review_r55/experiments/R55_B1Smooth_R26_Fix_C.blend` | `efddc4ca48279fc1f09aa726b059a4dc` | **experimental 人体修复候选，未冻结**；仅修 R26 Knee30–110（A2 HIP_SOCKET 误匹配修复）；R27/B1Angle/Knee120/Hip/驱动不变；通过人体验收（R26 self 0、R27 指标全等 B1_smooth、接口 0/≤2e-6）；非 production |
+| Fix_A（淘汰） | `ai3d_review_r55/experiments/R55_B1Smooth_R26_Fix_A.blend` | `c7f842b7c2409a4f674652cb6aaa3876` | 严格恢复 R42 R26 键；KNEE 接口分离 .150539、R26×R27 交叉新增 → 淘汰 |
+| Fix_B（淘汰） | `ai3d_review_r55/experiments/R55_B1Smooth_R26_Fix_B.blend` | `3fdcfe5ce3dcd245cfa69aa383c072ef` | R42 公式独立重算（与 R42 ≤6e-8 等价 A）→ 同接口问题淘汰 |
+| C0 零位移对照（淘汰） | `ai3d_review_r55/experiments/R55_Trial_C0_zero_R26Knee.blend` | `93f5f12c5af5933bf30b4c51e97e6ba5` | 关闭 R26 Knee30–110；接口分离 .150539/R26×R27 交叉 84/100 → 淘汰 |
+| R55 干净裤装基线 | `ai3d_review_r55/experiments/R55_Pants_CleanBaseline_FixC.blend` | `0af453ccb5c8a7b74ede4fe1b4ab22cf` | **experimental**；Fix_C 人体 + R53 原始裤装（0 键/0 驱动/原权重/原拓扑）；R55 60 姿态复测用；非生产/未冻结 |
+| R55 持久化副本 | `ai3d_review_r55/experiments/R55_persist_{FixC,PantsClean}_{1,2}.blend` | 见 `data/key_files_md5.json` | 持久化验证回存副本；非新版本；非生产 |
+| R55 数据/报告 | `ai3d_review_r55/{README.md,r26_root_cause_audit.md,r26_fix_comparison.md,human_validation.md,pants_clean_baseline.md,next_stage_plan.md,document_sync_audit.md,data/,screenshots/,md5/}` | 见 `md5/r55_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
 
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
