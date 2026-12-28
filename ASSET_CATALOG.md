@@ -64,6 +64,16 @@
 | R56 持久化副本 | `ai3d_review_r56/experiments/R56_persist_{W0,K1,K2,K4}_*.blend` | 见 `data/key_files_md5.json` | 持久化回存副本；非新版本；非生产 |
 | R56 数据/报告 | `ai3d_review_r56/{README.md,baseline_reproduction.md,acceptance_thresholds.md,weight_comparison.md,static_clearance_audit.md,K1_knee_prototype.md,K2_hip_crotch_prototype.md,K4_sitting_prototype.md,combined_prototype_audit.md,final_comparison.md,next_stage_plan.md,document_sync_audit.md,data/,screenshots/,md5/,manifest/}` | 见 `md5/r56_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
 
+## 0.6 R57 膝后七环机制诊断资产（experimental/diagnostic；追加登记，不改写 R49 目录）
+
+| 资产 | 路径（相对 role） | MD5 | 状态/说明 |
+|---|---|---|---|
+| R57 W0 基线副本 | `ai3d_review_r57/experiments/R57_W0.blend` | `0af453ccb5c8a7b74ede4fe1b4ab22cf` | = R56 W0 字节副本（Fix_C 人体 + R53 原始裤装 0 键 0 驱动）；experimental/未冻结/非生产 |
+| R57 D1 权重敏感性诊断 | `ai3d_review_r57/experiments/R57_W_D1_localband.blend` | `3a0366fb041e61aa5ca8a3124ba0774e` | **仅诊断**；band1 后扇区 44v shin 权重向配对均值收敛 50%；无净收益、权重方向停止；非候选/非生产/未冻结 |
+| R57 结构化原型 | **未生成** | — | 离线模型证明现有七环在 110/120° 几何不可行（L=.320<θr .367/.400；R_center<r），按任务优先拓扑/结构方案、未用 Shape Keys 掩盖；无原型 Blend |
+| R57 持久化副本 | `ai3d_review_r57/experiments/R57_persist_{W0,D1_1}.blend` | 见 `data/key_files_md5.json` | 持久化回存副本；非新版本；非生产 |
+| R57 数据/报告 | `ai3d_review_r57/{README.md,baseline_reproduction.md,seven_ring_topology_audit.md,ring_deformation_analysis.md,arc_length_analysis.md,weight_sensitivity_audit.md,fold_mechanism_research.md,prototype_validation.md,final_comparison.md,next_stage_plan.md,document_sync_audit.md,data/,screenshots/,md5/,manifest/}` | 见 `md5/r57_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
