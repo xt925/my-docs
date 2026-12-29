@@ -133,6 +133,14 @@
 | R62 训练数据 | `ai3d_review_r62/training/{training_cases.jsonl(16行),training_manifest.json,training_data_readme.md}` | 见 manifest | R60 8+R61 4保留+R62 A/B/W/COMBINE；全部 human_review_pending；无Blend复制/无凭据；登记≠模型训练完成 |
 | R62 数据/报告 | `ai3d_review_r62/{README.md,input_audit.md,diagnosis_report.md,candidate_design.md,static_validation.md,dynamic_validation.md,candidate_comparison.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,data/,screenshots/,renders/,md5/,manifest/,training/}` | 见 `md5/r62_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
 
+## 0.12 R63 R3–R5 坐姿贴身机制诊断（experimental/diagnostic；0几何候选）
+
+| 资产 | 路径（相对 role） | MD5/状态 | 说明 |
+|---|---|---|---|
+| R63 候选 | 无（0个） | not_executed | R63_A局部间隙(H3不支持)、R63_B连续性(H5不支持且根因权重/驱动/LBS，禁止修改)；仅记录诊断证据 |
+| R63 数据/报告 | `ai3d_review_r63/{README.md,input_audit.md,diagnosis_report.md,candidate_status.md,dynamic_validation.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,scripts/,data/,md5/,manifest/,training/}` | 见 `md5/r63_manifest.txt` | `diag_G1.json`/`diag_A.json`、`eval_*.json`、`candidate_params.json`；全部 experimental/diagnostic，**无生产/冻结** |
+| R63 训练数据 | `ai3d_review_r63/training/{training_cases.jsonl(18行),training_manifest.json,training_data_readme.md}` | 见 manifest | 保留R60–R62共16条+R63_A/B_NOT_EXECUTED；全部 human_review_pending；无Blend复制/无凭据；登记≠模型训练完成 |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。

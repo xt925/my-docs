@@ -1,6 +1,6 @@
-# 项目状态总览（截至 R62 M1/G1后侧局部支撑与间距专项后）
+# 项目状态总览（截至 R63 R3–R5坐姿贴身机制诊断后）
 
-> 只写现场已核实事实；详细证据见各轮目录与 `ASSET_CATALOG.md`（**R49 审计快照，其 §0.1–§0.4 追加 R51–R55 状态，§0.5 R56，§0.6 R57，§0.7 R58，§0.8 R59，§0.9 R60，§0.10 R61，§0.11 R62 局部支撑与间距专项实验**）。最后更新：R62（G1局部诊断/复现、A/B局部18顶点实验；A C压力支撑有效但sit pen未解、B C风险转移；无新A/B；无生产/冻结；GitHub 同步见 R62 报告）。**“只读保护”不等于“正式生产冻结”。**
+> 只写现场已核实事实；详细证据见各轮目录与 `ASSET_CATALOG.md`（**R49 审计快照，其 §0.1–§0.4 追加 R51–R55 状态，§0.5 R56，§0.6 R57，§0.7 R58，§0.8 R59，§0.9 R60，§0.10 R61，§0.11 R62，§0.12 R63 R3–R5坐姿贴身机制诊断（0几何候选）**）。最后更新：R63（R3–R5 sit pen根因指向权重/LBS跟随约4.5%过量+高曲率；无局部几何修正依据，0候选；A flip回归定位band0/1 cols20–28与sit pen不同源；无新A/B；无生产/冻结；GitHub 同步见 R63 报告）。**“只读保护”不等于“正式生产冻结”。**
 
 ## 1. 项目定位与长期目标
 《兽裔王朝》3D 战棋角色资产：正常比例二次元人形兽裔，模块化、可绑定、可复用；目标管线：基础人体（上下半身+髋/膝）→ 基础裤装/鞋靴 → 多族/职业服装 → Godot 集成（尚未开始）。当前线采用 51 骨 `R37_Armature` 与模型空间单位 `mu`（1.75 m 标准 = 4.936438 mu，0.354507 m/mu；1.70–1.80 m 为未来身高变体范围；禁止缩放冻结人体解决服装问题）。
@@ -27,6 +27,8 @@
 - **R61 M1风险收敛专项（experimental；G1/G2 C，无新A/B）**：远程文档复核确认 main 已在 R60 commit `2dd4832...`，先前 main Raw R59 为 CDN 缓存；全新复现 W0/M1 与 R60 逐字段一致（M1 A 2082/9888/2554/446/185；110 body308→348、127 aspect6.36→19.25、sit120 pen182→193/363→386、fold26→32/52→64 稳定）。风险定位：110 body 增量 band1+31/band2+25、R1+34/R2+56/R3+25、R26_Thigh_L+50/R27_Knee_L−10、front-outer cols3–13；127 aspect 为单面 face971（band1 cols19–20，短边986–1018=.001525 vs .02935，W0极值在同band cols29–30）；坐姿 pen 在 back-core cols21–27/R3–R5、fold 在 band0/1（sit_both110 pen 反−8但fold+6）；M1权重同W0无局部错位→W1不执行。G1（M1上R1–R3前扇区−y .010mu，102v，MD5 `29fb3a00da1c69bc4a041e8be08cecb9`，C）：110 body 348→314（W0+6）、pen77→73，A body9888→9790/全44 body22728→22614，90/120保留，但127 aspect仍19.25、sit120 pen/fold未变；G2（M1上R1 z−.010，64v，MD5 `68323ad1868bcdc09a987a12a9827719`，C）：127 aspect19.25→6.13、A fold446→394、全44 fold1054→984、sit_both110 fold56→50，但sit120 pen193/386不变、120 aspect6.39→12.41、sit120 aspect8.17→12.41、A pen+22/flip+12→混合；G1+G2组合/W1均未执行（规则不满足，不简单叠加）。M1仍 B 实验级但风险未收敛（严格可降C，非生产/未冻结）；无A级；裤装仍C；Fix_C唯一人体基线。G1/G2双进程持久化一致；冻结 R13–R60+28输入 **6239项 ALL_OK**；训练库12条（R60 8条保留，R61 G1/G2/W1/COMBINE追加，全部 human_review_pending）。
 
 - **R62 M1/G1后侧局部支撑与间距专项（experimental；A/B C，无新A/B）**：W0/M1/G1/G2 新进程45姿态与R61逐字段一致；127°塌缩确认为band1后侧cols19–20左face971（短边986–1018=.001525、aspect19.25）/右face1931 cols28–29（.001527、19.22）；sit fold在band0/1后侧cols16–21与face971部分同源，sit pen在R3–R5 back-core cols21–27为相邻不同机制（sit_both110 pen反降8）。A（G1上R2后侧L19–27/R镜像21–29 18顶点 +z .010mu，MD5 `200bb6c689c2ec88de87091ca5c6cb2d`，C）：左右127 aspect→5.30/5.30、130→7.61(≤W0 7.83)、120 7.00无转移、125/115显著降；110 314/73、90 0/154/38、120 75/332/59保留；A body9792/pen2538/fold429；但sit120 pen193/386不变、fold33/66略增、flip A202/全44356(+36)、C fold192(+26)→C局部压力支撑有效非整体。B（G1上R1同列18顶点 −z .010mu，MD5 `a6515e5c3a3ae37ae91e81b05e6666ef`，C）：127 aspect6.13/6.12、sit fold30/60/52改善，但120 aspect12.41、sit120 aspect12.41/12.51峰转移、sit pen仍193/386、A pen2559/flip197→C风险转移。权重/驱动按任务禁止且无错位证据未执行；A+B不叠加未执行。M1仍B实验级风险未收敛（严格可降C，非生产）；无A级；裤装C；Fix_C唯一人体基线。A/B双进程持久化一致；冻结 R13–R61+30输入 **6475项 ALL_OK**；训练16条（R60 8+R61 4保留+R62 A/B/W/COMBINE，全部human_review_pending）。
+
+- **R63 R3–R5坐姿贴身机制诊断（experimental；0几何候选；无新A/B）**：W0/G1/R62 A/B新进程45姿态与R62逐字段一致（G1 sit193/32、386/64、sit_both110 pen468；A flip202/全44356；B120 aspect12.41保持）。R3–R5 back-core cols21–27 Rest gap min .0324/median .037/P90 .041、无Rest穿透，厚度.392–.398平滑；H3不支持；sit120 pants/最近R26_Thigh三角位移follow≈1.045、方向差<1°、Δgap −.02–.04；H2轻中度跟随过度支持+H4高曲率法线旋转(42–147°)放大；H1/H5不支持；根因指向裤装权重/骨骼LBS相对运动，任务禁止改权重/驱动/人体→**0几何候选**（A/B均not_executed）。R62 A flip回归定位band0/1后侧cols20–28（knee110 cols21–26L+5边、sit_both110 cols21–27L/R+10边，角127–170°），与R3–R5 sit pen不同源。R62文档§0.11核验准确无遗漏。冻结 R13–R62+32输入 **6747项 ALL_OK**；训练16→18条（R63_A/B_NOT_EXECUTED，全部human_review_pending）。无A级；裤装C；M1仍B实验级风险未收敛（非生产/未冻结）。
 
 ## 4. 各模块生产状态
 - 上半身：R13–R24 模块链完成；R24 上半身 43 骨/36 网格，等级 **B**（审查包已更正误写 A）；R37 冻结人体继承其上半身。
@@ -59,8 +61,9 @@
 14. R60 联合匹配：实际弯曲 R0–R2 占93.8%旋转、R4–R6近刚性；权重与旋转对齐但与几何关节整体偏下(.148/.084mu)；M1 损伤导向带重排获实验级整体净收益 B（110 body+40/127 aspect19.2/sit120 pen+ 风险，非生产）；M2 权重缩放 D；M3 未执行；无 A 级；训练案例初版 8 条待审。
 15. R61 风险收敛：M1复现一致；110 body来自R1–R3上移贴近R26_Thigh（前扇区cols3–13），127 aspect来自face971 band1 cols19–20单边塌缩；G1局部前间隙把110 body降至+6但127/sit120未解（C）；G2 R1下移修复127 aspect/fold但sit120 pen不变且压力峰转移（C）；W1/组合未执行；M1仍B实验级风险未收敛；训练库12条待审。
 16. R62 局部支撑/间距：A（R2后侧18顶点+z .010mu）同时修复左右127 aspect→5.30与130→7.61且不转移120（7.00），保留110 314/90 0/120 75/332，但sit120 pen193/386不变/fold略增/flip+36→C；B（R1同列−z .010mu）改善sit fold但120/sit120 aspect12.4转移→C；无新A/B。
+17. R63 R3–R5坐姿诊断：Rest gap充分/厚度平滑/H1不足与H5连续性不支持；sit120 follow≈1.045过量+H4高曲率旋转，根因权重/骨骼LBS；无局部几何依据→0候选；A flip在band0/1 cols20–28独立于R3–R5 pen；无新A/B。
 
-## 6. 下一阶段方向（R62 后，待审查/确认，未启动 R63）
+## 6. 下一阶段方向（R63 后，待审查/确认，未启动 R64）
 - 包络约束（R52 已确认方案 A）：当前资产生产采用 ≤120°（常规 0–110°、极限 115–120°、压力 125–130° 仅记录）；B1_smooth 原推荐人体基线状态**因 R54 发现 R26 异常暂挂起**；H1 同缺陷，修复后与 B1_smooth 一起复评；两者均未冻结。
 - **R55 已完成（人体修复+干净基线）**：Fix_C（`R55_B1Smooth_R26_Fix_C.blend`，MD5 `efddc4ca…`）通过人体验收；R53 裤装干净无键基线已建立（`R55_Pants_CleanBaseline_FixC.blend`），动态预研等级仍 C；H1 若需回退须先同法修复 R26 并复验。
 - **R56 已完成（无保留候选）**：阈值预注册、W1/W2 权重对照、静态余量审计、K1/K2/K4 单独原型均完成；全部新候选淘汰/分支停止（W1 无净收益；W2/K2/K4 严重回归；K1 无净收益且 emax 恶化/初版自交暴增）；按停止规则未执行组合；W0 基线（C 级）仍唯一对照；详见 `ai3d_review_r56/`。
@@ -69,8 +72,9 @@
 - **R59 已完成**：真实路径/中性轴测量与 B2 归因；G1 D、G2 C、W1 C（权重线停止、不组合）；G3 未执行；冻结 5771 项 ALL_OK；详见 `ai3d_review_r59/`。
 - **R60 已完成**：Stage1/2 映射与联合错位；M1 B 实验级；M2 D；M3 未执行；训练案例初版 8 条。
 - **R61 已完成**：G1/G2 C；W1/组合未执行；M1风险定位；训练12条。
-- **R62 已完成（A/B C；无新A/B；权重/组合未执行）**：A（R2后侧18顶点+z .010mu）修复左右127 aspect→5.30与130→7.61且不转移120，保留110 314/90 0/120 75/332；但sit120 pen193/386未降/fold略增/flip回退；B（R1同列−z .010mu）改善sit fold但120/sit120 aspect峰转移；M1仍B实验级风险未收敛；训练16条 pending；详见 `ai3d_review_r62/`。
-- **R63 建议（待 GPT/用户审查）**：唯一优先问题=**以 A 为压力支撑基线，只针对 R3–R5 back-core cols21–27 的坐姿贴身机制做独立局部实验，能否降低 sit_L120/sit_both120 pen 193/386 与 fold 而不产生新 flip/fold/压力峰转移并保留 G1 110 与 M1 90/120 收益**；不得把 band1 fold 改善当作 sit pen 已解，不得改权重/人体/接口/冻结；不得自动 R63/不冻结/不绑定/不接Godot。
+- **R62 已完成**：A/B C；无新A/B；训练16条。
+- **R63 已完成（0几何候选；无新A/B）**：R3–R5 sit pen根因=权重/骨骼LBS follow≈1.045过量+H4高曲率旋转；Rest gap充分、环间连续；按规则不改权重/驱动/人体→零候选；A flip回归定位band0/1 cols20–28非同一机制；训练18条 pending；详见 `ai3d_review_r63/`。
+- **R64 建议（待 GPT/用户审查，未启动）**：开独立**权重/LBS跟随专项**（不改人体/Fix_C/R37、不改R0/R6/接口/拓扑；先只读分析与预注册阈值；验证降低R3–R5 thigh/shin跟随过量≈4.5%能否降sit120 pen且不回归90/110/120/127/130），不得用增加间隙/几何蒙混，不得自动R64/不冻结/不绑定/不接Godot。
 - 风险控制：R32 踝口问题仍独立未修，不得标通过；鞋靴/踝部动态验收需单独立项；ankle 空组待需求明确后处理；H1 原件异常未修。
 - 禁止：改冻结资产/历史报告/模型脚本；调用外部模型；进 Godot；自动启动下一轮。
 
@@ -92,4 +96,5 @@
 - **R60 联合匹配与训练案例（experimental/diagnostic）**：`ai3d_review_r60/{README.md,input_audit.md,deformation_region_mapping.md,ring_weight_alignment.md,neutral_layer_analysis.md,experiment_design.md,static_validation.md,dynamic_validation.md,candidate_comparison.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,experiments/,scripts/,data/,screenshots/,renders/,md5/,manifest/,training/}`（W0/B2/G2/W1 只读；M1 `a71a6057…` B实验级、M2 `7a8b384e…` D、M3 未执行；训练 8条 pending；均 experimental/未冻结/非生产）
 - **R61 M1风险收敛（experimental/diagnostic）**：`ai3d_review_r61/{README.md,input_audit.md,remote_document_audit.md,m1_baseline_reproduction.md,risk_region_mapping.md,knee110_diagnosis.md,sitting_diagnosis.md,pressure_pose_diagnosis.md,candidate_design.md,static_validation.md,dynamic_validation.md,candidate_comparison.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,experiments/,scripts/,data/,screenshots/,renders/,md5/,manifest/,training/}`（W0/M1只读；G1 `29fb3a00…` C、G2 `68323ad1…` C；W1/组合 not_executed；训练12条 pending；均 experimental/未冻结/非生产）
 - **R62 局部支撑/间距专项（experimental/diagnostic）**：`ai3d_review_r62/{README.md,input_audit.md,diagnosis_report.md,candidate_design.md,static_validation.md,dynamic_validation.md,candidate_comparison.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,experiments/,scripts/,data/,screenshots/,renders/,md5/,manifest/,training/}`（W0/M1/G1只读；A `200bb6c6…` C、B `a6515e5c…` C；权重/组合 not_executed；训练16条 pending；均 experimental/未冻结/非生产）
-- 历史轮次目录：`ai3d_review_r1/`…`ai3d_review_r62/`；早期管线：`tiger_warrior/`
+- **R63 R3–R5坐姿贴身机制诊断（experimental/diagnostic；0几何候选）**：`ai3d_review_r63/{README.md,input_audit.md,diagnosis_report.md,candidate_status.md,dynamic_validation.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,scripts/,data/,md5/,manifest/,training/}`（无新Blend；R63 A/B not_executed；训练18条 pending；均 experimental/未冻结/非生产）
+- 历史轮次目录：`ai3d_review_r1/`…`ai3d_review_r63/`；早期管线：`tiger_warrior/`

@@ -226,3 +226,12 @@
 - 候选（均G1独立副本，左右镜像列 L19–27/R21–29=18v）：A（R2 +z .010mu，MD5 `200bb6c689c2ec88de87091ca5c6cb2d`，静态通过）：左右127 aspect19.25/19.22→5.30/5.30、130 11.52→7.61（≤W0 7.83）、120 aspect7.00无转移、125 5.35、115 5.26；110 314/73、90 0/154/38、120 75/332/59保留；A body9792/pen2538/fold429/flip202；全44 body22604/pen5262/fold1067/flip356；但sit_L/both120 pen193/386不变、fold33/66略增（G1 32/64）、flip A+17/全44+36、C fold192(+26)→**C**（局部压力支撑有效但非整体）。B（R1 −z .010mu，MD5 `a6515e5c3a3ae37ae91e81b05e6666ef`，静态通过）：127 aspect6.13/6.12、sit fold30/60/52改善，但120 aspect12.41、sit120 aspect12.41/12.51（压力峰转移）、sit pen193/386不变、A pen2559/flip197→**C**（风险转移）。权重/驱动未执行（任务禁止+无错位）；A+B不叠加未执行（无独立整体净收益/规则禁止）。
 - 持久化：A/B各2新进程数值/几何/像素一致（basis `ea1033ce…`/`6de9dd13…`，pixel `d73eeca2…`/`039b7437…`）。训练：R60 8+R61 4原样保留，追加 R62_A(C diagnostic)/R62_B(C diagnostic)/R62_W_NOT_EXECUTED(E)/R62_COMBINE_NOT_EXECUTED(E)，共16行合法JSON，全部human_review_pending，无Blend复制/无凭据。
 - 结论：无新A/B，无A级；A/B均C，裤装仍C；M1维持R60 B实验级风险未收敛（严格可降C，非生产/未冻结）；Fix_C唯一人体基线；无证据进入正式动态绑定。R62停止，等待GPT独立审查，不自动R63。
+
+## R63｜R3–R5 后侧贴身机制专项：坐姿穿透来源与局部相对运动诊断
+- 性质：只读机制诊断；0几何候选；不改权重/驱动/人体/骨架；不正式绑定/不冻结/不接Godot/不自动R64；未调用外部AI。
+- 输入/冻结：W0 `0af453cc…`、Fix_C `efddc4ca…`、G1 `29fb3a00…`、G2 `68323ad1…`、R62 A `200bb6c6…`、R62 B `a6515e5c…`、M1/B2/W1/R37等一致；开始/结束 R13–R62 manifest+32输入 **6747 ok/0 bad/0 missing/ALL_OK=true**。
+- 复现：W0/G1/R62 A/B新进程45姿态与R62逐字段一致；G1 sit_L/both120 pen/fold 193/32、386/64、sit_both110 pen468（M1 476反降8）；A flip A202/全部44356；B 120 aspect12.41/sit120 aspect12.41/12.51稳定。
+- 诊断：R3–R5 back-core cols21–27（双腿镜像）Rest gap min .0324/median .037/P90 .041/max .042、无Rest穿透/交叉、局部厚度R3 .398/R4 .3925/R5 .397连续；H3 Rest间隙不足不支持；sit120 pants位移/最近R26_Thigh三角面位移 follow≈1.045（1.006–1.049）、方向差0.69–2.27°、Δgap mean −.0399/min −.0196；sit_both110 follow1.049、pen深−.083；H1跟随不足不支持；H2轻中度跟随过度支持；H4高曲率/法线旋转(band3–5 mean42–147°、band3 area .865–.914)放大；H5 R3–R5环间连续性无异常；H6支持=H2主+H4放大，根因指向裤装权重/骨骼LBS相对运动，非Rest几何或环带断裂；任务禁止改权重/驱动/人体/骨架→**0几何候选**（R63_A局部间隙、R63_B连续性均not_executed，非失败样本）。
+- R62 A flip回归定位：新增flip全在band0/1后侧cols20–28（knee110新增5边 cols21–26L、knee120 2边、sit_both110 10边 cols21–27L/R，角127–170°），由R2 +Z使band1邻接band0法线折角>120°传递；与R3–R5 sit pen不同源；A未改善sit120 pen193/386。
+- R62文档§0.11核验：PROJECT_STATE顶部准确引用`ASSET_CATALOG.md` §0.11 R62；ASSET_CATALOG确有`## 0.11 R62`且含A/B MD5；无遗漏/无需修正。
+- 无新候选Blend/MD5；无新A/B；无A级；裤装C；M1仍B实验级风险未收敛（严格可降C，非生产/未冻结）；无证据进入正式动态绑定。训练：保留16条原样，追加R63_A_NOT_EXECUTED(E)、R63_B_NOT_EXECUTED(E)，共18行合法JSON，全部human_review_pending，无Blend复制/无凭据。R63停止，等待GPT独立审查，不自动R64。
