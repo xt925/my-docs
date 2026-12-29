@@ -235,3 +235,12 @@
 - R62 A flip回归定位：新增flip全在band0/1后侧cols20–28（knee110新增5边 cols21–26L、knee120 2边、sit_both110 10边 cols21–27L/R，角127–170°），由R2 +Z使band1邻接band0法线折角>120°传递；与R3–R5 sit pen不同源；A未改善sit120 pen193/386。
 - R62文档§0.11核验：PROJECT_STATE顶部准确引用`ASSET_CATALOG.md` §0.11 R62；ASSET_CATALOG确有`## 0.11 R62`且含A/B MD5；无遗漏/无需修正。
 - 无新候选Blend/MD5；无新A/B；无A级；裤装C；M1仍B实验级风险未收敛（严格可降C，非生产/未冻结）；无证据进入正式动态绑定。训练：保留16条原样，追加R63_A_NOT_EXECUTED(E)、R63_B_NOT_EXECUTED(E)，共18行合法JSON，全部human_review_pending，无Blend复制/无凭据。R63停止，等待GPT独立审查，不自动R64。
+
+## R64｜R3–R5 后侧局部权重/LBS 跟随过量专项：变形贡献分解与受控权重实验
+- 性质：阶段A只读LBS诊断+阶段B两个局部权重候选；不改几何/人体/骨架/驱动/拓扑/UV/接口/历史输入；不制正式ShapeKey/不正式绑定/不冻结/不接Godot/不自动R65；未调用外部AI。
+- 输入/冻结：W0 `0af453cc…`、Fix_C `efddc4ca…`、G1 `29fb3a00…`、G2 `68323ad1…`、R62 A `200bb6c6…`、R62 B `a6515e5c…`、R37等一致；开始/结束 R13–R63 manifest+32输入 **6987 ok/0 bad/0 missing/ALL_OK=true**。
+- 阶段A：真实LBS重建与Blender误差≤4.4e-7mu；复现sit_L120 follow1.0444、sit_both120 1.0449、sit_both110 1.0493；目标R3–R5 backcore cols21–27（左右镜像）权重仅thigh/shin：R3 thigh .894–.933/shin .067–.106、R4 .972–.986/.0135–.028、R5 1.0/0；sum1、2影响、无第三骨骼、左右差<1e-5、环间单调；body方向投影 sit_both120 thigh_L 26.668/shin_L1.116（shin占4.19%）、sit_both110 3.58%→过量来自残余shin同向叠加，非thigh过高；固定Rest三角对应与动态最近面在sit120结论一致但膝>90最近面切R27_Knee（part_switch 4/7/42）；敏感性增加thigh/减少shin稳定改善sit120局部gap/pen。
+- 阶段B（G1独立副本；仅R3–R4 backcore cols21–27 L/R 28v；权重和1/最大2影响/非目标权重不变；几何/拓扑/UV/骨架/人体/驱动/接口全一致；静态通过；双进程持久化basis同G1 `ccf118bc…`、weights P1 `02729fb1…`/P2 `5ce9d0a4…`、pixel `8652be36…`）：
+  - P1 thigh +.025/shin −min(.025,shin)，MD5 `de846a91d60a860ed6170ce62e90a59f`：sit_L120 pen193→191(−2)、sit_both120386→382(−4)、sit_both110468保持；fold32/64/56不变、flip185/320不变；但knee90 self0→20、A self2082→2278(+196)、A pen2546→2555、A body9790→9794、全44 body22614→22732/pen5267→5286/self5024→5244；127/130 pen轻微+；R56未过→D淘汰（局部pen改善被常规回归抵消）。
+  - P2 thigh +.050/shin −min(.050,shin)，MD5 `0318c9442977654f44cf0df58fb4f5d1`：sit_L120 pen193→188(−5)、sit_both120386→376(−10)、sit_both110468保持；fold/flip不变；knee90 self0→28、A self→2334(+252)、A body→9816、全44 body→22930(+316)/pen→5288、C pen758→776、sit120 body回W0附近；D淘汰。
+- 结论：局部权重方向正确但不足以整体净收益，常规90° self新回归明显；无A/B新候选，无A级；G1仍C、M1仍B实验级风险未收敛、裤装C；无证据进入正式动态绑定。训练：保留18条原样，追加R64_LBS_DIAG(C diagnostic)、R64_P1(D reject)、R64_P2(D reject)，共21行合法JSON，全部human_review_pending，无Blend复制/无凭据。R64停止，等待GPT独立审查，不自动R65。

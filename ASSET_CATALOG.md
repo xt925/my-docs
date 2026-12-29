@@ -141,6 +141,15 @@
 | R63 数据/报告 | `ai3d_review_r63/{README.md,input_audit.md,diagnosis_report.md,candidate_status.md,dynamic_validation.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,scripts/,data/,md5/,manifest/,training/}` | 见 `md5/r63_manifest.txt` | `diag_G1.json`/`diag_A.json`、`eval_*.json`、`candidate_params.json`；全部 experimental/diagnostic，**无生产/冻结** |
 | R63 训练数据 | `ai3d_review_r63/training/{training_cases.jsonl(18行),training_manifest.json,training_data_readme.md}` | 见 manifest | 保留R60–R62共16条+R63_A/B_NOT_EXECUTED；全部 human_review_pending；无Blend复制/无凭据；登记≠模型训练完成 |
 
+## 0.13 R64 R3–R5 局部权重/LBS 跟随专项（experimental；P1/P2 D淘汰）
+
+| 资产 | 路径（相对 role） | MD5/状态 | 说明 |
+|---|---|---|---|
+| R64 P1 局部权重（D淘汰） | `ai3d_review_r64/experiments/R64_P1.blend` | `de846a91d60a860ed6170ce62e90a59f` | G1副本，R3–R4 backcore cols21–27 28v thigh +.025/shin转移；几何不变；sit pen −2/−4但knee90 self0→20、整体body/pen回归；D，非生产/未冻结 |
+| R64 P2 局部权重（D淘汰） | `ai3d_review_r64/experiments/R64_P2.blend` | `0318c9442977654f44cf0df58fb4f5d1` | 同28v thigh +.050；sit pen −5/−10但knee90 self0→28、整体body/pen回归更大；D，非生产/未冻结 |
+| R64 训练数据 | `ai3d_review_r64/training/{training_cases.jsonl(21行),training_manifest.json,training_data_readme.md}` | 见 manifest | 保留R60–R63 18条+R64_LBS_DIAG(C diagnostic)/P1(D reject)/P2(D reject)；全部human_review_pending；无Blend复制/无凭据；登记≠模型训练完成 |
+| R64 数据/报告 | `ai3d_review_r64/{README.md,input_audit.md,lbs_analysis.md,candidate_comparison.md,persistence_validation.md,training_data_audit.md,document_sync_audit.md,data/,renders/,screenshots/,md5/,manifest/,training/}` | 见 `md5/r64_manifest.txt` | 全部 experimental/diagnostic，**无生产/冻结** |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
