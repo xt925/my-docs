@@ -123,6 +123,16 @@
 | R61 训练数据追加 | `ai3d_review_r61/training/{training_cases.jsonl(12行),training_manifest.json,training_data_readme.md}` | 见 manifest | R60 8条保留+R61 G1/G2/W1/COMBINE；全部 human_review_pending；无Blend复制/无凭据；登记≠模型训练完成 |
 | R61 数据/报告 | `ai3d_review_r61/{README.md,input_audit.md,remote_document_audit.md,m1_baseline_reproduction.md,risk_region_mapping.md,knee110_diagnosis.md,sitting_diagnosis.md,pressure_pose_diagnosis.md,candidate_design.md,static_validation.md,dynamic_validation.md,candidate_comparison.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,data/,screenshots/,renders/,md5/,manifest/,training/}` | 见 `md5/r61_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
 
+## 0.11 R62 M1/G1 后侧局部支撑与间距专项实验资产（experimental/diagnostic；追加登记，不改写 R49 目录）
+
+| 资产 | 路径（相对 role） | MD5 | 状态/说明 |
+|---|---|---|---|
+| R62 A 局部带1后侧R2支撑（C诊断） | `ai3d_review_r62/experiments/R62_A.blend` | `200bb6c689c2ec88de87091ca5c6cb2d` | experimental；G1上R2后侧L19–27/R镜像21–29（18v）+z .010mu；左右127 aspect→5.30/5.30、130→7.61、120 7.00无转移、110 314/90 0/120 75/332保留；sit120 pen193/386不变、fold略增、flip回退；C，非生产/未冻结 |
+| R62 B 局部带1后侧R1下移（C诊断） | `ai3d_review_r62/experiments/R62_B.blend` | `a6515e5c3a3ae37ae91e81b05e6666ef` | experimental；同列18v −z .010mu；127 aspect6.13、sit fold30/60/52改善；但120/sit120 aspect12.4峰转移、sit pen不变、A pen/flip回退；C，非生产/未冻结 |
+| R62 权重/组合 | 未生成 | — | not_executed（任务禁止权重/驱动/人体修改；A+B无独立整体净收益/禁止叠加） |
+| R62 训练数据 | `ai3d_review_r62/training/{training_cases.jsonl(16行),training_manifest.json,training_data_readme.md}` | 见 manifest | R60 8+R61 4保留+R62 A/B/W/COMBINE；全部 human_review_pending；无Blend复制/无凭据；登记≠模型训练完成 |
+| R62 数据/报告 | `ai3d_review_r62/{README.md,input_audit.md,diagnosis_report.md,candidate_design.md,static_validation.md,dynamic_validation.md,candidate_comparison.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,data/,screenshots/,renders/,md5/,manifest/,training/}` | 见 `md5/r62_manifest.txt` | 证据；全部 experimental/diagnostic，**无新生产/冻结资产** |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
