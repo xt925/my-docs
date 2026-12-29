@@ -1,6 +1,6 @@
-# 项目状态总览（截至 R65 Pose Space Corrective 架构对照后）
+# 项目状态总览（截至 R66 多姿态联合校正与左右独立通道验证后）
 
-> 只写现场已核实事实；详细证据见各轮目录与 `ASSET_CATALOG.md`（**R49 审计快照，其 §0.1–§0.4 追加 R51–R55 状态，§0.5 R56，§0.6 R57，§0.7 R58，§0.8 R59，§0.9 R60，§0.10 R61，§0.11 R62，§0.12 R63，§0.13 R64，§0.14 R65 Pose Space Corrective 架构对照（P1/P2 C诊断，无保留候选）**）。最后更新：R65（G1+LBS临时校正Shape Key架构实验；P1单髋驱动误触发sit90knee90、A self+88；P2髋×膝组合驱动隔离站立knee/hip-only、A类同G1但sit120 pen仅−2/−3/−5且body+16/+12/+28；均C、无可保留B/A；无生产/冻结；GitHub同步见R65报告）。**“只读保护”不等于“正式生产冻结”。**
+> 只写现场已核实事实；详细证据见各轮目录与 `ASSET_CATALOG.md`（**R49 审计快照，其 §0.1–§0.4 追加 R51–R55 状态，§0.5 R56，§0.6 R57，§0.7 R58，§0.8 R59，§0.9 R60，§0.10 R61，§0.11 R62，§0.12 R63，§0.13 R64，§0.14 R65，§0.15 R66 多姿态联合校正与左右独立通道（P1/P2 C诊断，无可保留候选）**）。最后更新：R66（多姿态目标冲突L52.4%/R57.1%；联合求解C_full无实质pen改善，支持H4深层限制；左右独立Shape Key L/R成功实现且单腿不污染对侧；P1/P2 sit120 pen 194/192/386无实质改善；均C、无B/A、无正式绑定；GitHub同步见R66报告）。**“只读保护”不等于“正式生产冻结”。**
 
 ## 1. 项目定位与长期目标
 《兽裔王朝》3D 战棋角色资产：正常比例二次元人形兽裔，模块化、可绑定、可复用；目标管线：基础人体（上下半身+髋/膝）→ 基础裤装/鞋靴 → 多族/职业服装 → Godot 集成（尚未开始）。当前线采用 51 骨 `R37_Armature` 与模型空间单位 `mu`（1.75 m 标准 = 4.936438 mu，0.354507 m/mu；1.70–1.80 m 为未来身高变体范围；禁止缩放冻结人体解决服装问题）。
@@ -33,6 +33,8 @@
 - **R64 R3–R5局部权重/LBS跟随专项（experimental；P1/P2 D淘汰；无新A/B）**：阶段A真实LBS重建误差≤4.4e-7mu，复现sit120 follow1.0449/sit_both110 1.0493；R3–R5 back-core cols21–27权重仅thigh/shin：R3 thigh .894-.933/shin .067-.106、R4 .972-.986/.0135-.028、R5 1.0/0，sum1/2影响/无第三骨骼/左右对称；body方向投影 thigh26.668 vs shin1.116（shin占4.19%）→过量来自残余shin同向叠加，非thigh过高；固定Rest三角与动态最近对应sit120结论一致（膝>90最近面切R27_Knee）；敏感性thigh↑/shin↓改善sit120局部gap/pen。阶段B两候选（G1副本仅改R3-R4 backcore 28v，几何/拓扑/UV/骨架/人体/驱动/接口/非目标权重全不变，静态通过，双进程持久化）：P1（+.025，MD5 `de846a91d60a860ed6170ce62e90a59f`）sit_L/both120 pen 193→191/386→382，但knee90 self0→20、A self2082→2278、A pen+9、全44 body22614→22732/pen5267→5286；P2（+.050，MD5 `0318c9442977654f44cf0df58fb4f5d1`）pen 193→188/386→376，但knee90 self0→28、A self→2334、全44 body→22930、sit120 body回W0附近；fold32/64/56不变、flip不变、127/130 pen轻微+、R56未过；局部pen下降被其他区域self/body/pen抵消→P1/P2 D淘汰。无A/B，G1仍C，M1仍B实验级风险未收敛，裤装C，无证据正式绑定。冻结 R13–R63+32输入 **6987项 ALL_OK**；训练18→21条（R64_LBS_DIAG C diagnostic、P1/P2 D reject，全部human_review_pending）。
 
 - **R65 Pose Space Corrective架构对照（experimental；P1/P2 C诊断；无保留候选）**：阶段A实证Blender5.2.3 pose-bone驱动LOCAL ROT_X可读hip/knee实际变换；两候选均G1副本新增可删除 `Basis`+`R65_Corrective` Shape Key（仅R3–R5 back-core cols21–27左右镜像42v，max 0.010307mu/mean0.005078/P95 .009431，Basis几何/权重/拓扑/UV/骨架/人体/驱动/接口不变，静态pass；weights hash同G1）。P1（单髋驱动，MD5 `0263a77971d252aa6cb431a4a091f094`）：sit_L/R/both120 pen193/193/386→191/190/381，sit_both110468保持，fold/flip不变，knee90/110/120/127/130保持G1；但误触发sit90knee90 self117/118/235→139/140/279（A self+88）、sit120 body+16/+12/+28→C诊断。P2（髋×膝组合驱动，MD5 `6cf018b94aeab98185a69c7565f2899d`）：A类全指标同G1（站立knee/hip-only完全隔离），sit pen改善同P1、sit_both110保持、fold/flip不变；但sit120 body+16/+12/+28、sit_both90knee130 body+30、全44 body22614→22700(+86)→C诊断；单Shape Key全局激活无法左右独立为架构限制。7中间姿态连续无跳变。均C，**无可保留B/A候选**；无证据正式动态绑定。冻结 R13–R64+34输入 **7202项 ALL_OK**；训练21→24条（R65_ARCHITECTURE_DIAG/P1/P2均C diagnostic，human_review_pending）。
+
+- **R66 多姿态联合校正与左右独立通道（experimental；P1/P2 C诊断；无可保留候选）**：阶段A 6坐姿目标：sit110 vs sit120同顶点Rest方向冲突L 11/21(52.4%)、R12/21(57.1%)，均角70.3°/最大170.6°；阶段B numpy最小二乘(63var/腿)消融A(R65)/B(equal)/C_full/无smooth/无amp/无regular，C_full场max .00926/.01079但预测sit120 pen L10→10/R11→11、sit110 20→20，无有意义可行解（H4支持）。阶段C G1副本新增两可删除Key `R66_Corrective_L/R`（各同腿21顶点，L max .009263/R .010786；Basis几何/权重/拓扑/UV/骨架/人体不变，静态pass，basis hash `ccf118bc…`/weights `b20cda3e…`）；P1（每腿单髋driver，MD5 `7e6c1b3111ea21e7627c6bfe66983987`）：A2082/9778/2542/446/185，sit_L/R/both120 pen194/192/386、sitBoth110468保持，knee/压力同G1，hip-only轻微触发无回归；P2（每腿髋×膝组合driver，MD5 `8db7f58ac35aa6749f197990781bfd03`）：A完全同G1，sit pen194/192/386无实质改善、sitBoth110468保持、fold/flip不变、无knee/压力/hip回归；左右独立值sit_L=(1,0)/sit_R=(0,1)/sit_both=(1,1)/standing knee=(0,0)；P2相对P1无独立收益。均C，**无可保留B/A候选**，无正式动态绑定证据。冻结 R13–R65+34输入 **7394项 ALL_OK**；训练24→27条（R66_MULTIPOSE_DIAG/P1/P2均C diagnostic，human_review_pending）。
 
 ## 4. 各模块生产状态
 - 上半身：R13–R24 模块链完成；R24 上半身 43 骨/36 网格，等级 **B**（审查包已更正误写 A）；R37 冻结人体继承其上半身。
@@ -68,8 +70,9 @@
 17. R63 R3–R5坐姿诊断：Rest gap充分/厚度平滑/H1不足与H5连续性不支持；sit120 follow≈1.045过量+H4高曲率旋转，根因权重/骨骼LBS；无局部几何依据→0候选；A flip在band0/1 cols20–28独立于R3–R5 pen；无新A/B。
 18. R64 权重/LBS：真实LBS误差≤4.5e-7，sit120 shin残余贡献4.19%；P1/P2局部thigh↑/shin↓改善sit120 pen(−2/−4、−5/−10)但knee90 self新回归0→20/28、全模型body/pen恶化；P1/P2 D淘汰，无新A/B。
 19. R65 Pose Space Corrective架构：P1单髋驱动误触发sit90/hip回归(A self+88)→C；P2髋×膝组合驱动隔离站立/A类同G1，sit120 pen微降(−2/−3/−5)但body+16/+12/+28→C；无可保留B/A，无正式绑定证据。
+20. R66 多姿态联合/LR独立：sit110/120方向冲突52.4%/57.1%，联合场预测pen无改善（H4支持）；LR独立Key+各自driver成功（单腿不污染对侧），P1/P2 sit120 pen194/192/386无实质收益→均C、无可保留。
 
-## 6. 下一阶段方向（R65 后，待审查/确认，未启动 R66）
+## 6. 下一阶段方向（R66 后，待审查/确认，未启动 R67）
 - 包络约束（R52 已确认方案 A）：当前资产生产采用 ≤120°（常规 0–110°、极限 115–120°、压力 125–130° 仅记录）；B1_smooth 原推荐人体基线状态**因 R54 发现 R26 异常暂挂起**；H1 同缺陷，修复后与 B1_smooth 一起复评；两者均未冻结。
 - **R55 已完成（人体修复+干净基线）**：Fix_C（`R55_B1Smooth_R26_Fix_C.blend`，MD5 `efddc4ca…`）通过人体验收；R53 裤装干净无键基线已建立（`R55_Pants_CleanBaseline_FixC.blend`），动态预研等级仍 C；H1 若需回退须先同法修复 R26 并复验。
 - **R56 已完成（无保留候选）**：阈值预注册、W1/W2 权重对照、静态余量审计、K1/K2/K4 单独原型均完成；全部新候选淘汰/分支停止（W1 无净收益；W2/K2/K4 严重回归；K1 无净收益且 emax 恶化/初版自交暴增）；按停止规则未执行组合；W0 基线（C 级）仍唯一对照；详见 `ai3d_review_r56/`。
@@ -81,8 +84,9 @@
 - **R62 已完成**：A/B C；无新A/B；训练16条。
 - **R63 已完成**：R3–R5 sit pen根因权重/LBS；0几何候选；训练18条。
 - **R64 已完成**：权重/LBS P1/P2 D淘汰；训练21条。
-- **R65 已完成（P1/P2 C诊断；无可保留B/A）**：组合髋×膝驱动架构可行且必要；但0.010mu单向外校正场只带来sit120 pen −2/−3/−5并body回归+16/+12/+28；单键左右独立限制；训练24条 pending；详见 `ai3d_review_r65/`。
-- **R66 建议（待 GPT/用户审查，未启动）**：若继续Pose Space Corrective，需先从接触目标反求更有效局部校正场（不硬拉目标、不整体放大），或双Shape Key左右腿独立+更强驱动隔离；若无法在不增self/body/fold前提下达到B，则停止动态化并保留G1(C)/M1(B实验级)评估绑定方案；不得自动R66/不冻结/不绑定/不接Godot。
+- **R65 已完成**：P1/P2 C诊断；训练24条。
+- **R66 已完成（P1/P2 C诊断；无可保留B/A）**：多姿态方向冲突52–57%，联合场无实质pen改善；左右独立Key/driver成功且单腿不污染对侧；P1/P2 sit120 pen194/192/386无净收益；训练27条 pending；详见 `ai3d_review_r66/`。
+- **R67 建议（待 GPT/用户审查，未启动）**：多姿态目标冲突与H4证据表明当前几何/接触/变形架构存在深层限制；建议停止继续叠加Pose Space Corrective局部场，转向**评估接受当前C级静态候选或重新设定几何/接触/绑定架构路线**，或仅做极小范围接触目标重构并预注册可行性门；不得自动R67/不冻结/不绑定/不接Godot。
 - 风险控制：R32 踝口问题仍独立未修，不得标通过；鞋靴/踝部动态验收需单独立项；ankle 空组待需求明确后处理；H1 原件异常未修。
 - 禁止：改冻结资产/历史报告/模型脚本；调用外部模型；进 Godot；自动启动下一轮。
 
@@ -107,4 +111,5 @@
 - **R63 R3–R5坐姿贴身机制诊断（experimental/diagnostic；0几何候选）**：`ai3d_review_r63/{README.md,input_audit.md,diagnosis_report.md,candidate_status.md,dynamic_validation.md,training_data_audit.md,persistence_validation.md,document_sync_audit.md,scripts/,data/,md5/,manifest/,training/}`（无新Blend；R63 A/B not_executed；训练18条 pending；均 experimental/未冻结/非生产）
 - **R64 局部权重/LBS专项（experimental；P1/P2 D淘汰）**：`ai3d_review_r64/{README.md,input_audit.md,lbs_analysis.md,candidate_comparison.md,persistence_validation.md,training_data_audit.md,document_sync_audit.md,experiments/,scripts/,data/,screenshots/,renders/,md5/,manifest/,training/}`（P1 `de846a91…` D、P2 `0318c944…` D；训练21条 pending；均 experimental/未冻结/非生产）
 - **R65 Pose Space Corrective架构对照（experimental；P1/P2 C诊断，无保留）**：`ai3d_review_r65/{README.md,input_audit.md,architecture_analysis.md,corrective_shape_key_design.md,candidate_comparison.md,dynamic_validation.md,persistence_validation.md,training_data_audit.md,document_sync_audit.md,experiments/,scripts/,data/,renders/,screenshots/,md5/,manifest/,training/}`（P1 `0263a779…` C、P2 `6cf018b9…` C；训练24条 pending；均 experimental/未冻结/非生产）
-- 历史轮次目录：`ai3d_review_r1/`…`ai3d_review_r65/`；早期管线：`tiger_warrior/`
+- **R66 多姿态联合/左右独立通道（experimental；P1/P2 C诊断，无保留）**：`ai3d_review_r66/{README.md,input_audit.md,multipose_diagnosis.md,multipose_optimization.md,corrective_shape_key_design.md,candidate_comparison.md,dynamic_validation.md,persistence_validation.md,training_data_audit.md,document_sync_audit.md,reports/,experiments/,scripts/,data/,renders/,screenshots/,md5/,manifest/,training/}`（P1 `7e6c1b31…` C、P2 `8db7f58a…` C；训练27条 pending；均 experimental/未冻结/非生产）
+- 历史轮次目录：`ai3d_review_r1/`…`ai3d_review_r66/`；早期管线：`tiger_warrior/`

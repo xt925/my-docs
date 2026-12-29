@@ -254,3 +254,14 @@
   - P2（髋×膝组合驱动；乘 max(clamp((kneeL-1.8)/0.25,0,1),clamp((kneeR-1.8)/0.25,0,1))；MD5 `6cf018b94aeab98185a69c7565f2899d`）：A类全部同G1（站立knee/hip-only完全隔离），sit pen改善同P1（−2/−3/−5），sit_both110保持，fold/flip不变；但sit120 body+16/+12/+28、sit_both90knee130 body+30、全44 body22614→22700(+86)，R56未过→C诊断，无保留。
 - 7个未参与构造中间姿态（hip75knee100等）变化极小、无驱动跳变/鼓包；P2 0→partial→1连续；未过拟合指定sit120。双全新进程45姿态逐字段一致、persist/驱动重开一致；无候选保留，**无可保留B/A候选**；无证据进入正式动态绑定。
 - 结论：P1/P2均C；无A/B/A级；G1仍C、M1仍B实验级风险未收敛、裤装C；组合姿态驱动架构可行且必要，但当前纯向外小校正场不足。训练保留21条原样，追加R65_ARCHITECTURE_DIAG(C diagnostic)/R65_P1(C diagnostic)/R65_P2(C diagnostic)，共24行合法JSON，全部human_review_pending，无Blend复制/无凭据。标题 R1–R58→R1–R65 仅修正陈旧范围。R65停止，等待GPT独立审查，不自动R66。
+
+## R66｜多姿态联合校正场与左右独立驱动可行性验证
+- 性质：阶段A多姿态目标/冲突诊断+阶段B离线性最小二乘优化+阶段C左右独立Key候选；不制正式ShapeKey/不冻结/不正式绑定/不接Godot/不自动R67；未调用外部AI；未改几何Basis/权重/拓扑/UV/骨架/人体/接口/历史输入。
+- 输入/冻结：G1 `29fb3a00…`、W0 `0af453cc…`、Fix_C `efddc4ca…`、R62 A/B、R64 P1/P2、R65 P1/P2、R37等一致；R65 P2 新进程45姿态复现完全一致；开始/结束 R13–R65 manifest+34输入 **7394 ok/0 bad/0 missing/ALL_OK=true**。
+- 阶段A：6坐姿目标sit_L/R/both110/120；sit110选中pen20/20/40、gap min−.0829、demand sum .386/.387/.773；sit120 pen10/11/21、gap min−.015/−.020/−.020、demand .161/.180/.341；方向冲突率L11/21=52.4%、R12/21=57.1%，平均70.3°最大170.56°/170.15°；sit_L/R对称；不能平均六姿态需求。
+- 阶段B：numpy最小二乘（63var/腿；需求loss按pose等权scale100+λamp.05+λsmooth.5+λreg.04）；消融A R65单姿态（pred sit120 10→7/R11→8，sit110 20→20）、B多姿态等权（120 10→9/11→10，110 19–20）、C_full（maxL.00926/R.01079，pred120 10→10/11→11，110 20→20）、C_no_smooth/no_amp/no_regular结果相近；C_full demand loss .073 vs R65 .104但**预测pen无实质改善**，方向冲突/正则使位移抵消；无有意义可行解，H4得到支持（当前几何/接触/变形架构深层限制）。
+- 阶段C（G1独立副本；新增 `Basis`+`R66_Corrective_L`/`R66_Corrective_R`，各只改同腿21目标顶点，L max .009263/mean .007193，R max .010786/mean .007545；Basis几何/权重/拓扑/UV/骨架/人体不变；静态pass；basis hash同G1 `ccf118bc…`、weights `b20cda3e…`；驱动每Key只读同侧真实pose bone LOCAL ROT_X）：
+  - P1（每腿单髋driver；MD5 `7e6c1b3111ea21e7627c6bfe66983987`）：A2082/9778/2542/446/185（body−12/pen−4）、B2068/9024/1963/438/98、C874/3792/760/166/37、全445024/22594/5265/1050/320；sit_L/R/both120 pen193/193/386→194/192/386（无实质改善）；sit_both110468保持；knee90/110/120/127/130同G1；hip-only/低膝坐姿轻微触发无回归；fold/flip不变→C诊断。
+  - P2（每腿髋×膝组合driver；MD5 `8db7f58ac35aa6749f197990781bfd03`）：A完全同G1（2082/9790/2546/446/185）；B body9024、C body3792/pen760；全445024/22606/5269/1050/320；sit_L/R/both120 pen194/192/386无实质改善；sit_both110468保持；fold/flip不变；无knee/压力/hip回归；P2相对P1仅避免hip-only误触发、无独立收益→C诊断。
+- 左右独立实测：P1/P2 sit_L=(L1,R0)、sit_R=(0,1)、sit_both=(1,1)，standing knee=(0,0)；P1 hip_L=(1,0)/hip_R=(0,1)，P2 hip-only=(0,0)。双进程45姿态逐字段一致、persist basis/weights/pixel一致、驱动重开有效；7中间姿态变化≤1–2，无跳变/鼓包。
+- 结论：P1/P2均C；**无可保留B/A候选**；无正式动态绑定证据；H1成立但H2/H3未能带来净收益，H4支持更深层限制。训练保留24条原样，追加R66_MULTIPOSE_DIAG(C diagnostic)/R66_P1(C diagnostic)/R66_P2(C diagnostic)，共27行合法JSON，全部human_review_pending，无Blend复制/无凭据。R66停止，等待GPT独立审查，不自动R67。
