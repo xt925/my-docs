@@ -207,3 +207,13 @@
 - 持久化：M1/M2各2全新进程数值/几何/像素一致（pixel fc61a81b…/92116077…）；M1第3进程45姿态除mode外逐字段一致；M1 basis `4958f319…`/M2 basis `bee0cbf9…`。
 - 训练沉淀：`ai3d_review_r60/training/{training_cases.jsonl(8行合法JSON),training_manifest.json,training_data_readme.md}`；案例 R58_A1(D reject)/R58_B2(C diagnostic)/R59_G1(D reject)/R59_G2(C diagnostic)/R59_W1(C diagnostic)/R60_M1(B keep)/R60_M2(D reject)/R60_M3(E not_executed)；全部label_status=human_review_pending，未复制Blend/未写凭据；登记不等于模型训练完成。
 - 结论：裤装仍C级；M1为R60唯一实验级B（非生产/非冻结，未过R56阈值，110°/127°/sit120风险留审）；M2 D；无A级；M3未执行；Fix_C仍唯一人体基线。R60停止，等待GPT独立审查，不自动R61。
+
+## R61｜M1 环带重排候选的风险收敛：110°、坐姿与压力姿态专项修复
+- 性质：机制诊断+有限局部修正；不正式绑定/不冻结/不接Godot/不启动R62；未改历史/冻结输入；未调用外部AI。
+- 远程文档复核：my-docs main 实际 `2dd4832a...`（R60）；先前 main Raw R59 为 CDN 缓存 `max-age=300`，非分支落后；未重复改文档。
+- 输入/冻结：W0 `0af453cc…`、Fix_C `efddc4ca…`、M1 `a71a6057…`、M2 `7a8b384e…`、B2 `68bda74a…`、G2 `c3482a83…`、R59 W1 `161881d7…` 等一致；开始/结束 R13–R60 manifest +28输入 **6239 ok/0 bad/0 missing/ALL_OK=true**。
+- 全新复现：R61 新进程 W0/M1 45姿态与 R60 除mode外逐字段一致（M1 A 2082/9888/2554/446/185；全44 5024/22728/5275/1054/320；110 body 308→348、127 aspect 6.36→19.25、sit_L120 pen182→193 fold26→32、sit_both120 pen363→386 fold52→64）。
+- 精确定位：110 body 增量 band1+31/band2+25、R1+34/R2+56/R3+25，人体 R26_Thigh_L+50/R27_Knee_L−10/R28 0，列集中 front-outer cols3–13（(9,10)+23、(5,6)+15）及 back(20,21)+10；属M1环带上移致前/后band1/2贴近R26_Thigh，非权重变化。127 aspect19.25=单面 face971（band1 cols19–20，短边986–1018=.001525、长边986–987=.02935、area .0573、normal rot129°），W0极值在同band cols29–30短边.004413；其余面≤4.62。坐姿：self/body整体改善，回归仅pen（sitL120+11/sitBoth120+23，增量在back-core cols21–27、R3–R5）与fold（+6/+12，band0/1增、band2减）；sit_both110 pen反−8/ fold+6；左右对称；M1权重同W0无局部错位，W1不执行。
+- 候选：G1（M1上R1–R3前扇区−y .010mu，102v，MD5 `29fb3a00da1c69bc4a041e8be08cecb9`，静态通过）：110 body 348→314（W0+6，回归+40收敛）、pen77→73，90（0/154/38）与120（75/332/58）保留，A body9888→9790/全44 body22728→22614/pen5275→5267；但127 aspect仍19.25、sit120 pen193/386/fold32/64未变；C。G2（M1上R1整环z−.010mu，64v，MD5 `68323ad1868bcdc09a987a12a9827719`，静态通过）：127 aspect19.25→6.13、A fold446→394、全44 fold1054→984、sit_both110 fold56→50、sit_both120 fold64→60，但sit120 pen193/386不变、A pen2554→2576/flip185→197、120 aspect6.39→12.41、sit120 aspect8.17→12.41（压力峰转移）；C。W1不执行（无局部权重错位证据；M2已D）；G1+G2组合不执行（无独立整体净收益/W1未执行，不简单叠加）。无新A/B；M1维持R60 B实验级但风险未收敛（严格可降C，非生产/未冻结）；无A级；裤装仍C。
+- 持久化：G1/G2各2新进程数值/几何/像素一致（basis `ccf118bc…`/`1ded2b6c…`，pixel `8652be36…`/`26efc0ec…`，weights同M1/W0）。
+- 训练：保留 R60 8条原样，追加 R61_G1(C diagnostic)/R61_G2(C diagnostic)/R61_W1(E not_executed)/R61_COMBINE(E not_executed)，共12行合法JSON，全部 human_review_pending，无Blend复制/无凭据。R61停止，等待GPT独立审查，不自动R62。
