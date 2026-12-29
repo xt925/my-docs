@@ -150,6 +150,15 @@
 | R64 训练数据 | `ai3d_review_r64/training/{training_cases.jsonl(21行),training_manifest.json,training_data_readme.md}` | 见 manifest | 保留R60–R63 18条+R64_LBS_DIAG(C diagnostic)/P1(D reject)/P2(D reject)；全部human_review_pending；无Blend复制/无凭据；登记≠模型训练完成 |
 | R64 数据/报告 | `ai3d_review_r64/{README.md,input_audit.md,lbs_analysis.md,candidate_comparison.md,persistence_validation.md,training_data_audit.md,document_sync_audit.md,data/,renders/,screenshots/,md5/,manifest/,training/}` | 见 `md5/r64_manifest.txt` | 全部 experimental/diagnostic，**无生产/冻结** |
 
+## 0.14 R65 Pose Space Corrective 架构对照实验（experimental；P1/P2 C诊断，无保留）
+
+| 资产 | 路径（相对 role） | MD5/状态 | 说明 |
+|---|---|---|---|
+| R65 P1 单髋驱动校正（C诊断） | `ai3d_review_r65/experiments/R65_P1.blend` | `0263a77971d252aa6cb431a4a091f094` | G1副本；新增临时Shape Key R65_Corrective(42v,max .0103mu)+单髋driver；sit120 pen−2/−3/−5但误触发sit90knee90（A self+88）、sit120 body+16/+12/+28；C，非保留/非生产/未冻结 |
+| R65 P2 髋×膝组合驱动校正（C诊断） | `ai3d_review_r65/experiments/R65_P2.blend` | `6cf018b94aeab98185a69c7565f2899d` | 同校正场+组合driver；A类同G1/隔离站立；sit pen−2/−3/−5但sit120 body+16/+12/+28、全44 body+86；C，非保留/非生产/未冻结 |
+| R65 训练数据 | `ai3d_review_r65/training/{training_cases.jsonl(24行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留前21条+R65_ARCHITECTURE_DIAG/P1/P2(C diagnostic)；全部human_review_pending；无Blend复制/无凭据；登记≠训练完成 |
+| R65 数据/报告 | `ai3d_review_r65/{README.md,input_audit.md,architecture_analysis.md,corrective_shape_key_design.md,candidate_comparison.md,dynamic_validation.md,persistence_validation.md,training_data_audit.md,document_sync_audit.md,data/,renders/,screenshots/,md5/,manifest/,training/}` | 见 `md5/r65_manifest.txt` | 全部 experimental/diagnostic，**无生产/冻结** |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。

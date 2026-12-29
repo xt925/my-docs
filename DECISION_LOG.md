@@ -1,4 +1,4 @@
-# 项目决策日志（R1–R58）
+# 项目决策日志（R1–R65）
 
 > 只追加/记录已验证事实；R1–R43 为 R49 盘点补写的**历史摘要**（依据各轮 README/报告与现场目录，证据不足处标注），R44–R48 保留 R48 原文未改写；R49 为只读盘点记录。未来规划与报告结论分开。旧线 `tiger_warrior` 独立编号，不混入 R 编号。
 
@@ -244,3 +244,13 @@
   - P1 thigh +.025/shin −min(.025,shin)，MD5 `de846a91d60a860ed6170ce62e90a59f`：sit_L120 pen193→191(−2)、sit_both120386→382(−4)、sit_both110468保持；fold32/64/56不变、flip185/320不变；但knee90 self0→20、A self2082→2278(+196)、A pen2546→2555、A body9790→9794、全44 body22614→22732/pen5267→5286/self5024→5244；127/130 pen轻微+；R56未过→D淘汰（局部pen改善被常规回归抵消）。
   - P2 thigh +.050/shin −min(.050,shin)，MD5 `0318c9442977654f44cf0df58fb4f5d1`：sit_L120 pen193→188(−5)、sit_both120386→376(−10)、sit_both110468保持；fold/flip不变；knee90 self0→28、A self→2334(+252)、A body→9816、全44 body→22930(+316)/pen→5288、C pen758→776、sit120 body回W0附近；D淘汰。
 - 结论：局部权重方向正确但不足以整体净收益，常规90° self新回归明显；无A/B新候选，无A级；G1仍C、M1仍B实验级风险未收敛、裤装C；无证据进入正式动态绑定。训练：保留18条原样，追加R64_LBS_DIAG(C diagnostic)、R64_P1(D reject)、R64_P2(D reject)，共21行合法JSON，全部human_review_pending，无Blend复制/无凭据。R64停止，等待GPT独立审查，不自动R65。
+
+## R65｜裤装姿态校正架构可行性：Pose Space Corrective 与普通 LBS 对照实验
+- 性质：架构验证+2个隔离实验候选；不制正式Shape Key/不冻结/不正式绑定/不接Godot/不自动R66；未调用外部AI；未改几何Basis/权重/拓扑/UV/骨架/人体/接口/历史输入。
+- 输入/冻结：G1 `29fb3a00…`、W0 `0af453cc…`、Fix_C `efddc4ca…`、R62 A/B、R64 P1/P2、R37等一致；开始/结束 R13–R64 manifest+34输入 **7202 ok/0 bad/0 missing/ALL_OK=true**。
+- 阶段A：方案A纯LBS=G1基准；方案B单髋驱动P1；方案C髋×膝组合驱动P2。Blender5.2.3 pose-bone TRANSFORMS LOCAL ROT_X可读实际hip/knee（thigh -90≈-1.5534rad，shin120≈2.09）；驱动无lambda/autoexec，连续；P2 5°sweep max步长0.194/0.349、hip-knee120单调True；单Shape Key全局value无法左右独立为固有限制。
+- 阶段B（两候选均G1副本；新增可删除 `Basis`+`R65_Corrective`，仅R3–R5 back-core cols21–27左右镜像42v；同一位移场：sit_both120向外人体法线经衰减与加权蒙皮Jacobian逆映射回Rest，AMP=0.010mu；max0.010307/mean0.005078/P95 .009431/min .001925；Basis几何/权重/拓扑/UV/骨架/人体/接口不变；静态全pass；权重hash同G1 `b20cda3e…`；几何basis hash `ccf118bc…`）：
+  - P1（单髋驱动；expr max(clamp((-hipL-0.9)/0.45,0,1),clamp((-hipR-0.9)/0.45,0,1))；MD5 `0263a77971d252aa6cb431a4a091f094`）：sit_L/R/both120 pen193/193/386→191/190/381，sit_both110468保持，fold/flip不变，knee90/110/120/127/130保持G1；但单髋误触发sit90knee90 self117/118/235→139/140/279（A self2082→2170+88）及hip-only、sit120 body+16/+12/+28→C诊断，无保留。
+  - P2（髋×膝组合驱动；乘 max(clamp((kneeL-1.8)/0.25,0,1),clamp((kneeR-1.8)/0.25,0,1))；MD5 `6cf018b94aeab98185a69c7565f2899d`）：A类全部同G1（站立knee/hip-only完全隔离），sit pen改善同P1（−2/−3/−5），sit_both110保持，fold/flip不变；但sit120 body+16/+12/+28、sit_both90knee130 body+30、全44 body22614→22700(+86)，R56未过→C诊断，无保留。
+- 7个未参与构造中间姿态（hip75knee100等）变化极小、无驱动跳变/鼓包；P2 0→partial→1连续；未过拟合指定sit120。双全新进程45姿态逐字段一致、persist/驱动重开一致；无候选保留，**无可保留B/A候选**；无证据进入正式动态绑定。
+- 结论：P1/P2均C；无A/B/A级；G1仍C、M1仍B实验级风险未收敛、裤装C；组合姿态驱动架构可行且必要，但当前纯向外小校正场不足。训练保留21条原样，追加R65_ARCHITECTURE_DIAG(C diagnostic)/R65_P1(C diagnostic)/R65_P2(C diagnostic)，共24行合法JSON，全部human_review_pending，无Blend复制/无凭据。标题 R1–R58→R1–R65 仅修正陈旧范围。R65停止，等待GPT独立审查，不自动R66。
