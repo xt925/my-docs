@@ -1,4 +1,4 @@
-# 项目决策日志（R1–R68）
+# 项目决策日志（R1–R69）
 
 > 只追加/记录已验证事实；R1–R43 为 R49 盘点补写的**历史摘要**（依据各轮 README/报告与现场目录，证据不足处标注），R44–R48 保留 R48 原文未改写；R49 为只读盘点记录。未来规划与报告结论分开。旧线 `tiger_warrior` 独立编号，不混入 R 编号。
 
@@ -287,3 +287,13 @@
 - 阶段D/E：门控要求局部净收益且无明显全局恶化；B1/B2/B3 any_pass=false，**未进入阶段D、未生成R68 P1/P2或任何候选Blend，R68_P1=E not_executed**；R56阈值检查所有变体A类2/26通过、B类0/12，均C级实验/诊断；结论：**当前R67校正场路线在合理空间支持域扩展下仍无法取得整体净收益，不应继续围绕相同校正场结构反复叠加修正**；不代表裤装资产整体失败或必须重做人体。无可保留候选，无正式绑定依据。
 - 持久化/复现：无P1按离线双进程；字段脚本两全新Blender进程8个JSON hash全同；B1离线评估第2全新进程70姿态0 mismatch；`data/offline_reproducibility.json`。
 - 训练：保留R67全部30条原样，追加R68_R67_REPRO_DIAG(C diagnostic)/R68_SUPPORT_DOMAIN_DIAG(C diagnostic)/R68_OFFLINE_GEOMETRY_DIAG(C diagnostic)/R68_P1(E not_executed)，共34行合法JSON，全部human_review_pending，无Blend复制/无凭据。标题 R1–R67→R1–R68 仅范围更新，历史未改写。R68停止，等待GPT独立审查，不自动R69。
+
+## R69｜裤装动态失效归因与替代几何/绑定架构可行性门控
+- 性质：架构可行性审查；只读诊断+离线数据，不生成R69候选/原型，不继续R67/R68校正场，不强行制作完整裤装；不正式绑定/不冻结/不接Godot/不自动R70；未调用外部AI；R37/Fix_C/G1/R53/R40/R42/R56阈值/历史训练只读。
+- 输入/冻结：G1 `29fb3a00…`、Fix_C `efddc4ca…`、R53 `b8780735…`、R58 W0 `0af453cc…`、R67 P1 `bbd5a5dc…`、R68 fields等一致；开始/结束 R13–R68 **7660 ok/0 bad/0 missing/ALL_OK=true**（=R67口径7592+R68交付68）。
+- 现场审计：G1人体网格/Shape Keys/Key数据与R55 Fix_C逐对象完全一致；G1裤装= R53原始拓扑/权重/UV + R60 M1/R61 G1几何改动（320顶点移动、max .05295473；R53与W0裤装几何相同）；2383v/2336quads/8权重组/0裤装Shape Key驱动/LBS；真实网格边界96（waist32+cuff64），R0/R6为内部接口保护环；非流形0、接口偏差0。
+- 阶段A（G1 active vs exact human_off，70姿态）：active self11132/body47526/pen10484/fold2037/flip666；human_off body29808/pen3620，self/fold/flip/edge/area/aspect/corner逐字段完全相同；人体修正键额外贡献body+17718(37.28% active)、pen+6864(65.47%)，区域有正有负（sacrum_butt active pen2340/body7366 vs off44/421；front_hip active body4717 vs off12430）；Rest无self/body/pen/fold、min gap .02053>A阈值.012，静态余量非rest主因；front_hip 38姿势同时fold+pen+excess、sacrum_butt2；证明裤装自身LBS/几何问题与人体相对运动交互并存。
+- 阶段B：12区域总表：front_hip self6081/body4717/pen1409/fold301/excess1140/triple38；sacrum_butt body7366/pen2340；thigh_back body13834/pen2526/self3479；shin body9661/pen1849/self3276；knee_back fold1221/pen1467/body5541；knee_front body4083/pen405/fold502；crotch self1165/body1815/pen365；问题集中于髋前/臀后/大腿后/膝后/膝前/小腿；一体式七环L=.3196/r=.1909不足、连续壳体pelvis-thigh权重过渡、无隐藏重叠/内衬与R0/R6接口保护导致区域零和。
+- 阶段C/D：A一体式几何重设计证据最充分（R57 L<θr .3666/.400、R60 M1/R61 G1历史局部净收益、本轮裤装自身问题确认）但无已验证几何原型；B分区式有区域化依据但接缝/隐藏重叠/遮挡无实测；C模块化复用最高但接口/运行时/验证风险最高且无裤装实测；D DQ历史淘汰、R64-R68局部权重/Shape Key/支持域均无整体净收益、新机制未验证。阶段D不执行（未生成任何R69原型/候选Blend；R69_MINIMAL_PROTOTYPE=E not_executed）。
+- 阶段E：建议方案A（保留一体式，优先膝有效弯曲长度≥.40/环带+全跨度权重重设计，不依赖局部校正场）作为下一轮唯一优先研发主路线假设，不是已验证生产方案；不改冻结人体/51骨；B/C/D不优先；若A结构/外观门失败或无可靠路线，明确暂停裤装动态定版，接受当前C级静态实验路线。R56阈值不改，最低验收门须45+70全过、接口/边界/外观/静动态、active+human_off双报、左右/双腿/中间连续、双进程复算。
+- 复现/训练：无原型故无候选持久化；分析脚本双进程4个JSON hash全同；新增训练R69_FAILURE_DECOMPOSITION_DIAG/GEOMETRY_REGION_DIAG/ARCHITECTURE_COMPARISON_DIAG(C diagnostic)+R69_MINIMAL_PROTOTYPE(E not_executed)，保留R68 34条，共38行合法JSON，全部human_review_pending，无Blend复制/无凭据。标题R1–R68→R1–R69仅范围更新，历史未改写。R69停止，等待GPT独立审查，不自动R70。

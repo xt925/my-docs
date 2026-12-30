@@ -1,6 +1,6 @@
-# 项目状态总览（截至 R68 空间支持域敏感性实验后）
+# 项目状态总览（截至 R69 失效归因与替代架构可行性门控后）
 
-> 只写现场已核实事实；详细证据见各轮目录与 `ASSET_CATALOG.md`（**R49 审计快照，其 §0.1–§0.4 追加 R51–R55 状态，§0.5 R56，§0.6 R57，§0.7 R58，§0.8 R59，§0.9 R60，§0.10 R61，§0.11 R62，§0.12 R63，§0.13 R64，§0.14 R65，§0.15 R66 多姿态联合校正与左右独立通道（P1/P2 C诊断，无可保留候选），§0.16 R67 多姿态分离校正通道（四通道P1 C诊断，无可保留候选），§0.17 R68 空间支持域敏感性实验（B0–B3离线诊断C，无新候选/未进入阶段D）**）。最后更新：R68（R67四场逐字段复现；拓扑环扩展B1/B2/B3目标内部位移保持R67、衰减w_r=1/(r+1)^2，边界平均梯度下降但R0/R6接口硬边界max不变；新增邻域冲突>90° B0 23→B1 33→B2 43→B3 43；B0–B3全70 body对G1仍+402~406、flip+13~20、sit120 body+48/+46/+94及中间117.5/118回归未解；阶段D门控any_pass=false，未生成R68 P1；训练30→34条pending；冻结R13–R67 7592项ALL_OK；GitHub同步见R68报告）。**“只读保护”不等于“正式生产冻结”。**
+> 只写现场已核实事实；详细证据见各轮目录与 `ASSET_CATALOG.md`（**R49 审计快照，其 §0.1–§0.4 追加 R51–R55 状态，§0.5 R56，§0.6 R57，§0.7 R58，§0.8 R59，§0.9 R60，§0.10 R61，§0.11 R62，§0.12 R63，§0.13 R64，§0.14 R65，§0.15 R66 多姿态联合校正与左右独立通道（P1/P2 C诊断，无可保留候选），§0.16 R67 多姿态分离校正通道（四通道P1 C诊断，无可保留候选），§0.17 R68 空间支持域敏感性实验（B0–B3离线诊断C，无新候选/未进入阶段D），§0.18 R69 失效归因与替代架构可行性门控（无原型/无新候选E；A为下一阶段优先研发假设）**）。最后更新：R69（G1= Fix_C人体+R53拓扑/权重基底+R60 M1/R61 G1几何改动；active70 self11132/body47526/pen10484 vs human_off body29808/pen3620、self/fold/flip完全不变；人体修正键贡献body+17718/pen+6864，front_hip 38姿态同时fold+pen+excess；Rest min gap .02053>A阈值.012；四架构证据化比较B/C无接口实测、D历史DQ淘汰/局部路线无净收益，A有R57 L<θr与R60/R61依据但无已验证原型；阶段D未执行，无R69候选；建议A为下一阶段唯一优先研发假设，若无可靠路线/外观预算不接受则暂停动态定版；训练34→38条pending；冻结R13–R68 7660项ALL_OK；GitHub同步见R69报告）。**“只读保护”不等于“正式生产冻结”。**
 
 ## 1. 项目定位与长期目标
 《兽裔王朝》3D 战棋角色资产：正常比例二次元人形兽裔，模块化、可绑定、可复用；目标管线：基础人体（上下半身+髋/膝）→ 基础裤装/鞋靴 → 多族/职业服装 → Godot 集成（尚未开始）。当前线采用 51 骨 `R37_Armature` 与模型空间单位 `mu`（1.75 m 标准 = 4.936438 mu，0.354507 m/mu；1.70–1.80 m 为未来身高变体范围；禁止缩放冻结人体解决服装问题）。
@@ -40,6 +40,8 @@
 
 - **R68 空间支持域敏感性实验（experimental/diagnostic；B0–B3 C级诊断；无新候选）**：任务假设为R67失败部分来自支持域过窄/边界硬截断/邻域无衰减；只允许改空间支持域与衰减，不改权重/Basis/拓扑/驱动公式/人体/骨架/阈值。阶段A：R67四场逐字段复现（向量差≤5e-9mu为JSON 8位舍入；统计/条件数/逆误差0/冲突L68.75%/R70.59%、最大170.56°/170.15°一致）；真实网格拓扑BFS排除接口R0/R6与对侧，目标21+一环13+二环15+三环10顶点/腿。阶段B：B0原始硬边界；B1/B2/B3扩展1/2/3环（34/49/59顶点/腿），`w_r=1/(r+1)^2`、新增δ=w_r×前序邻接均值（非复制），目标内部位移严格不变；目标边界平均梯度110L .3817→.3216、外支持边界mean .3817→.1721→.0984→.0833，但max因R0/R6保留仍.4973；扩展新增冲突>90°总23→33→43→43。阶段C离线70姿态（临时/tmp诊断Blend，已删）：B0全指标=R67 P1；B0/B1/B2/B3全70 self 11136、body 47942/47932/47928/47928、pen 10348/10344/10343/10343、fold 2046/2024/2024/2024、flip 666/679/686/686；相对G1 body+402~406、self+4、flip+13~20，sit120 body仍+48/+46/+94，中间117.5/118回归未解；B2/B3 sit110 aspect10.7→8.8、B1–B3 fold回到G1属局部收益但不足。阶段D门控any_pass=false，未生成R68 P1/P2、无候选Blend；R68_P1标E not_executed。R56阈值检查所有变体A类仅2/26通过、B类0/12，均C。离线双进程：字段脚本8个JSON hash全同；B1第2进程70姿态0mismatch。冻结R13–R67 **7592项 ALL_OK**（=R13–R66 7521+R67交付71）；训练30→34条（R68_R67_REPRO_DIAG/SUPPORT_DOMAIN_DIAG/OFFLINE_GEOMETRY_DIAG均C diagnostic + R68_P1 E not_executed，human_review_pending）。结论：当前R67校正场路线在合理空间支持域扩展下仍无法取得整体净收益，不应继续围绕相同校正场结构反复叠加修正；不代表裤装资产整体失败或必须重做人体。
 
+- **R69 失效归因与替代架构可行性门控（diagnostic；无原型/无新候选E）**：任务为架构可行性审查，不继续R67/R68校正场、不强行制作完整裤装。现场审计：G1 `29fb3a00…`=Fix_C人体(网格/Shape Keys/Key数据逐对象一致)+R53裤装拓扑/权重/UV（2383v/2336quads/8组/0键驱动/LBS）+R60 M1/R61 G1几何改动（相对R53/W0移动320顶点、max .05295473；R53与W0几何相同）；R55 Fix_C为人体修复基线、R55 CleanBaseline= Fix_C+R53原裤装。阶段A：active70 self11132/body47526/pen10484/fold2037/flip666；关闭R26/R27人体修正键human_off self/fold/flip等逐字段完全相同、body29808/pen3620（仍大量存在），人体修正键额外body+17718(37.28%)、pen+6864(65.47%)，区域有正有负（sacrum_butt active pen2340 vs off44；front_hip body4717 vs off12430）；Rest无穿透/min gap .02053>A阈值.012，静态余量非rest主因；front_hip 38姿势同时fold+pen+excess、sacrum_butt2。阶段B：12区域总表——sacrum_butt body7366/pen2340，front_hip self6081/body4717/pen1409/excess1140/triple38，thigh_back body13834/pen2526/self3479，shin body9661/pen1849/self3276，knee_back fold1221/pen1467/body5541，knee_front body4083/fold502；R0/R6内部接口环与七环L=.3196/r=.1909不足+连续壳体pelvis/thigh权重过渡导致区域零和；真实边界仅waist32/cuff64。阶段C：A一体式几何重设计证据最充分（R57 L<θr .3666/.400、R60 M1/R61 G1历史净收益、本轮pants自身问题确认）；B分区/隐藏重叠有区域依据但无接缝/遮挡实测；C模块化复用最高但接口/运行时/验证风险最高且无裤装实测；D DQ历史淘汰、R64-R68局部权重/Shape Key/支持域无净收益、新机制未验证。阶段D：无方案满足‘明确可行性依据+不引入未设计变量的最小原型’条件，未执行、未生成任何R69原型/候选Blend。阶段E：建议A保留一体式并进行几何结构重设计（膝有效长度≥.40/环带+全跨度权重，不依赖局部场）为下一轮唯一优先研发假设；不改冻结人体/51骨；无可靠可生产路线，若结构/外观门失败则暂停裤装动态定版。R56阈值/45+70/接口仅作为严格最小验收门，不因局部改善升级。冻结R13–R68 **7660项 ALL_OK**（7592+68）；训练34→38条（3条C diagnostic + R69_MINIMAL_PROTOTYPE E not_executed，human_review_pending）；无Blend复制/无凭据。
+
 ## 4. 各模块生产状态
 - 上半身：R13–R24 模块链完成；R24 上半身 43 骨/36 网格，等级 **B**（审查包已更正误写 A）；R37 冻结人体继承其上半身。
 - 下半身：R25 骨盆（PELVIS_SOCKET 122点）→ R26 大腿 → R27 膝（396v/360quads/11环×36列，KNEE_SOCKET/SHIN_SOCKET）→ R28 小腿 → R29/R30 脚掌+五趾（R30 阶段等级 A，未入正式冻结）→ R31/R32 鞋靴（B 级基础模块通过）；接口环各 36 点，Rest 偏差 0。
@@ -77,8 +79,9 @@
 20. R66 多姿态联合/LR独立：sit110/120方向冲突52.4%/57.1%，联合场预测pen无改善（H4支持）；LR独立Key+各自driver成功（单腿不污染对侧），P1/P2 sit120 pen194/192/386无实质收益→均C、无可保留。
 21. R67 分离四通道：T110/T120独立场方向冲突L68.75%/R70.59%（共同非零）；四Key+髋×膝驱动B连续且无左右污染；P1 sit120 pen小幅降(−10/−11/−21)但body+48/+46/+94，全70 body+416、中间117.5/118退化→C、无可保留候选；P2未执行E。
 22. R68 空间支持域：拓扑扩展B1/B2/B3降低边界平均梯度但R0/R6接口max不变、新增冲突(23→43)；B0–B3全70 body仍+402~406、flip变差、sit120/中间回归未解；阶段D未执行、无R68 P1；结论否定R67校正场继续叠加路线。
+23. R69 架构门控：human_off证明self/fold/flip等裤装自身问题与人体修正键无关、body/pen仍大量存在且人体键贡献显著；问题集中front_hip/sacrum_butt/thigh_back/shin/knee_back/knee_front；A几何重设计证据最强但未验证原型，B/C无接口实测，D历史淘汰/局部路线无净收益；阶段D未执行、无新候选；建议A为下一轮优先假设，否则暂停动态定版。
 
-## 6. 下一阶段方向（R68 后，待审查/确认，未启动 R69）
+## 6. 下一阶段方向（R69 后，待审查/确认，未启动 R70）
 - 包络约束（R52 已确认方案 A）：当前资产生产采用 ≤120°（常规 0–110°、极限 115–120°、压力 125–130° 仅记录）；B1_smooth 原推荐人体基线状态**因 R54 发现 R26 异常暂挂起**；H1 同缺陷，修复后与 B1_smooth 一起复评；两者均未冻结。
 - **R55 已完成（人体修复+干净基线）**：Fix_C（`R55_B1Smooth_R26_Fix_C.blend`，MD5 `efddc4ca…`）通过人体验收；R53 裤装干净无键基线已建立（`R55_Pants_CleanBaseline_FixC.blend`），动态预研等级仍 C；H1 若需回退须先同法修复 R26 并复验。
 - **R56 已完成（无保留候选）**：阈值预注册、W1/W2 权重对照、静态余量审计、K1/K2/K4 单独原型均完成；全部新候选淘汰/分支停止（W1 无净收益；W2/K2/K4 严重回归；K1 无净收益且 emax 恶化/初版自交暴增）；按停止规则未执行组合；W0 基线（C 级）仍唯一对照；详见 `ai3d_review_r56/`。
@@ -94,7 +97,8 @@
 - **R66 已完成（P1/P2 C诊断；无可保留B/A）**：多姿态方向冲突52–57%，联合场无实质pen改善；左右独立Key/driver成功且单腿不污染对侧；P1/P2 sit120 pen194/192/386无净收益；训练27条 pending；详见 `ai3d_review_r66/`。
 - **R67 已完成（P1 C诊断；无可保留B/A；P2未执行E）**：T110/T120独立场+四通道驱动B可行且连续、无左右污染；P1 sit110 pen−4/−4/−8、sit120 pen−10/−11/−21，但sit120 body+48/+46/+94、全70 body+416、中间117.5/118退化；无过冲但存在抵消；无保留候选；训练30条 pending；详见 `ai3d_review_r67/`。
 - **R68 已完成（无新候选；阶段D未执行E；B0–B3 C级离线诊断）**：支持域一环/二环/三环扩展未取得整体净收益；边界平均梯度下降但接口硬边界与方向冲突仍在，B0→B3冲突23→43；全70 body相对G1仍+402~406、sit120/中间回归未解；未生成R68 P1/P2；训练34条 pending；详见 `ai3d_review_r68/`。
-- **R69 建议（待 GPT/用户审查，未启动）**：R68已证实在合理支持域扩展下仍无整体净收益；建议停止围绕相同R67校正场结构继续叠加修正，转向**评估接受当前C级静态候选或重新设定几何/接触/绑定架构路线**（若做新机制须单独预注册可行性门与停止规则）；不得自动R69/不冻结/不绑定/不接Godot。
+- **R69 已完成（无原型/无新候选E；架构/失效诊断C）**：G1 active vs human_off与区域表完成；A一体式几何重设计证据最充分但无已验证原型，B/C无接口实测，D历史淘汰/局部路线无净收益；阶段D不执行；建议A为下一阶段唯一优先研发假设，结构/外观门不通过则暂停动态定版；训练38条 pending；详见 `ai3d_review_r69/`。
+- **R70 建议（待 GPT/用户审查，未启动）**：唯一优先研发主路线为方案A一体式几何结构重设计（膝有效弯曲长度≥.40/环带+全跨度权重，独立副本、R56 45/70、active+human_off双报、静态外观/接口预注册门）；不继续R67/R68局部校正场、不改冻结人体/骨架；若A结构/外观门失败或无法接受改版预算，则应暂停裤装动态定版并接受当前C级静态实验路线；不得自动R70/不冻结/不绑定/不接Godot。
 - 风险控制：R32 踝口问题仍独立未修，不得标通过；鞋靴/踝部动态验收需单独立项；ankle 空组待需求明确后处理；H1 原件异常未修。
 - 禁止：改冻结资产/历史报告/模型脚本；调用外部模型；进 Godot；自动启动下一轮。
 
@@ -122,4 +126,5 @@
 - **R66 多姿态联合/左右独立通道（experimental；P1/P2 C诊断，无保留）**：`ai3d_review_r66/{README.md,input_audit.md,multipose_diagnosis.md,multipose_optimization.md,corrective_shape_key_design.md,candidate_comparison.md,dynamic_validation.md,persistence_validation.md,training_data_audit.md,document_sync_audit.md,reports/,experiments/,scripts/,data/,renders/,screenshots/,md5/,manifest/,training/}`（P1 `7e6c1b31…` C、P2 `8db7f58a…` C；训练27条 pending；均 experimental/未冻结/非生产）
 - **R67 多姿态分离校正通道（experimental；四通道P1 C诊断，无保留）**：`ai3d_review_r67/{README.md,input_audit.md,separate_field_diagnosis.md,corrective_field_110.md,corrective_field_120.md,driver_architecture.md,candidate_comparison.md,dynamic_validation.md,persistence_validation.md,training_data_audit.md,document_sync_audit.md,reports/,experiments/,scripts/,data/,renders/,screenshots/,md5/,manifest/,training/}`（P1 `bbd5a5dc…` C；P2 E未执行；训练30条 pending；均 experimental/未冻结/非生产）
 - **R68 空间支持域敏感性实验（experimental/diagnostic；B0–B3 C级离线诊断，无新候选）**：`ai3d_review_r68/{README.md,reports/,scripts/,data/,renders/,screenshots/,logs/,manifests/,md5/,training_cases.jsonl,training_manifest.json,training_data_readme.md}`（未生成R68 P1/P2；R68_P1 E not_executed；训练34条 pending；均 experimental/diagnostic/未冻结/非生产）
-- 历史轮次目录：`ai3d_review_r1/`…`ai3d_review_r68/`；早期管线：`tiger_warrior/`
+- **R69 失效归因与替代架构可行性门控（diagnostic；无原型/无新候选E）**：`ai3d_review_r69/{README.md,reports/,scripts/,data/,renders/,screenshots/,logs/,manifests/,md5/,training_cases.jsonl,training_manifest.json,training_data_readme.md}`（无R69原型/候选Blend；A为下一阶段优先研发假设；训练38条 pending；均 experimental/diagnostic/未冻结/非生产）
+- 历史轮次目录：`ai3d_review_r1/`…`ai3d_review_r69/`；早期管线：`tiger_warrior/`

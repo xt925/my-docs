@@ -186,6 +186,15 @@
 | R68 数据/报告 | `ai3d_review_r68/{README.md,reports/{r67_reproduction,support_domain_analysis,offline_geometry_comparison,final_acceptance,document_sync_audit}.md,scripts/,data/,renders/,screenshots/,logs/,manifests/,md5/}` | 见 `md5/r68_manifest.txt` | 全部experimental/diagnostic；renders/offline_B2仅为离线诊断临时渲染，不是候选资产；**无生产/冻结** |
 | R68 训练数据 | `ai3d_review_r68/{training_cases.jsonl(34行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留R67 30条+R68_R67_REPRO_DIAG/SUPPORT_DOMAIN_DIAG/OFFLINE_GEOMETRY_DIAG(C diagnostic)/R68_P1(E not_executed)；全部human_review_pending；无Blend复制/无凭据；登记≠训练完成 |
 
+## 0.18 R69 裤装动态失效归因与替代架构可行性门控（diagnostic；无原型/无新候选E）
+
+| 资产 | 路径（相对 role） | MD5/状态 | 说明 |
+|---|---|---|---|
+| R69 最小原型/P1/P2 | — | 未执行（E not_executed） | 阶段D门控未通过/未执行；**无任何R69实验原型Blend或候选**；无experiments空文件 |
+| R69 诊断数据/区域总表/架构比较 | `ai3d_review_r69/{reports/,scripts/,data/,renders/,screenshots/,logs/,manifests/,md5/}` | diagnostic/C | G1 active vs human_off、12区域表、四架构比较与路线门控；仅只读诊断/非资产/非生产/未冻结 |
+| R69 报告 | `ai3d_review_r69/{README.md,reports/failure_decomposition.md,reports/geometry_region_analysis.md,reports/architecture_comparison.md,reports/minimal_prototype.md,reports/route_gate.md,reports/document_sync_audit.md}` | 见 `md5/r69_manifest.txt` | 全部experimental/diagnostic；A为下一阶段优先研发假设，不是已验证/生产路线 |
+| R69 训练数据 | `ai3d_review_r69/{training_cases.jsonl(38行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留R68 34条+3条C diagnostic+R69_MINIMAL_PROTOTYPE(E not_executed)；全部human_review_pending；无Blend复制/无凭据；登记≠训练完成 |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
