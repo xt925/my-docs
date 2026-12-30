@@ -177,6 +177,15 @@
 | R67 数据/报告 | `ai3d_review_r67/{README.md,input_audit.md,separate_field_diagnosis.md,corrective_field_110.md,corrective_field_120.md,driver_architecture.md,candidate_comparison.md,dynamic_validation.md,persistence_validation.md,training_data_audit.md,document_sync_audit.md,reports/,data/,renders/,screenshots/,md5/,manifest/,training/}` | 见 `md5/r67_manifest.txt` | 全部experimental/diagnostic，**无生产/冻结** |
 | R67 训练数据 | `ai3d_review_r67/training/{training_cases.jsonl(30行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留27条+R67_SEPARATE_FIELDS_DIAG/R67_P1(C diagnostic)/R67_P2(E not_executed)；全部human_review_pending；无Blend复制/无凭据；登记≠训练完成 |
 
+## 0.17 R68 坐姿校正场空间支持域敏感性实验（experimental/diagnostic；B0–B3 C级离线诊断，无新候选）
+
+| 资产 | 路径（相对 role） | MD5/状态 | 说明 |
+|---|---|---|---|
+| R68 P1/P2 候选 | — | 未生成（E not_executed） | 阶段D门控any_pass=false，无B1/B2/B3通过；未创建任何R68候选Blend或空候选文件；无可保留候选 |
+| R68 B0–B3 离线诊断变体 | `ai3d_review_r68/data/fields_B0..B3.json`（字段数据，无Blend） | diagnostic/C | 目标21/腿；B1/B2/B3支持34/49/59顶点/腿，w_r=1/(r+1)^2，目标内部保持R67；全70 body47942/47932/47928/47928、pen10348/10344/10343/10343、flip666/679/686/686；均未达R56 A/B；非资产/非生产/未冻结 |
+| R68 数据/报告 | `ai3d_review_r68/{README.md,reports/{r67_reproduction,support_domain_analysis,offline_geometry_comparison,final_acceptance,document_sync_audit}.md,scripts/,data/,renders/,screenshots/,logs/,manifests/,md5/}` | 见 `md5/r68_manifest.txt` | 全部experimental/diagnostic；renders/offline_B2仅为离线诊断临时渲染，不是候选资产；**无生产/冻结** |
+| R68 训练数据 | `ai3d_review_r68/{training_cases.jsonl(34行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留R67 30条+R68_R67_REPRO_DIAG/SUPPORT_DOMAIN_DIAG/OFFLINE_GEOMETRY_DIAG(C diagnostic)/R68_P1(E not_executed)；全部human_review_pending；无Blend复制/无凭据；登记≠训练完成 |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
