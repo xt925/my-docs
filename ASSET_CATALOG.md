@@ -195,6 +195,16 @@
 | R69 报告 | `ai3d_review_r69/{README.md,reports/failure_decomposition.md,reports/geometry_region_analysis.md,reports/architecture_comparison.md,reports/minimal_prototype.md,reports/route_gate.md,reports/document_sync_audit.md}` | 见 `md5/r69_manifest.txt` | 全部experimental/diagnostic；A为下一阶段优先研发假设，不是已验证/生产路线 |
 | R69 训练数据 | `ai3d_review_r69/{training_cases.jsonl(38行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留R68 34条+3条C diagnostic+R69_MINIMAL_PROTOTYPE(E not_executed)；全部human_review_pending；无Blend复制/无凭据；登记≠训练完成 |
 
+## 0.19 R70 膝区几何结构重设计与全跨度权重实验（experimental；K1 C不保留、K2 D淘汰）
+
+| 资产 | 路径（相对 role） | MD5/状态 | 说明 |
+|---|---|---|---|
+| R70 K1 几何only实验候选（C不保留） | `ai3d_review_r70/experiments/R70_K1_GeometryOnly.blend` | `97d4d232763d5820061a12620f3e41ea` | G1副本；膝活动区6环z按Δshin比例重分布（384v maxdz .02411），拓扑/权重/UV/材质/人体不变；静态通过但active body+230/fold+50、human_off body+2838；局部aspect/area/self/pen改善不足；C不保留/非生产/未冻结 |
+| R70 K2 全跨度权重实验候选（D淘汰） | `ai3d_review_r70/experiments/R70_K2_GeometryWeight.blend` | `3adb68af5fdb6330fff8d3a74f83a1dc` | K1几何+11环704v线性权重ramp（640v变化，梯度1.85/mu，≤2影响、对称）；局部edge/area/aspect改善但active body+5178/pen+774/fold+605/flip+104、human_off body+11676严重回归；D淘汰/非生产/未冻结 |
+| R70 GLB完整性导出 | `ai3d_review_r70/exports/R70_K1_GeometryOnly.glb`、`R70_K2_GeometryWeight.glb` | `108ac3612bef956118c9bf9e037d53cc` / `95e57b42951e9e1bddc3a06630f61955` | 仅完整性检查（mesh/bones51/mats2/bbox一致）；非Godot运行时验收/非生产 |
+| R70 数据/报告 | `ai3d_review_r70/{README.md,reports/{pre_registration,knee_geometry_analysis,K1_geometry_only,K2_geometry_weight,static_gate,dynamic_acceptance,final_comparison,document_sync_audit}.md,scripts/,data/,renders/,screenshots/,logs/,manifests/,md5/}` | 见 `md5/r70_manifest.txt` | 全部experimental/diagnostic；未冻结/非生产 |
+| R70 训练数据 | `ai3d_review_r70/{training_cases.jsonl(41行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留R69 38条+R70_PRE_REG_DIAG/R70_K1_GEOMETRY(C diagnostic)/R70_K2_WEIGHT(D reject)；全部human_review_pending；无Blend复制/无凭据；登记≠训练完成 |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。

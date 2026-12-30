@@ -1,4 +1,4 @@
-# 项目决策日志（R1–R69）
+# 项目决策日志（R1–R70）
 
 > 只追加/记录已验证事实；R1–R43 为 R49 盘点补写的**历史摘要**（依据各轮 README/报告与现场目录，证据不足处标注），R44–R48 保留 R48 原文未改写；R49 为只读盘点记录。未来规划与报告结论分开。旧线 `tiger_warrior` 独立编号，不混入 R 编号。
 
@@ -297,3 +297,13 @@
 - 阶段C/D：A一体式几何重设计证据最充分（R57 L<θr .3666/.400、R60 M1/R61 G1历史局部净收益、本轮裤装自身问题确认）但无已验证几何原型；B分区式有区域化依据但接缝/隐藏重叠/遮挡无实测；C模块化复用最高但接口/运行时/验证风险最高且无裤装实测；D DQ历史淘汰、R64-R68局部权重/Shape Key/支持域均无整体净收益、新机制未验证。阶段D不执行（未生成任何R69原型/候选Blend；R69_MINIMAL_PROTOTYPE=E not_executed）。
 - 阶段E：建议方案A（保留一体式，优先膝有效弯曲长度≥.40/环带+全跨度权重重设计，不依赖局部校正场）作为下一轮唯一优先研发主路线假设，不是已验证生产方案；不改冻结人体/51骨；B/C/D不优先；若A结构/外观门失败或无可靠路线，明确暂停裤装动态定版，接受当前C级静态实验路线。R56阈值不改，最低验收门须45+70全过、接口/边界/外观/静动态、active+human_off双报、左右/双腿/中间连续、双进程复算。
 - 复现/训练：无原型故无候选持久化；分析脚本双进程4个JSON hash全同；新增训练R69_FAILURE_DECOMPOSITION_DIAG/GEOMETRY_REGION_DIAG/ARCHITECTURE_COMPARISON_DIAG(C diagnostic)+R69_MINIMAL_PROTOTYPE(E not_executed)，保留R68 34条，共38行合法JSON，全部human_review_pending，无Blend复制/无凭据。标题R1–R68→R1–R69仅范围更新，历史未改写。R69停止，等待GPT独立审查，不自动R70。
+
+## R70｜膝区几何结构重设计：有效弯曲长度与全跨度权重实验
+- 性质：方案A局部结构验证；最多2候选（K1几何only、K2几何+权重）；不冻结/不正式绑定/不接Godot/不自动R71；不改人体/骨架/接口/R56阈值；未调用外部AI；R13–R69只读。
+- 输入/冻结：G1 `29fb3a00…`、R53 `b8780735…`、Fix_C `efddc4ca…`、R37 `8512de7d…`、R56阈值、R69目录等一致；G1现场核实=Fix_C人体+R53拓扑/权重/UV+R60 M1/R61 G1几何（相对R53 320v移动、max .05295473）；R53与W0几何相同；开始/结束 R13–R69 **7721 ok/0 bad/0 missing/ALL_OK=true**（7660+61）。
+- 阶段A实测：R0–R6七环窗口中心线 .319822/后均值 .321558mu；真实活动权重区(0.01<shin<0.99)为 -3.02..-2.6253 八环，列长 min .3976/mean .4013/max .4054≈0.40；完整过渡均值 .5107；瓶颈为环距与Δshin失配（下侧-2.965..-2.865带梯度3.1–3.6、knee120 edge stretch 2.42–2.58、膝后压缩.044–.072、前侧拉伸1.46–1.48），非单纯环数不足。预注册K1按Δshin比例重分布内部6环z，端-3.02/-2.6253固定。
+- K1（G1副本；MD5 `97d4d232763d5820061a12620f3e41ea`）：384v沿z移动max .02411；拓扑/权重/UV/材质/骨架/人体/边界/无键驱动不变；静态门控通过（Rest 0 self/body/pen/fold/flip、excess0、min gap .020528、非流形0、边界96、iface0、aspect3.8807/corner22.672、无新UV翻转）。73姿态active G1 11312/48550/10696/2121/694→K1 11258/48780/10481/2171/689（self−54/body+230/pen−215/fold+50/flip−5）；human_off body30340→33178(+2838)、pen3672→3430(−242)；局部knee110 aspect10.71→6.08/127 19.25→6.24/130 11.52→5.36、knee_back body5753→4543、shin pen1885→1711、sit_both120 fold64→56，但局部edge 120 2.577→2.688、human_off thigh_back4404→6042/knee_front body120→2696→**C实验候选不保留**。
+- K2（基于K1几何；MD5 `3adb68af5fdb6330fff8d3a74f83a1dc`）：11环704v线性权重shin=(-2.55-z)/.54（320? 实际640v变化，其余64原已0/1；每带梯度≈1.85；权重和误差3e-8、修改顶点≤2影响、左右对称0、无新骨/键/驱动/人体/非膝区权重）；静态门控通过。active G1→K2 10780/53728/11470/2726/798（self−532/body+5178(+10.2%)/pen+774/fold+605(+28.6%)/flip+104）；human_off body30340→42016(+11676,+37.8%)/pen+1151/fold+605/flip+104；局部knee100/110/120 edge 2.428/2.511/2.577→2.015/2.089/2.151、area .049→.0715、aspect19.25→12.64，但shin body9895→14734/pen1885→2404、knee_front pen405→670/body4265→5374/fold510→644、thigh_front pen69→157/body532→1167、sit_both130 fold54→98→**D淘汰（R56 severe regression）**。
+- 等级：G1 active A2/26 B0/12、human_off A4/26 B0/12；K1 active A2/26 B0/12、human_off A4/26 B0/12；K2 active/off均A0/26 B0/12；all_AB_pass=false；无B/A。K1 C不保留，K2 D淘汰；两候选均无整体净收益，**建议暂停裤装动态定版**，不继续同一环距/线性权重路线叠加；不改人体/骨架；若重启须新预注册不同路线。
+- 持久化/导出：K1/K2各2全新Blender进程指纹/关键姿态/pixel一致（K1 pixel `669e9ef9…`、K2 `b87d6817…`），2新进程73姿态active/human_off重跑与首次逐项一致；GLB完整性导出通过（K1 `108ac361…`/K2 `95e57b42…`，178684B，bones51、mats2、bbox一致；非Godot验收）。
+- 训练：保留R69 38条原样，新增R70_PRE_REG_DIAG(C diagnostic)/R70_K1_GEOMETRY(C diagnostic)/R70_K2_WEIGHT(D reject)，共41行合法JSON，全部human_review_pending；现场重算基础38实际C22/D5/E10/B1（R69 manifest C少计1未改历史）；无Blend复制/无凭据。标题R1–R69→R1–R70仅范围更新，历史未改写。R70停止，等待GPT独立审查，不自动R71。
