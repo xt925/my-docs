@@ -214,6 +214,15 @@
 | R71 数据/报告/渲染 | `ai3d_review_r71/{README.md,reports/,scripts/,data/,renders/,screenshots/,logs/,manifests/,md5/,exports/}` | 见 `md5/r71_manifest.txt` | 各原型34张渲染（失败姿态全保留）；全部experimental；无生产/冻结 |
 | R71 训练数据 | `ai3d_review_r71/{training_cases.jsonl(47行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留R70 41条+新增6条（R71_ARCHITECTURE_ANALYSIS/PARTITION_B1/VISUAL_SEAM C diagnostic、R71_PARTITION_B2/FINAL_DECISION D reject、R71_MODULE_INTERFACE E not_executed）；全部human_review_pending；无Blend复制/无凭据 |
 
+## 0.21 R72 首个完整兽裔角色闭环：资产盘点与组装验证（experimental；试点组装B带条件）
+
+| 资产 | 路径（相对 role） | MD5/状态 | 说明 |
+|---|---|---|---|
+| R72 虎族女性完整角色装配原型（B带条件，非生产） | `ai3d_review_r72/experiments/R72_TigerFemale_Assembly.blend` | `e5efa463791d4ffc9af8ab3bb345d15d` | 旧线 base_human_v1 冻结副本+12件production模块+实验尾巴/尾孔裤；36对象=31 MESH+1 ARMATURE(59骨)+4灯/相机；62,067v/62,055f；与旧线 v77 逐对象几何/权重MD5 0差异；双进程指纹一致/33渲染像素一致；**未冻结/非生产/未绑定/未接Godot**；尾孔裤64顶点权重缺陷见报告 |
+| R72 数据/报告/脚本/渲染 | `ai3d_review_r72/{README.md,reports/,scripts/,data/,renders/,screenshots/,logs/,md5/,exports/}` | 见 `md5/r72_manifest.txt` | 资产盘点/模块缺口/试点选择/装配/验证/生产流程6报告；33张渲染（失败全保留）；data含 asset_inventory_r72/build_R72/validate_R72/fp/persistence/frozen_end 与16份审计JSON；全部experimental/diagnostic；无生产/冻结 |
+| R72 训练数据 | `ai3d_review_r72/{training_cases.jsonl(53行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留R71 47条+新增6条（R72_ASSET_INVENTORY/CHARACTER_SELECTION/MODULE_ASSEMBLY/VISUAL_REVIEW/DYNAMIC_VALIDATION/FINAL_DECISION）；全部human_review_pending；无Blend复制/无凭据 |
+| R72 输入资产（只读引用，未改） | 旧线 `tiger_warrior/72_round67/baseline/base_human_v1.blend`（`60f87351…`）、12件production、`81_round76/exp/cl_tail_tiger_warrior_v1.blend`（`665068f0…`）、`82_round77/exp/cl_legs_warrior_pants_tail_v1.blend`（`21c6186b…`） | 见 `ai3d_review_r72/data/asset_inventory_r72.json` | 仅作装配输入；全部保持原状（冻结核验 R13–R71 7956项 ALL_OK）；旧线尾巴/尾孔裤维持 experimental，不因 R72 升级 |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。

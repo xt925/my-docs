@@ -1,4 +1,4 @@
-# 项目决策日志（R1–R71）
+# 项目决策日志（R1–R72）
 
 > 只追加/记录已验证事实；R1–R43 为 R49 盘点补写的**历史摘要**（依据各轮 README/报告与现场目录，证据不足处标注），R44–R48 保留 R48 原文未改写；R49 为只读盘点记录。未来规划与报告结论分开。旧线 `tiger_warrior` 独立编号，不混入 R 编号。
 
@@ -319,3 +319,13 @@
   - 模块化C未执行（E not_executed；接口/遮挡更复杂且无证据，不强行建模）。
 - 等级/决策：B1=C（结构可驱动但无收益+层间穿透，不保留）；B2=D（严重回归/视觉穿帮淘汰）；C=E（未执行/证据不足）；总体R71=**D（路线淘汰/暂停裤装动态研发）**；无B/A。触发停止判定：接缝不可靠隐藏、层间严重相交、问题转移至接缝、成本收益失衡、无重复整体优势。**正式建议暂停裤装动态研发，不回到一体式K3、不自动R72、不冻结/不绑定/不接Godot**。
 - 训练：保留R70全部41条原样，新增R71_ARCHITECTURE_ANALYSIS(C diagnostic)/R71_PARTITION_B1(C diagnostic)/R71_PARTITION_B2(D failure reject)/R71_MODULE_INTERFACE(E not_executed)/R71_VISUAL_SEAM(C diagnostic)/R71_FINAL_DECISION(D failure reject)，共47行合法JSON，全部human_review_pending；无Blend复制/无凭据/未改历史。标题R1–R70→R1–R71仅范围更新。R71停止，不自动R72。
+
+## R72｜首个完整兽裔角色闭环：现有资产盘点与组装验证
+- 性质：角色资产主线审计+独立组装原型；停止裤装研发分支（不重启R70/R71当前51骨裤装路线、不回到K3）；不改R37/旧线冻结资产/骨架/接口；不冻结/不正式绑定/不接Godot/不自动R73；R13–R71只读；未调用外部AI。
+- 输入/冻结：开始态继承R71 end **7846 ok/0 bad/0 missing/ALL_OK=true**（R13–R70）；结束 R13–R71 **7956 ok/0 bad/0 missing/ALL_OK=true**（7846+R71 110）。关键输入现场复算：R37 `8512de7d…`、base_human_v1 `60f87351…`、v77 blend `21c6186b…`/glb `7b2c9372…`、tail `665068f0…`、pants_tail `21c6186b…`、R53 `b8780735…`、Fix_C `efddc4ca…`、G1 `29fb3a00…`、K1 `97d4d232…`、K2 `3adb68af…`、R71 B1 `d573bfbf…`/B2 `ef4c8e3b…` 全部一致。
+- 阶段1-2 现场审计：当前51骨线仅狼族男性 `hipbase_R37_frozen_v1`（A，89对象=63 MESH+25 EMPTY+1 ARMATURE/51骨，含头/眼/狼耳/人耳/发/躯干/四肢/脚/R32靴；无上衣/正式下装/护具/尾巴/武器、无女性；R25–R28材质槽空）。旧线 `tiger_warrior` 虎族女性唯一完整闭环：`base_human_v1`（A，19 mesh/55骨，含头/眼/颈/躯干/四肢/脚/原版裤/胸衣/腰带）+12件production（A：胸衣/皮裤/腰带含扣/靴/护腕/左右肩甲/额箍/短披风/发型/兽耳/耳区发片）+尾巴/尾孔裤（C experimental，59骨派生）；registry 29条（1 baseline+12 production+16 experimental），15个相关asset MD5复算全一致；所有blend `images=[]`（纯色无贴图）；E：武器/身体兽纹贴图/其余七族/裙装袍装（仅C级失败helper-skirt）/女性51骨人体/年龄体型。Godot上游 `Echoes-of-Evolution` 仍纯2D（0 GLB/0 Node3D/Skeleton3D/AnimationPlayer；`docs/3d_roadmap.md`仅设计共识；用户未提交修改未触碰）；旧线82/83轮godot为独立最小实验工程。
+- 阶段3 试点：选**虎族女性（旧线 BONESTD 55骨）**唯一试点；不选当前51骨狼族男（缺服装/女性）、旧线男性（头C/D、服装迁移失败）、猫娘旧成品（20骨历史品）。
+- 阶段4 独立装配：`ai3d_review_r72/scripts/r72_build_assembly.py` 从冻结 base_human_v1 副本+逐模块源append（13件对象：靴/护腕/双肩甲/额箍/披风/发型3件/兽耳/耳区发片/尾孔裤/尾巴）+在副本BONESTD追加旧线已有 `ext_tail_01..04`（父链 pelvis→01→02→03→04；原55骨Rest最大差异0.0；无缩放/旋转/位移；材质后缀去重11处且参数一致复用基准，额箍/披风2处参数不同保留独立材质）→ `experiments/R72_TigerFemale_Assembly.blend` MD5 `e5efa463791d4ffc9af8ab3bb345d15d`；36对象=31 MESH+1 ARMATURE(59骨)+4旧线灯/相机；62,067v/62,055f；与旧线 v77 逐对象几何/权重MD5 **0差异**；双进程指纹JSON一致、33张渲染像素数组33/33一致（PNG文件MD5仅元数据差异）。
+- 阶段5 验证（8姿态 Rest/ArmRaise/LegBend_L90/Walk/Sit90/Crouch/Squat/TailSway；33张渲染：全身正/侧/背/34 + 8 Rest近景 + 5姿态近景，失败全保留）：静态总高1.7329m、头高0.2411m、头身比13.91%（约7.19头身）、27材质/0贴图；仅尾孔裤64顶点骨权重和0.481–1.0≠1（另含非骨组shell_outer；原版裤骨权重和全=1）。拉伸max：尾孔裤 Walk 8.31/Sit90 24.28/Squat 19.83/Crouch 16.84/LegBend 2.78；**原版冻结裤同姿态 3.25/1.94/1.99 且权重和0异常**→缺陷归因实验尾孔裤（尾孔/后腰rest(-0.002,0.234,0.867–0.891)）。Sit90尾孔自交318（Rest13）、尾孔裤外表面vs身体BVH相交42→Sit253/Squat232；cape~tail全0、尾姿max1.12、披风max≤1.17；胸衣1979自交为冻结源既有（随姿态基本不变，不归因装配）；body~pants等大计数含封闭壳内壁设计内叠。视觉：完整角色成立；眼材质/视线异常、颈部接缝、无贴图纯色、额箍仅露金色一角、尾巴静息垂于双腿间、抬臂肩甲与胸衣肩带间隙、Sit90尾根背面拉扯/缺口样缺陷。
+- 等级/决策：**完整角色组装 B（基础结构可行，允许进入下一阶段；非生产级）**；旧线基础人体+12件production A；尾巴/尾孔裤 C（唯一结构级动态阻塞）；当前51骨线 C/E；武器/身体纹样贴图/其余七族/裙袍/年龄体型 E；无 A 级完整角色候选。**不冻结/不绑定/不接Godot/不自动R73**；下一最小任务=独立副本归一化尾孔裤64顶点权重并复测；中期最值得投入=跨族可复用头部/面部体系+材质贴图体系。
+- 训练：保留R71全部47条原样，新增R72_ASSET_INVENTORY(C diagnostic)/R72_CHARACTER_SELECTION(B selected)/R72_MODULE_ASSEMBLY(B success_with_conditions)/R72_VISUAL_REVIEW(C diagnostic)/R72_DYNAMIC_VALIDATION(C diagnostic)/R72_FINAL_DECISION(B success_with_conditions)，共53行合法JSON，全部human_review_pending；无Blend复制/无凭据/未改历史。标题R1–R71→R1–R72仅范围更新。R72停止，不自动R73。
