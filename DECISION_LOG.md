@@ -1,4 +1,4 @@
-# 项目决策日志（R1–R70）
+# 项目决策日志（R1–R71）
 
 > 只追加/记录已验证事实；R1–R43 为 R49 盘点补写的**历史摘要**（依据各轮 README/报告与现场目录，证据不足处标注），R44–R48 保留 R48 原文未改写；R49 为只读盘点记录。未来规划与报告结论分开。旧线 `tiger_warrior` 独立编号，不混入 R 编号。
 
@@ -307,3 +307,15 @@
 - 等级：G1 active A2/26 B0/12、human_off A4/26 B0/12；K1 active A2/26 B0/12、human_off A4/26 B0/12；K2 active/off均A0/26 B0/12；all_AB_pass=false；无B/A。K1 C不保留，K2 D淘汰；两候选均无整体净收益，**建议暂停裤装动态定版**，不继续同一环距/线性权重路线叠加；不改人体/骨架；若重启须新预注册不同路线。
 - 持久化/导出：K1/K2各2全新Blender进程指纹/关键姿态/pixel一致（K1 pixel `669e9ef9…`、K2 `b87d6817…`），2新进程73姿态active/human_off重跑与首次逐项一致；GLB完整性导出通过（K1 `108ac361…`/K2 `95e57b42…`，178684B，bones51、mats2、bbox一致；非Godot验收）。
 - 训练：保留R69 38条原样，新增R70_PRE_REG_DIAG(C diagnostic)/R70_K1_GEOMETRY(C diagnostic)/R70_K2_WEIGHT(D reject)，共41行合法JSON，全部human_review_pending；现场重算基础38实际C22/D5/E10/B1（R69 manifest C少计1未改历史）；无Blend复制/无凭据。标题R1–R69→R1–R70仅范围更新，历史未改写。R70停止，等待GPT独立审查，不自动R71。
+
+## R71｜裤装替代结构路线可行性审计：分区式与模块化方案
+- 性质：架构可行性审计+最多两套最小原型；不改R37/Fix_C/R53/G1/K1/K2/R56阈值；不继续K3/R67-R68场；不冻结/不绑定/不接Godot/不自动R72；R13–R70只读。
+- 输入/冻结：G1 `29fb3a00…`、R53 `b8780735…`、Fix_C `efddc4ca…`、R37 `8512de7d…`、R70 K1 `97d4d232…`/K2 `3adb68af…`、R56阈值一致；开始/结束 R13–R70 **7846 ok/0 bad/0 missing/ALL_OK=true**（7721+R70 125）。
+- 阶段1-2：现场G1/R69/R70数据构建9区域总表：hip_butt_crotch self8102/body13898/pen4114/excess1722；thigh_back body14054/pen2602；knee_back fold1297/pen1567；shin body9895/pen1885；rest最小gap .02053；真实开边界waist32/cuff64；自然水平环边界存在上大腿/膝上/膝下，但髋裆连续壳体pelvis0.62+thigh0.35混合、高曲率膝区与接口风险决定分区高风险。
+- 阶段4最小原型（均G1独立副本；权重复制G1原逐顶点、51骨驱动、简单材质分色、无新骨/键/驱动/人体改动）：B1保守分区（3模块：PelvisWaist 1056f + L/R Leg各704f；上大腿重叠带z-2.35..-2.18内层收缩0.96）`R71_B1.blend` MD5 `d573bfbff3b1d012a8310510d08cf208`；B2细分区（7模块：PelvisWaist+R/L Thigh/Knee/ShinCuff；重叠带-2.35..-2.18/-2.72..-2.50/-2.98..-2.82内层0.96）`R71_B2.blend` MD5 `ef4c8e3b6094060095cf961d34a3c9d2`。
+- 阶段5动态验证（12姿态：rest/stand/single_leg_raise/knee60/90/110/120/asym/both90/sit90/110/120；active与human_off；自研多模块同口径评估+每原型34张渲染，失败姿态全保留）：
+  - active12合计 G1 self733/body3848/pen953/fold219/flip62 → B1 total self745(within729+between16)/body3975(+127)/pen1004(+51)/fold219/flip62；B2 within551但between1237→total self1788/body6694(+2846)/pen1689(+736)/fold290(+71)/flip62；human_off12 G1 body2028/pen241/self733 → B1 body2028/pen241/self745(between16)，B2 body2951/pen368/self1788。
+  - B1：无局部/整体收益；sit110 body732→766/pen166→174；sit120/膝120各新增层间相交8；坐姿臀裆人体穿出未解。B2：rest即层间相交7；knee110 body314→652/pen73→166/self31+187；sit120 body734→1008/pen193→286/self146+217；视觉膝110膝前人体大块穿出、坐姿接缝层间穿帮，与between self1237一致。
+  - 模块化C未执行（E not_executed；接口/遮挡更复杂且无证据，不强行建模）。
+- 等级/决策：B1=C（结构可驱动但无收益+层间穿透，不保留）；B2=D（严重回归/视觉穿帮淘汰）；C=E（未执行/证据不足）；总体R71=**D（路线淘汰/暂停裤装动态研发）**；无B/A。触发停止判定：接缝不可靠隐藏、层间严重相交、问题转移至接缝、成本收益失衡、无重复整体优势。**正式建议暂停裤装动态研发，不回到一体式K3、不自动R72、不冻结/不绑定/不接Godot**。
+- 训练：保留R70全部41条原样，新增R71_ARCHITECTURE_ANALYSIS(C diagnostic)/R71_PARTITION_B1(C diagnostic)/R71_PARTITION_B2(D failure reject)/R71_MODULE_INTERFACE(E not_executed)/R71_VISUAL_SEAM(C diagnostic)/R71_FINAL_DECISION(D failure reject)，共47行合法JSON，全部human_review_pending；无Blend复制/无凭据/未改历史。标题R1–R70→R1–R71仅范围更新。R71停止，不自动R72。

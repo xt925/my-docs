@@ -205,6 +205,15 @@
 | R70 数据/报告 | `ai3d_review_r70/{README.md,reports/{pre_registration,knee_geometry_analysis,K1_geometry_only,K2_geometry_weight,static_gate,dynamic_acceptance,final_comparison,document_sync_audit}.md,scripts/,data/,renders/,screenshots/,logs/,manifests/,md5/}` | 见 `md5/r70_manifest.txt` | 全部experimental/diagnostic；未冻结/非生产 |
 | R70 训练数据 | `ai3d_review_r70/{training_cases.jsonl(41行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留R69 38条+R70_PRE_REG_DIAG/R70_K1_GEOMETRY(C diagnostic)/R70_K2_WEIGHT(D reject)；全部human_review_pending；无Blend复制/无凭据；登记≠训练完成 |
 
+## 0.20 R71 分区式/模块化替代结构路线可行性审计（experimental；总体D/暂停）
+
+| 资产 | 路径（相对 role） | MD5/状态 | 说明 |
+|---|---|---|---|
+| R71 B1 保守分区原型（C不保留） | `ai3d_review_r71/experiments/R71_B1.blend` | `d573bfbff3b1d012a8310510d08cf208` | 3模块腰臀+左右腿，2464面（重叠复制128），内层收缩0.96，G1原权重复制；rest无穿透但无收益，新增层间穿透16、sit110 body+34/pen+8、坐姿人体穿出；C不保留/非生产/未冻结 |
+| R71 B2 细分区原型（D淘汰） | `ai3d_review_r71/experiments/R71_B2.blend` | `ef4c8e3b6094060095cf961d34a3c9d2` | 7模块腰臀+左右大腿/膝/小腿裤口，2976面（重叠复制640）；rest层间相交7，active12 total self733→1788(between1237)/body+2846/pen+736/fold+71，膝前/坐姿视觉穿出；D淘汰/非生产/未冻结 |
+| R71 数据/报告/渲染 | `ai3d_review_r71/{README.md,reports/,scripts/,data/,renders/,screenshots/,logs/,manifests/,md5/,exports/}` | 见 `md5/r71_manifest.txt` | 各原型34张渲染（失败姿态全保留）；全部experimental；无生产/冻结 |
+| R71 训练数据 | `ai3d_review_r71/{training_cases.jsonl(47行),training_manifest.json,training_data_readme.md}` | 见manifest | 保留R70 41条+新增6条（R71_ARCHITECTURE_ANALYSIS/PARTITION_B1/VISUAL_SEAM C diagnostic、R71_PARTITION_B2/FINAL_DECISION D reject、R71_MODULE_INTERFACE E not_executed）；全部human_review_pending；无Blend复制/无凭据 |
+
 ## 0. 资产根目录与两条并行管线
 - 主根目录：`/Users/wanshi/Documents/role`
 - **当前 AI 3D 主线（ai3d_review_r1–r48 + input/audit）**：狼族男性、51 骨、模型空间单位 `mu`（1.75 m = 4.936438 mu，换算 0.354507 m/mu）；R37 髋部基础人体已正式冻结（`character_base_frozen/`），裤装与膝部机制仍实验（R38–R48）。
